@@ -149,3 +149,8 @@
 - [x] Regenerate the LLM corpus, MCP catalog (5 tools) and Aetherix pre-render; source parity and visible harness link verified in preview, no runtime errors. Generated LLM corpus is regenerated at prebuild, excluded from the final commit per repository rules.
 - [x] Redeploy rose-chat, explicitly approved by Ivan on 28 Nov 2026. Real question through the preview returns HTTP 200 and an answer with the new evaluation anchor, but still uses the older published block label. No services enabled, existing Cloud retained. Full suite: 1345 passed, 4 existing skips, 2 pre-existing style failures for one colon-reveal in src/pages/Atherix.tsx; no test or page copy changed to hide them. Build telemetry OK.
 - [ ] Republish the site to release the revised MCP and evaluation-harness Markdown, then recheck Rose's location answer against the released source. Blocked: publication not authorized; nothing published.
+
+# Rose surface standard: page narrates, dock investigates
+- [x] Lock the portfolio standard: Rose's questions never appear as chips inside the page body; the dock carries the investigation and its starters follow the chapter in view. Aetherix's three inline chapter chips removed, the Field Note harness link reworded without a colon, AGENTS.md rule rewritten. 1347 tests pass, 4 existing skips; build OK; inline chips verified absent and dock starters verified at chapter 04; prerendered bodies hold no residual chips.
+- [ ] Extend chapter-aware dock starters to /rose and the other case studies: SECTION_PROMPTS currently covers only /aetherix. Awaits Ivan's go for the /rose question set (12 chapters) and the same treatment for Sonor, Tacet, Anima, Compass, Lore.
+
