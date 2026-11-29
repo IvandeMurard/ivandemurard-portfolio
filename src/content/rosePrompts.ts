@@ -81,8 +81,41 @@ const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> 
   ...["/sonor", "/tacet", "/compass", "/anima"].map((match) => ({ match, prompts: CASE })),
 ];
 
-export const getRosePrompts = (pathname: string): RosePrompt[] => {
+/** Chapter-aware starters, keyed by route then by the chapter's h2 id. */
+const A = (label: string, message: string): RosePrompt => p(label, `On Aetherix: ${message}`, "technical");
+export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {
+  "/aetherix": {
+    "the-problem-heading": [
+      A("Why not a standard dashboard?", "why not a standard dashboard on top of the PMS and POS?"),
+      A("How do floor instincts get lost?", "how do floor instincts get lost between shifts?"),
+    ],
+    "how-it-works-heading": [
+      A("Why one record a day?", "why one record a day?"),
+      A("How does the daily loop work?", "how does the daily loop work, step by step?"),
+    ],
+    "product-strategy-heading": [
+      A("Why boutique hotels first?", "why start with boutique hotels?"),
+      A("What was ruled out of scope?", "what was deliberately ruled out of scope?"),
+    ],
+    "where-it-stands-heading": [
+      A("What does 49.71% vs 55.86% mean?", "what does 49.71% vs 55.86% mean in plain words?"),
+      A("What remains unproven?", "what remains unproven today?"),
+    ],
+    "decision-ledger-heading": [
+      A("Why keep a Decision Ledger?", "why keep a Decision Ledger?"),
+      A("What does the ledger record?", "what does the Decision Ledger record, and what not yet?"),
+    ],
+    "how-its-built-heading": [
+      A("How does the CI gate block a regression?", "how does the evaluation harness block a regression in CI?"),
+      A("How are the agents coordinated?", "how are the agents coordinated?"),
+    ],
+  },
+};
+
+export const getRosePrompts = (pathname: string, sectionId?: string | null): RosePrompt[] => {
   const path = pathname.replace(/\/+$/, "") || "/";
+  const section = sectionId ? SECTION_PROMPTS[path]?.[sectionId] : undefined;
+  if (section) return [...section, BOOK_CALL];
   const hit =
     ROUTES.find((r) => !r.prefix && r.match === path) ??
     ROUTES.find((r) => r.prefix && path.startsWith(r.match));

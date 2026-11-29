@@ -57,10 +57,13 @@ const findTool = (m: UIMessage, name: string): ToolPart | undefined =>
 type Section = { id: string; heading: string } | null;
 
 /** The h2[id] closest above the upper third of the viewport. */
-const useSectionInView = (pathname: string): React.MutableRefObject<Section> => {
+const useSectionInView = (pathname: string, onChange?: (id: string | null) => void): React.MutableRefObject<Section> => {
   const ref = useRef<Section>(null);
+  const cb = useRef(onChange);
+  cb.current = onChange;
   useEffect(() => {
     ref.current = null;
+    cb.current?.(null);
     const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>("main h2[id]"));
     if (!headings.length) return;
     const visible = new Map<Element, boolean>();
@@ -73,6 +76,7 @@ const useSectionInView = (pathname: string): React.MutableRefObject<Section> => 
       ref.current = current
         ? { id: current.id, heading: (current.textContent ?? "").trim().slice(0, 120) }
         : null;
+      cb.current?.(ref.current?.id ?? null);
     };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => visible.set(e.target, e.isIntersecting));
@@ -154,8 +158,10 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const sessionId = useMemo(() => getSessionId(), []);
   const { pathname, search } = useLocation();
-  const prompts = useMemo(() => getRosePrompts(pathname), [pathname]);
-  const sectionRef = useSectionInView(pathname);
+  // Only a chapter change re-renders: setState with the same id is a no-op.
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  const prompts = useMemo(() => getRosePrompts(pathname, activeSectionId), [pathname, activeSectionId]);
+  const sectionRef = useSectionInView(pathname, setActiveSectionId);
   const isHome = pathname === "/";
 
   // Listen: the page summary (pilot: the Harness note) and Rose's factual answers. The written answer stays shown.
