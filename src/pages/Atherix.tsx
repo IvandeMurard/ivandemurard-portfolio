@@ -12,7 +12,6 @@ import { registerRail } from "@/lib/railRegistry";
 import {
   AETHERIX_CHAPTERS, CLOSE, HERO, HOW, LEGEND, PROBLEM, PROVEN, STRATEGY, TECH_LABEL, TLDR, type AetherixChapter, type Mark,
 } from "@/content/aetherixCase";
-import { SECTION_PROMPTS } from "@/content/rosePrompts";
 import { ChapterBar, ChapterRail, KICKER, LABEL, LEGEND_TONE, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
 import { Term } from "@/components/Term";
 import { AetherixArchitectureDiagram } from "@/components/atherix/AetherixArchitectureDiagram";
@@ -99,31 +98,11 @@ const MarkLabel = ({ mark, note }: { mark: Mark; note?: string }) => (
 );
 
 /** One chapter: kicker with its status marks, then the h2 in roman. The id is the anchor Rose's source links use. */
-/** Quiet end-of-chapter starters, sharing their source with the dock. A click opens Rose with the question. */
-const ASK_AFTER = new Set(["the-problem", "where-it-stands", "how-its-built"]);
-const ChapterAsk = ({ id }: { id: string }) => {
-  const prompts = SECTION_PROMPTS["/aetherix"]?.[id] ?? [];
-  if (!prompts.length) return null;
-  return (
-    <aside aria-label="Ask Rose about this chapter" className="mt-10 flex flex-wrap items-center gap-2 print:hidden">
-      <span className={cn(LABEL, "mr-1 text-on-surface-variant")}>Ask Rose</span>
-      {prompts.map((q) => (
-        <button key={q.label} type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { text: q.label } }))}
-          className="rounded-full border border-outline-variant bg-surface-container-low px-3.5 py-1.5 font-label text-sm text-on-surface-variant transition-colors hover:border-secondary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary motion-reduce:transition-none">
-          {q.label}
-        </button>
-      ))}
-    </aside>
-  );
-};
-
 const Chapter = ({ c, i, children }: { c: AetherixChapter; i: number; children?: React.ReactNode }) => (
   <section id={c.id} data-ch={i} aria-labelledby={`${c.id}-heading`} className="scroll-mt-32 pt-24 first:pt-0 md:pt-32 md:first:pt-0">
     <p className={KICKER}>{c.kicker}{c.marks?.map((m) => <MarkLabel key={m} mark={m} note={c.markNote?.[m]} />)}</p>
     <h2 id={`${c.id}-heading`} className={h2Cls}>{c.heading}</h2>
     {children}
-    {ASK_AFTER.has(c.id) && <ChapterAsk id={`${c.id}-heading`} />}
   </section>
 );
 
@@ -327,7 +306,7 @@ const Built = () => (
       <p className="font-label text-kicker uppercase tracking-[0.12em] text-on-surface-variant">Evaluation harness · CI gate</p>
       <h4 id="aetherix-eval-gate" className="mt-2 font-headline text-2xl text-heading">{TRUST[0].title}</h4>
       <p className="mt-3 max-w-2xl font-body text-base text-on-surface">{TRUST[0].body}</p>
-      <p className="mt-4"><Link to="/journal/harnesses-graders-closed-loops" className={linkCls}>How this kind of harness works: graders, protocols and closed loops</Link></p>
+      <p className="mt-4"><Link to="/journal/harnesses-graders-closed-loops" className={linkCls}>How this kind of harness works, with graders, protocols and closed loops</Link></p>
     </aside>
     <div className="mt-12">
       <AetherixDisclosure id={ARCH.anchor} title={ARCH.heading}>
