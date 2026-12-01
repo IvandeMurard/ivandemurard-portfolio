@@ -219,6 +219,8 @@
     --secondary-fixed-dim: 38 70% 58%;
     --on-secondary: 38 42% 14%;
     --on-secondary-container: 39 90% 84%;
+    /* Hover fill of outline buttons and menus is the gold --secondary-fixed: its ink must be dark, not cream. */
+    --accent-foreground: var(--on-secondary);
 
     --tertiary: 50 30% 88%;
     --tertiary-container: 45 11% 22%;

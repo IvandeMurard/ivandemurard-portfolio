@@ -523,3 +523,15 @@ describe("Rose canonical knowledge", () => {
   });
 
 });
+
+describe("Rose case study chapter starters", () => {
+  it("gives every /rose chapter its own two questions, then Book a call", async () => {
+    const { ROSE_CHAPTERS } = await import("../components/rose/RoseCaseStudy");
+    for (const c of ROSE_CHAPTERS) {
+      const prompts = getRosePrompts("/rose", `${c.id}-h`);
+      expect(prompts).toHaveLength(3);
+      expect(prompts[2].booking).toBe(true);
+      expect(prompts[0].label).not.toBe(getRosePrompts("/rose")[0].label);
+    }
+  });
+});

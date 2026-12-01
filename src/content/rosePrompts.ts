@@ -112,6 +112,59 @@ export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {
   },
 };
 
+/** Rose case study: Rose speaks of herself, so starters address her as "you". */
+const R = (label: string, message: string): RosePrompt => p(label, `On the Rose case study: ${message}`, "exploring");
+SECTION_PROMPTS["/rose"] = {
+  "ch-00-h": [
+    R("Why a portfolio you can question?", "why build a portfolio visitors can question?"),
+    R("What did you take from userose.ai?", "what did you take from userose.ai and co-existence.ai?"),
+  ],
+  "ch-01-h": [
+    R("Why was the funnel dropped?", "why was the qualification funnel dropped?"),
+    R("What did the four intents cost?", "what did the four intent chips cost in trust?"),
+  ],
+  "ch-02-h": [
+    R("Why questions written per page?", "why replace the fixed intents with questions written for each page?"),
+    R("What stayed constant?", "what stayed constant when the intents were removed?"),
+  ],
+  "ch-03-h": [
+    R("What do you know about me?", "what do you know about the visitor, and what not?"),
+    R("How do you know the page I'm on?", "how do you know which page I am reading?"),
+  ],
+  "ch-04-h": [
+    R("Why only one dock?", "why keep a single dock instead of several entry points?"),
+    R("How do you stay out of the way?", "how do you stay out of the way until asked?"),
+  ],
+  "ch-05-h": [
+    R("What do you send when I book?", "what do you send when I book a call?"),
+    R("Why no transcript with bookings?", "why does no transcript travel with a booking?"),
+  ],
+  "ch-voice-h": [
+    R("What can you read aloud?", "what can you read aloud, and what stays silent?"),
+    R("How is the voice kept from abuse?", "how is the voice protected from being used as free speech synthesis?"),
+  ],
+  "ch-06-h": [
+    R("Which formats are built?", "which answer formats are built and which are in design?"),
+    R("How do you relate projects?", "how do you relate one project to another?"),
+  ],
+  "ch-07-h": [
+    R("What do you keep, and for how long?", "what do you keep from a conversation, and for how long?"),
+    R("Can you overstate a project?", "how do you keep each project's delivery status as published?"),
+  ],
+  "ch-08-h": [
+    R("What did testing catch?", "what did testing catch before any visitor saw it?"),
+    R("What does an answer cost?", "what does a typical answer cost, compared with one that loads a full Field Note?"),
+  ],
+  "ch-09-h": [
+    R("What comes next for you?", "what comes next, and what is still design?"),
+    R("Where else does this pattern fit?", "where else does this pattern transfer?"),
+  ],
+  "ch-10-h": [
+    R("Where do your answers come from?", "where do your answers come from?"),
+    R("What is still unproven?", "what is still unproven about you?"),
+  ],
+};
+
 export const getRosePrompts = (pathname: string, sectionId?: string | null): RosePrompt[] => {
   const path = pathname.replace(/\/+$/, "") || "/";
   const section = sectionId ? SECTION_PROMPTS[path]?.[sectionId] : undefined;
