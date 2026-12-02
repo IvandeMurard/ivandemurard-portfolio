@@ -148,6 +148,7 @@ Reference prototype: artboards D1 and D2 of the Design canvas. Exact copy: `docs
 - "What if the portfolio could answer back?", the first-version paragraph (21 July 2026), credits to userose.ai and co-existence.ai, "Explaining, reformulating, contextualising".
 
 ### 6.3 Chapters 01 to 05: the five milestones (Built)
+- Chapters 01 to 04 use a compact reading sequence: dates, headings, decisions, results and the chapter 01 business trade-off stay visible. Brief, tension, before/after vignette and source live in a native disclosure labelled "Context and comparison", closed initially. Existing chapter and decision anchors stay visible. Chapters 05 and Read aloud are unchanged. This layout supersedes the expanded milestone layout below for 01 to 04 only; all validated copy is retained.
 - Date, brief, tension, decision, result, source, one Rose gesture and note.
 - A before / after vignette of the dock per milestone (generalises the July / August toggle, now in 02).
 - Later (phase 2): one sticky dock that transforms while reading 01 to 05, replacing the five vignettes on desktop.

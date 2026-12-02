@@ -152,5 +152,11 @@
 
 # Rose surface standard: page narrates, dock investigates
 - [x] Lock the portfolio standard: Rose's questions never appear as chips inside the page body; the dock carries the investigation and its starters follow the chapter in view. Aetherix's three inline chapter chips removed, the Field Note harness link reworded without a colon, AGENTS.md rule rewritten. 1347 tests pass, 4 existing skips; build OK; inline chips verified absent and dock starters verified at chapter 04; prerendered bodies hold no residual chips.
-- [ ] Extend chapter-aware dock starters to /rose and the other case studies: SECTION_PROMPTS currently covers only /aetherix. Awaits Ivan's go for the /rose question set (12 chapters) and the same treatment for Sonor, Tacet, Anima, Compass, Lore.
+- [x] Extend chapter-aware dock starters to /rose; the hover contrast fix and both pages' contextual starters were verified at 390/800/1280/1440 in Day/Dusk.
+- [ ] Extend chapter-aware dock starters to Sonor, Tacet, Anima, Compass and Lore in a separate request.
+
+# Rose timeline and release
+- [x] Request publication of the previously tested version, explicitly approved by Ivan; deployment completion not yet confirmed.
+- [x] Compact chapters 01 to 04: dates, decisions, results and business trade-off visible; context, comparison and sources folded, facts and anchors retained. 1348 tests pass, 4 existing skips; build OK. Four widths and keyboard checked with reduced motion in Day/Dusk; no overflow or runtime errors. Real screen readers and numerical contrast unverified. Timeline changes remain in preview, excluded from the earlier publication request.
+- [ ] Apply the approved reading rhythm and structural cleanup to the remaining site pages in separate scoped requests; homepage running prose already uses Newsreader.
 

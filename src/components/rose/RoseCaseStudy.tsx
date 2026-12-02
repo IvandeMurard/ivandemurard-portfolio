@@ -263,7 +263,26 @@ const MilestoneVignette = ({ v }: { v: Vignette }) => {
   );
 };
 
-const MilestoneBody = ({ id, m, reduced }: { id: string; m: Milestone; reduced: boolean }) => (
+const COMPACT_MILESTONES = new Set(["ch-01", "ch-02", "ch-03", "ch-04"]);
+
+const MilestoneBody = ({ id, m, reduced }: { id: string; m: Milestone; reduced: boolean }) => COMPACT_MILESTONES.has(id) ? (
+  <div className="mt-5">
+    <p id={`${id}-decision`} className="scroll-mt-40 font-headline text-2xl leading-snug text-on-surface">
+      <RoseMark cue={id} reduced={reduced} skipWhenReduced tip>{m.decision}</RoseMark>
+    </p>
+    {m.result && <p className="mt-3 font-body text-base text-on-surface">{m.result}</p>}
+    {m.tradeoff && <p className="mt-4 font-body text-base text-on-surface">{m.tradeoff}</p>}
+    <details className="mt-5 border-b border-outline-variant pb-4 text-on-surface">
+      <summary className="w-fit cursor-pointer font-label text-sm underline decoration-on-surface-variant/75 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Context and comparison</summary>
+      <div className="mt-5 space-y-5">
+        <div><p className={cn(LABEL, "text-on-surface-variant")}>The brief</p><p className="mt-1 font-body text-base">{m.brief}</p></div>
+        <div><p className={cn(LABEL, "text-on-surface-variant")}>The tension</p><p className="mt-1 font-body text-base">{m.tension}</p></div>
+        <MilestoneVignette v={m.vignette} />
+        <p className="font-label text-xs text-on-surface-variant">Source: {m.source}</p>
+      </div>
+    </details>
+  </div>
+) : (
   <div className="mt-8">
     <div className="grid gap-6 sm:grid-cols-2 sm:gap-x-12">
       <div><p className={cn(LABEL, "text-on-surface-variant")}>The brief</p><p className="mt-1 font-body text-base text-on-surface"><RoseMark kind="strike" cue={id} reduced={reduced} skipWhenReduced>{m.brief}</RoseMark></p></div>
@@ -694,7 +713,7 @@ const Chapters = memo(({ reduced }: { reduced: boolean }) => (
       const mark = CHAPTER_MARK[c.id];
       return (
         <Fragment key={c.id}>
-          <section id={c.id} data-ch={i} aria-labelledby={`${c.id}-h`} className={cn("scroll-mt-32 pt-24 md:pt-32", MILESTONES[c.id] || c.id === "ch-00" ? "max-w-2xl xl:max-w-[40rem]" : c.id === "ch-07" || c.id === "ch-08" ? "max-w-none" : "max-w-3xl")}>
+          <section id={c.id} data-ch={i} aria-labelledby={`${c.id}-h`} className={cn("scroll-mt-32", COMPACT_MILESTONES.has(c.id) ? "pt-12 md:pt-16" : "pt-24 md:pt-32", MILESTONES[c.id] || c.id === "ch-00" ? "max-w-2xl xl:max-w-[40rem]" : c.id === "ch-07" || c.id === "ch-08" ? "max-w-none" : "max-w-3xl")}>
             <p className={KICKER}>{c.kicker}{mark && <span className="ml-3"><span aria-hidden="true">{MARK_GLYPH[mark]} </span>{mark}{CHAPTER_MARK_QUALIFIER[c.id] ? ` (${CHAPTER_MARK_QUALIFIER[c.id]})` : ""}</span>}</p>
             <h2 id={`${c.id}-h`} className="mt-3 font-headline text-4xl leading-tight text-heading [[data-mood=dusk]_&]:text-on-surface md:text-5xl">{c.heading}</h2>
             {c.id === "ch-00" && <IdeaBody reduced={reduced} />}
