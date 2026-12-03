@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import portrait from "@/assets/Ivan_de_Murard.jpg.asset.json";
 import { TransitionLink as Link } from "@/hooks/useViewTransition";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -65,6 +66,57 @@ const kicker = "font-mono uppercase tracking-[0.12em] text-kicker";
 const rule = "border-t border-primary";
 const hair = "border-t border-outline-variant";
 
+const NARROW_FLAGSHIP_QUERY = "(max-width: 1023px)";
+
+const useNarrowFlagship = () => {
+  const [narrow, setNarrow] = useState(() => typeof window === "undefined" || window.matchMedia(NARROW_FLAGSHIP_QUERY).matches);
+  useEffect(() => {
+    const media = window.matchMedia(NARROW_FLAGSHIP_QUERY);
+    const update = () => setNarrow(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return narrow;
+};
+
+const AetherixFlagship = ({ onOpenCase }: { onOpenCase: () => void }) => {
+  const narrow = useNarrowFlagship();
+  const intro = (
+    <>
+      <p className={`${kicker} text-secondary mb-8`}>01 · Flagship</p>
+      <h2 className="font-headline font-light text-heading text-[clamp(72px,9vw,136px)] leading-[0.9] tracking-[-0.04em]">Aetherix</h2>
+      <p className="mt-8 text-[18px] md:text-[21px] leading-relaxed text-on-surface max-w-[520px]">{PROJECTS.atherix.tagline}</p>
+      <Link to="/aetherix" onClick={onOpenCase}
+        className="mt-10 inline-flex items-center min-h-[48px] px-6 border border-on-surface rounded-md text-on-surface font-medium hover:bg-on-surface hover:text-surface transition-colors">
+        Read the Aetherix case →
+      </Link>
+    </>
+  );
+  const demo = <AetherixHomepageLoop initialTab={0} />;
+  const status = <AetherixStatus />;
+
+  if (narrow) {
+    return (
+      <div className="grid grid-cols-1 gap-y-10">
+        <div data-reveal-child className="max-w-[760px]">{intro}</div>
+        <div className="w-full max-w-[480px]" data-reveal-child style={{ ["--reveal-delay" as string]: "120ms" }}>{demo}</div>
+        <div className="max-w-[760px]" data-reveal-child>{status}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px] gap-12 lg:gap-16 lg:items-start">
+      <div data-reveal-child className="max-w-[760px]">
+        {intro}
+        <div className="mt-6">{status}</div>
+      </div>
+      <div className="w-full max-w-[480px] lg:justify-self-end" data-reveal-child style={{ ["--reveal-delay" as string]: "120ms" }}>{demo}</div>
+    </div>
+  );
+};
+
 
 const Index = () => {
   const track = useTrackClick();
@@ -122,21 +174,7 @@ const Index = () => {
       {/* 01 · Flagship teaser, on stone */}
       <section id="work" className="bg-surface-stone scroll-mt-24">
         <Reveal className="pt-6 pb-16 md:pb-24 px-6 md:px-10 max-w-screen-2xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px] gap-12 lg:gap-16 lg:items-start">
-            <div data-reveal-child className="max-w-[760px]">
-              <p className={`${kicker} text-secondary mb-8`}>01 · Flagship</p>
-              <h2 className="font-headline font-light text-heading text-[clamp(72px,9vw,136px)] leading-[0.9] tracking-[-0.04em]">Aetherix</h2>
-              <p className="mt-8 text-[18px] md:text-[21px] leading-relaxed text-on-surface max-w-[520px]">{PROJECTS.atherix.tagline}</p>
-              <Link to="/aetherix" onClick={() => track({ label: "Aetherix teaser", href: "/aetherix", kind: "project" })}
-                className="mt-10 inline-flex items-center min-h-[48px] px-6 border border-on-surface rounded-md text-on-surface font-medium hover:bg-on-surface hover:text-surface transition-colors">
-                Read the Aetherix case →
-              </Link>
-              <div className="mt-6"><AetherixStatus /></div>
-            </div>
-            <div className="w-full max-w-[480px] lg:justify-self-end" data-reveal-child style={{ ["--reveal-delay" as string]: "120ms" }}>
-              <AetherixHomepageLoop initialTab={0} />
-            </div>
-          </div>
+          <AetherixFlagship onOpenCase={() => track({ label: "Aetherix teaser", href: "/aetherix", kind: "project" })} />
         </Reveal>
       </section>
 

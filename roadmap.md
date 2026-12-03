@@ -160,3 +160,6 @@
 - [x] Compact chapters 01 to 04: dates, decisions, results and business trade-off visible; context, comparison and sources folded, facts and anchors retained. 1348 tests pass, 4 existing skips; build OK. Four widths and keyboard checked with reduced motion in Day/Dusk; no overflow or runtime errors. Real screen readers and numerical contrast unverified. Timeline changes remain in preview, excluded from the earlier publication request.
 - [ ] Apply the approved reading rhythm and structural cleanup to the remaining site pages in separate scoped requests; homepage running prose already uses Newsreader.
 
+# Homepage Aetherix mobile
+- [x] Bring the working demo before the sandbox status in mobile reading order while preserving the desktop layout and published facts. Verified at 390/800/1280/1440 in Day/Dusk with reduced motion, no overflow or runtime errors; 26 targeted tests pass. Real devices and numerical contrast not rechecked; not published.
+

@@ -67,6 +67,23 @@ describe("Aetherix call to action", () => {
   it("is quoted by public/index.md", () => {
     expect(readFileSync("public/index.md", "utf8")).toContain("[Read the Aetherix case](https://ivandemurard.com/aetherix)");
   });
+
+  it("puts the working demo before the sandbox status in mobile reading order", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockImplementation((query: string) => ({
+      matches: query === "(max-width: 1023px)",
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })));
+    page();
+    const demo = screen.getByRole("tablist", { name: "Three days at Maison Lumen, a fictional hotel in the Apaleo sandbox" });
+    const status = screen.getByText(/Built and tested on the/);
+    expect(demo.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
 
 describe("02 · Selected projects", () => {
