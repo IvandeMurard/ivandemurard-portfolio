@@ -4,7 +4,7 @@ Every page on this site has three readers, you, Rose and whatever agent fetched 
 
 What a person, an assistant and an outside agent each get from the same page.
 
-Product · 2026-11-20 · 8 min read
+Product · 2026-11-20 · 9 min read
 
 **Read this if** you want to see what agent experience (AX) means in practice, on a site that had to get it right; you publish pages that people, assistants and AI agents all read; you run an assistant that answers from your own content; you are tempted to show agent traffic as proof that anyone cares.
 
@@ -33,6 +33,8 @@ That is the one thing this site promises never to do: round a status up. A stale
 
 ## From one text file to a protocol
 
+**The seven milestones, May to November 2026**
+
 The first brick went in on 5 May 2026, a week after the site's first commits: an `llms.txt`, its full version, and a `robots.txt` that names AI crawlers and lets them in. Everything since has been built on that one decision, to treat machines as readers.
 
 5 May: `llms.txt`, `llms-full.txt` and a `robots.txt` open to AI crawlers
@@ -47,7 +49,23 @@ Source: the site's commit history.
 
 ## 1. Three readers at once
 
-This site is read by three kinds of reader, and they do not read alike. The visitor scans. Rose, the assistant on the site, quotes. An outside agent fetches, trims and summarises for someone I will never meet.
+Aetherix's status is the test. A visitor sees it on the case study. Rose reads the Markdown source. An outside agent receives the status with the case study through MCP. Each needs the same boundary between what has been tested and what remains unproven.
+
+Aetherix: Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+
+**The visitor** (/aetherix)
+
+Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+
+**Rose** (/aetherix.md, her source)
+
+Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+
+**An outside agent** (get_case_study({ slug: "aetherix" }))
+
+Status: Pre-pilot · Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+
+Source excerpts, not a recorded Rose answer or a live MCP call. Rose can still misread the source; her answer must be checked against it.
 
 | Reader | What it reads | What it needs | How it fails |
 | --- | --- | --- | --- |
@@ -55,7 +73,7 @@ This site is read by three kinds of reader, and they do not read alike. The visi
 | Rose | The site's own Markdown, nothing else | The same facts, in plain text, with their status | Says something the site does not say |
 | An outside agent | Whatever the server returns: HTML, Markdown, llms.txt, the MCP server | Clean text, small enough to fit its context | Repeats a wrong page with full confidence |
 
-The visitor forgives a lot. The other two forgive nothing, because they cannot see what you meant, only what you sent.
+The sandbox work does not establish hotel results. If a stale file turns Pre-pilot into Pilot-ready, a recruiter or an agent can mistake preparation for evidence. The status and its limits must travel together.
 
 ## 2. Read it like a machine
 

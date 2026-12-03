@@ -1450,6 +1450,18 @@ var AX_BRICKS = [
   { date: "2026-11-20", short: "20 Nov", text: "Rose's signed history" }
 ];
 var AX_BRICKS_CAPTION = "Source: the site's commit history.";
+var AX_SHARED_FACT = {
+  project: "Aetherix",
+  status: STATUSES.aetherix.word,
+  boundary: STATUSES.aetherix.note,
+  agentText: statusLine("aetherix"),
+  caption: "Source excerpts, not a recorded Rose answer or a live MCP call. Rose can still misread the source; her answer must be checked against it."
+};
+var AX_FACT_SURFACES = [
+  { reader: "The visitor", via: "/aetherix", href: "/aetherix", text: AX_SHARED_FACT.boundary },
+  { reader: "Rose", via: "/aetherix.md, her source", href: "/aetherix.md", text: AX_SHARED_FACT.boundary },
+  { reader: "An outside agent", via: 'get_case_study({ slug: "aetherix" })', href: "/agents", text: AX_SHARED_FACT.agentText }
+];
 var AX_READERS_HEAD = ["Reader", "What it reads", "What it needs", "How it fails"];
 var AX_READERS_ROWS = [
   ["The visitor", "The rendered page, in a browser", "Layout, tone, a reason to keep reading", "Gets bored, leaves"],
@@ -1480,7 +1492,14 @@ var axFigureMarkdown = (id) => {
     case "bricks":
       return [AX_BRICKS.map((b) => `${b.short}: ${b.text}`).join("\n"), AX_BRICKS_CAPTION].join("\n\n");
     case "readers":
-      return table(AX_READERS_HEAD, AX_READERS_ROWS);
+      return [
+        `${AX_SHARED_FACT.project}: ${AX_SHARED_FACT.status}. ${AX_SHARED_FACT.boundary}`,
+        ...AX_FACT_SURFACES.map((s) => `**${s.reader}** (${s.via})
+
+${s.text}`),
+        AX_SHARED_FACT.caption,
+        table(AX_READERS_HEAD, AX_READERS_ROWS)
+      ].join("\n\n");
     case "fanout":
       return [
         `${AX_FANOUT.source.label}: ${AX_FANOUT.source.files}. Five surfaces: ${AX_FANOUT.surfaces.join("; ")}.`,
@@ -1552,19 +1571,25 @@ var AX_ENTRY = {
     },
     { kind: "h2", text: "From one text file to a protocol" },
     {
-      kind: "p",
-      text: "The first brick went in on 5 May 2026, a week after the site's first commits: an `llms.txt`, its full version, and a `robots.txt` that names AI crawlers and lets them in. Everything since has been built on that one decision, to treat machines as readers."
+      kind: "fold",
+      summary: "The seven milestones, May to November 2026",
+      blocks: [
+        {
+          kind: "p",
+          text: "The first brick went in on 5 May 2026, a week after the site's first commits: an `llms.txt`, its full version, and a `robots.txt` that names AI crawlers and lets them in. Everything since has been built on that one decision, to treat machines as readers."
+        },
+        { kind: "axFigure", figure: "bricks" }
+      ]
     },
-    { kind: "axFigure", figure: "bricks" },
     { kind: "h2", text: "1. Three readers at once" },
     {
       kind: "p",
-      text: "This site is read by three kinds of reader, and they do not read alike. The visitor scans. Rose, the assistant on the site, quotes. An outside agent fetches, trims and summarises for someone I will never meet."
+      text: "Aetherix's status is the test. A visitor sees it on the case study. Rose reads the Markdown source. An outside agent receives the status with the case study through MCP. Each needs the same boundary between what has been tested and what remains unproven."
     },
     { kind: "axFigure", figure: "readers" },
     {
       kind: "p",
-      text: "The visitor forgives a lot. The other two forgive nothing, because they cannot see what you meant, only what you sent."
+      text: "The sandbox work does not establish hotel results. If a stale file turns Pre-pilot into Pilot-ready, a recruiter or an agent can mistake preparation for evidence. The status and its limits must travel together."
     },
     { kind: "h2", text: "2. Read it like a machine" },
     {

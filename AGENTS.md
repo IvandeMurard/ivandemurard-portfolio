@@ -1,4 +1,5 @@
 # Project rules
+- The AX three-reader figure derives its status and limits from `statuses.ts`, labels Rose's lane as source evidence rather than a delivered answer, and shares its data with Markdown so comparison cannot imply unverified live results.
 - Rose milestones 01 to 04 keep decision anchors outside native disclosures; only historical context and comparisons fold, so dock navigation never targets hidden decisions.
 - Aetherix chapter 06 keeps its agent demonstration in the reading flow and its architecture in an anchor-aware disclosure, so technical detail remains reachable without repeating the main story.
 - The MCP Aetherix listing reads its headline, problem summary and lead from the asset-free case-study content, so agents receive the same maintained framing as human readers.

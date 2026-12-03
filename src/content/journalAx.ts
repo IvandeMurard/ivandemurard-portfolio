@@ -63,20 +63,26 @@ export const AX_ENTRY: JournalEntry = {
 
     { kind: "h2", text: "From one text file to a protocol" },
     {
-      kind: "p",
-      text: "The first brick went in on 5 May 2026, a week after the site's first commits: an `llms.txt`, its full version, and a `robots.txt` that names AI crawlers and lets them in. Everything since has been built on that one decision, to treat machines as readers.",
+      kind: "fold",
+      summary: "The seven milestones, May to November 2026",
+      blocks: [
+        {
+          kind: "p",
+          text: "The first brick went in on 5 May 2026, a week after the site's first commits: an `llms.txt`, its full version, and a `robots.txt` that names AI crawlers and lets them in. Everything since has been built on that one decision, to treat machines as readers.",
+        },
+        { kind: "axFigure", figure: "bricks" },
+      ],
     },
-    { kind: "axFigure", figure: "bricks" },
 
     { kind: "h2", text: "1. Three readers at once" },
     {
       kind: "p",
-      text: "This site is read by three kinds of reader, and they do not read alike. The visitor scans. Rose, the assistant on the site, quotes. An outside agent fetches, trims and summarises for someone I will never meet.",
+      text: "Aetherix's status is the test. A visitor sees it on the case study. Rose reads the Markdown source. An outside agent receives the status with the case study through MCP. Each needs the same boundary between what has been tested and what remains unproven.",
     },
     { kind: "axFigure", figure: "readers" },
     {
       kind: "p",
-      text: "The visitor forgives a lot. The other two forgive nothing, because they cannot see what you meant, only what you sent.",
+      text: "The sandbox work does not establish hotel results. If a stale file turns Pre-pilot into Pilot-ready, a recruiter or an agent can mistake preparation for evidence. The status and its limits must travel together.",
     },
 
     { kind: "h2", text: "2. Read it like a machine" },

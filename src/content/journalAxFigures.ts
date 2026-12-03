@@ -4,6 +4,7 @@
 // without JavaScript carry. Reference: board O of the canvas "Portfolio · Main courante".
 
 import { MCP_TRACKING_SINCE } from "./agents";
+import { STATUSES, statusLine } from "./statuses";
 
 export type AxFigureId = "bricks" | "readers" | "fanout" | "sizes" | "counter";
 
@@ -75,7 +76,21 @@ export const axMonthTicks = (): { label: string; at: number }[] => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// Section 1: the three readers. Cards on the page, the table in the Markdown mirror.
+// Section 1: one maintained status, shown through three reading surfaces.
+
+export const AX_SHARED_FACT = {
+  project: "Aetherix",
+  status: STATUSES.aetherix.word,
+  boundary: STATUSES.aetherix.note,
+  agentText: statusLine("aetherix"),
+  caption: "Source excerpts, not a recorded Rose answer or a live MCP call. Rose can still misread the source; her answer must be checked against it.",
+};
+
+export const AX_FACT_SURFACES = [
+  { reader: "The visitor", via: "/aetherix", href: "/aetherix", text: AX_SHARED_FACT.boundary },
+  { reader: "Rose", via: "/aetherix.md, her source", href: "/aetherix.md", text: AX_SHARED_FACT.boundary },
+  { reader: "An outside agent", via: 'get_case_study({ slug: "aetherix" })', href: "/agents", text: AX_SHARED_FACT.agentText },
+] as const;
 
 export const AX_READERS_HEAD = ["Reader", "What it reads", "What it needs", "How it fails"];
 export const AX_READERS_ROWS: string[][] = [
@@ -125,7 +140,12 @@ export const axFigureMarkdown = (id: AxFigureId): string => {
     case "bricks":
       return [AX_BRICKS.map((b) => `${b.short}: ${b.text}`).join("\n"), AX_BRICKS_CAPTION].join("\n\n");
     case "readers":
-      return table(AX_READERS_HEAD, AX_READERS_ROWS);
+      return [
+        `${AX_SHARED_FACT.project}: ${AX_SHARED_FACT.status}. ${AX_SHARED_FACT.boundary}`,
+        ...AX_FACT_SURFACES.map((s) => `**${s.reader}** (${s.via})\n\n${s.text}`),
+        AX_SHARED_FACT.caption,
+        table(AX_READERS_HEAD, AX_READERS_ROWS),
+      ].join("\n\n");
     case "fanout":
       return [
         `${AX_FANOUT.source.label}: ${AX_FANOUT.source.files}. Five surfaces: ${AX_FANOUT.surfaces.join("; ")}.`,

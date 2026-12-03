@@ -4,8 +4,8 @@ import {
   AX_BRICKS_CAPTION,
   AX_BRICKS_RANGE,
   AX_FANOUT,
-  AX_READERS_HEAD,
-  AX_READERS_ROWS,
+  AX_SHARED_FACT,
+  AX_FACT_SURFACES,
   AX_SIZES,
   AX_SIZES_CAPTION,
   AX_SIZES_DATE,
@@ -78,29 +78,25 @@ export const AxBricks = () => {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-/** Section 1: the three readers as three cards. The Markdown mirror keeps the table. */
-export const AxReaders = () => {
-  const [, ...labels] = AX_READERS_HEAD;
-  return (
-    <Fig name="readers">
-      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
-        {AX_READERS_ROWS.map(([reader, ...cells]) => (
-          <li key={reader} className="rounded-sm border border-outline-variant bg-surface-container-low p-5">
-            <p className="m-0 font-headline text-2xl text-heading">{reader}</p>
-            <dl className="m-0 mt-4 space-y-3">
-              {labels.map((label, i) => (
-                <div key={label}>
-                  <dt className="font-label text-kicker uppercase tracking-[0.16em] text-secondary">{label}</dt>
-                  <dd className="m-0 mt-1 font-body text-base leading-snug text-on-surface">{cells[i]}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
-        ))}
-      </ul>
-    </Fig>
-  );
-};
+/** Source excerpts, not simulated agent answers. No nested cards or live requests. */
+export const AxReaders = () => (
+  <figure data-ax-figure="readers" className="not-italic m-0">
+    <div className="mb-6 flex flex-wrap items-baseline gap-3">
+      <p className="m-0 font-headline text-3xl text-heading">{AX_SHARED_FACT.project}</p>
+      <span className="rounded-full border border-outline-variant px-3 py-1 font-label text-sm text-on-surface">{AX_SHARED_FACT.status}</span>
+    </div>
+    <ol className="m-0 grid list-none gap-6 border-y border-outline-variant py-6 pl-0 lg:grid-cols-3">
+      {AX_FACT_SURFACES.map((surface) => (
+        <li key={surface.reader} className="min-w-0">
+          <h3 className="m-0 font-headline text-2xl text-heading">{surface.reader}</h3>
+          <a href={surface.href} className="mt-2 block break-words font-mono text-meta text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{surface.via}</a>
+          <p className="m-0 mt-4 font-body text-base leading-relaxed text-on-surface">{surface.text}</p>
+        </li>
+      ))}
+    </ol>
+    <figcaption className="mt-4 font-label text-sm leading-relaxed text-on-surface-variant">{AX_SHARED_FACT.caption}</figcaption>
+  </figure>
+);
 
 // ---------------------------------------------------------------------------------------------------------------
 

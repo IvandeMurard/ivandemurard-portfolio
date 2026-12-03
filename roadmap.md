@@ -163,3 +163,6 @@
 # Homepage Aetherix mobile
 - [x] Bring the working demo before the sandbox status in mobile reading order while preserving the desktop layout and published facts. Verified at 390/800/1280/1440 in Day/Dusk with reduced motion, no overflow or runtime errors; 26 targeted tests pass. Real devices and numerical contrast not rechecked; not published.
 
+# AX comparative reading thread
+- [ ] Replace the generic reader cards with Aetherix's shared status and evidence boundary, distinguish source excerpts from live answers, and fold the seven historical milestones. Verify both themes, four widths, keyboard disclosure and machine-readable parity; no publication or function deployment authorized.
+

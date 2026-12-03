@@ -83,8 +83,8 @@ export const JOURNAL_META: JournalMeta[] = [
     "decision": "For deciding what each reader of your product gets",
     "hook": "Every page on this site has three readers, you, Rose and whatever agent fetched it this morning, and only one of them can read between the lines.",
     "date": "2026-11-20",
-    "readingMinutes": 8,
-    "readingMinutesFull": 8,
+    "readingMinutes": 9,
+    "readingMinutesFull": 9,
     "updates": [
       {
         "date": "2026-11-21"
