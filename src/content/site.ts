@@ -14,7 +14,7 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/IvandeMurard",
   instagram: "https://www.instagram.com/",
   x: "https://x.com/IvanMurard",
-  cv: "/cv/Ivan_de_Murard_CV.pdf",
+  cv: "/Ivan_de_Murard_CV.pdf",
 };
 
 /** The shared Contact block (homepage and /rose). Copy from docs/rose-case-study-copy-v2.md. */
