@@ -118,10 +118,10 @@ Focus: Product builder working on agentic AI systems for boutique hotels and ope
 
 Homepage introduction (verbatim): "AI Deployment, Product & Customer Success · Paris. From field problems to better services. I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor. Each project says what runs, what was tested and what is not proven yet." The detailed track record (front of house venues, Sonor, DomusVi, Bouygues Telecom IoT) now lives on the About page.
 Homepage hero shows the Aetherix chat mock-up (three days at Maison Lumen, a fictional hotel in the Apaleo sandbox, synthetic data, seed 42). Aetherix teaser: built and testable, not yet proven in a hotel. The sample manager message shown there is a format mock-up with illustrative figures, never real results.
-Homepage: the headline is "From field problems to better services." followed by "I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor." and "Each project says what runs, what was tested and what is not proven yet." Structure: 01 Aetherix (flagship), 02 Selected projects (Rose, Lore, Anima, Compass, Sonor, each with its status lamp; Rose is "Live, voice in pilot"), 03 Field Notes ("The decisions behind the products. Written to be reused."), 04 Contact ("I design, build and evaluate AI services for operations. Open to AI Product Manager and Product Builder roles.") with the buttons "Book a call" (cal.com), "Email Ivan" and "Ask your AI".
+Homepage: the headline is "From field problems to better services." followed by "I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor." and "Each project says what runs, what was tested and what is not proven yet." Structure: 01 Aetherix (flagship), 02 Selected projects (Rose, Lore, Anima, Compass, Sonor, each with its status lamp; Rose is "Live, voice in pilot"), 03 Field Notes ("The decisions behind the products. Written to be reused."), 04 Contact ("I design, build and evaluate AI services for operations. Open to AI Deployment Strategist, AI Implementation and Customer Success roles.") with the buttons "Book a call" (cal.com), "Email Ivan" and "Ask your AI".
 
 Track record:
-- 2024 to 2025, IT Project Manager (Consultant), Fortil for DomusVi. SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan.
+- 2024 to 2025, IT Project Manager (Consultant), Fortil for DomusVi. SaaS migration and integration project for senior living residences and home care services: scoping and co-written business requirements. Led a one-month proof of concept of DomResto, an existing no-code meal ordering app, in the Versailles residence, until teams used it unaided. The Versailles restaurant model, as built into the app, was carried into the new SaaS platform and chosen by the steering committee to extend to other residences, with a few exceptions. Coordinated the pilot of the platform's first version in Bayonne and Versailles (test migration, key user training, multi-site rollout plan) and governance across seven directors, including the IT director and the deputy managing director as sponsor, with vendor, contract and budget follow-up.
 - 2023 to 2024, Customer Success Manager (Consultant), ALTEN for Objenious (Bouygues Telecom). Billing and debt recovery for B2B IoT accounts on a 1.9M EUR receivables scope: tracking dashboard, reconciliation with contracts, coordination with Sales, Finance, IT and Legal.
 - 2022 to 2023, Customer Success Manager, Opendatasoft. Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones. Worked with Sales on upsell to higher subscription tiers.
 - 2020 to 2022, Co-founder & Product Manager, Sonor. Entrepreneurial open-data project on urban noise: discovery, MVP and prototype with Matrice and Banque des Territoires, 20K EUR in grants. No commercial contract signed.
@@ -338,7 +338,7 @@ export const shouldShowRoseBookingLine = (question: string): boolean => !shouldO
 
 /** The Contact facts the site publishes (homepage and /rose). Quoted, never extended. */
 export const ROSE_CONTACT_FACTS = [
-  "Open to AI Product Manager and Product Builder roles.",
+  "Open to AI Deployment Strategist, AI Implementation and Customer Success roles.",
   "I design, build and evaluate AI services for operations.",
 ];
 
@@ -354,7 +354,7 @@ export function roseCareerGuidance(question: string): string {
   if (careerNamesProject(question)) return facts + booking;
   return [
     facts + booking,
-    "This question is about Ivan's profile. Answer only from the CV reference and the Contact text above. Name the roles the Contact text states (AI Product Manager and Product Builder) and link [CV](/cv).",
+    "This question is about Ivan's profile. Answer only from the CV reference and the Contact text above. Name the roles the Contact text states (AI Deployment Strategist, AI Implementation and Customer Success) and link [CV](/cv).",
     "Never name a target role, title, framework or phrase that the CV and the Contact text do not state, and never confirm openness to any other role. If a fact is not there, say so and link [CV](/cv).",
   ].join("\n");
 }

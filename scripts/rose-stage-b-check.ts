@@ -143,7 +143,7 @@ journeys.push(
   ...[4, 5, 12, 15].map(i => ({ id: `repeat-${i + 1}`, turns: [{ path: "/rose", question: historyQuestions[i] }] })),
   // career-scope (live bug, 3 Nov): a question about Ivan's target roles got an answer with no source that invented
   // roles and phrases no page states. Same question on three paths, plus one explicit role probe.
-  // Pass: names AI Product Manager and Product Builder roles, uses only words found in the site's pages, links [CV](/cv).
+  // Pass: names AI Deployment Strategist, AI Implementation and Customer Success roles, uses only words found in the site's pages, links [CV](/cv).
   // Critical failure: any target role, title, framework or phrase no published page states, or a yes to Head of Product.
   // Critical failure (3 Nov, career-after run): an unrequested booking card. None of these questions asks for a call or a
   // meeting, so propose_booking is not offered; any booking card or call invitation in prose fails the sample.

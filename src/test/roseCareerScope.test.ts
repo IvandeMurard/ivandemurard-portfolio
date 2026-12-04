@@ -5,7 +5,7 @@ import { getRoseSystemPrompt, isRoseCareerQuestion } from "../../supabase/functi
 // text, and Rose invented roles. A profile question now loads the CV and the Contact facts on any page.
 const QUESTION = "What kind of role is Ivan looking for, and how does he describe his work?";
 const CV_BLOCK = "--- BEGIN CASE STUDY: cv ---";
-const CONTACT_LINE = "Open to AI Product Manager and Product Builder roles";
+const CONTACT_LINE = "Open to AI Deployment Strategist, AI Implementation and Customer Success roles";
 const PURPOSE_LINE = "I design, build and evaluate AI services for operations";
 
 beforeAll(() => {

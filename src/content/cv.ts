@@ -15,10 +15,10 @@ export const CV = {
   website: "ivandemurard.com",
   github: "github.com/IvandeMurard",
   summary:
-    "Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I help operational teams adopt new tools, from scoping with field staff to user training. Today I design and test AI services for real workflows, directing AI coding agents.",
+    "Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I take new tools from field scoping to pilot, training and daily use. I managed 22 European local authority accounts on a SaaS platform and led a meal ordering pilot that senior residence teams ended up using unaided. Today I design and test AI services for real workflows, directing AI coding agents.",
   founder: [
     {
-      title: "AI Product Builder · Independent project",
+      title: "Independent AI project",
       dates: "Nov 2025 – present",
       context:
         "Agentic AI for hospitality operations, starting with food and beverage forecasting and operational decision support.",
@@ -59,11 +59,11 @@ export const CV = {
       context:
         "France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.",
       bullets: [
-        "Led the scoping: existing systems, business requirements and target architecture.",
-        "Wrote business requirements (charge re-billing, multi-occupancy), followed actions with the software vendor, IT and residence directors, and prepared the contract and SLA with legal.",
-        "Led adoption of an existing no-code meal ordering app in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions.",
-        "Coordinated project governance (including a RACI), system interfaces and budget monitoring with IT leadership.",
-        "Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan.",
+        "Led the scoping of a SaaS migration and integration project (existing systems, target architecture) and co-wrote business requirements, including charge re-billing and multi-occupancy.",
+        "Led a one-month proof of concept of a no-code meal ordering app in the Versailles residence: on-site and remote coaching and improvements from frontline feedback, until teams used it unaided.",
+        "The Versailles restaurant model, as built into the app, was carried into the new SaaS platform and chosen by the steering committee to extend to other residences, with a few exceptions.",
+        "Coordinated the pilot of the platform's first version in Bayonne and Versailles: test migration, key user training and multi-site rollout plan.",
+        "Coordinated governance across seven directors, including the IT director and the deputy managing director as sponsor: RACI, software vendor follow-up, budget monitoring, contract and SLA preparation with legal.",
       ],
     },
     {
@@ -90,10 +90,10 @@ export const CV = {
     },
   ] satisfies CvRole[],
   skills: [
+    { label: "Deployment & adoption", text: "scoping, pilots, user training, change management, adoption metrics, SaaS integration, 0-to-1 discovery (OST), Shape Up, Kanban." },
+    { label: "Cross-functional leadership", text: "coordination up to executive level, software vendors, technical and non-technical teams." },
     { label: "AI & agentic systems", text: "multi-agent architecture, MCP, RAG, orchestration, evaluation by design, human-in-the-loop." },
     { label: "Build & ship", text: "Claude Code, FastAPI, PostgreSQL, REST APIs, OAuth2, n8n, Make, Docker, Fly.io." },
-    { label: "Discovery & delivery", text: "0-to-1 discovery (OST), workflow mapping, adoption metrics, Shape Up, Kanban." },
-    { label: "Cross-functional leadership", text: "stakeholder coordination up to leadership level, change management, training across technical and non-technical teams." },
     { label: "Field", text: "front-of-house experience in restaurants (waiter, bartender, barista)." },
     { label: "Languages", text: "English fluent (TOEIC 980/990), French native." },
   ] satisfies CvSkill[],

@@ -229,7 +229,7 @@ Aetherix, Tacet, Anima, Peritia and the orchestrator. Read the architecture: htt
 
 ### About a pilot, or a role
 
-Open to a first pilot hotel running Apaleo, and to AI Product Manager and Product Builder roles.
+Open to a first pilot hotel running Apaleo, and to AI Deployment Strategist, AI Implementation and Customer Success roles.
 
 - Book a call: https://cal.com/ivandemurard/discussion-and-introduction
 - Architecture repo: https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture

@@ -48,7 +48,7 @@ export const CLOSING_ROOMS: Record<string, Room> = {
   },
   cv: {
     title: "Discuss a role",
-    body: "Open to AI Product Manager and Product Builder roles. Let's talk! Book a call",
+    body: "Open to AI Deployment Strategist, AI Implementation and Customer Success roles. Let's talk! Book a call",
     actions: [call, email, { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, icon: "person" }],
   },
   journal: {

@@ -92,7 +92,7 @@ const Contact = () => {
           Aligning tech, operations and business into services people actually use is where I come in.
         </p>
         <p className="mt-8 text-lg md:text-xl text-on-surface leading-relaxed">
-          Open to AI Product Manager and Product Builder roles.
+          Open to AI Deployment Strategist, AI Implementation and Customer Success roles.
         </p>
       </section>
 
