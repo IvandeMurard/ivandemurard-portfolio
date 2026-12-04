@@ -61,7 +61,7 @@ export const CV = {
       bullets: [
         "Led the scoping: existing systems, business requirements and target architecture.",
         "Wrote business requirements (charge re-billing, multi-occupancy), followed actions with the software vendor, IT and residence directors, and prepared the contract and SLA with legal.",
-        "DomResto, an in-house no-code meal ordering app (Airtable, Make) largely built before my arrival: followed the end of its design, improved it and fixed bugs from field feedback with a no-code consultant, and led adoption by the Versailles teams during a one-month proof of concept to qualify restaurant needs.",
+        "Led adoption of an existing no-code meal ordering app in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The steering committee then chose the Versailles restaurant operating model to extend to other residences, with a few exceptions.",
         "Coordinated project governance (including a RACI), system interfaces and budget monitoring with IT leadership.",
         "Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan.",
       ],

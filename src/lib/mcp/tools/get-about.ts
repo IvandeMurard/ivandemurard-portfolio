@@ -12,7 +12,7 @@ const ABOUT = {
       role: "IT Project Manager (Consultant)",
       company: "Fortil for DomusVi",
       outcome:
-        "SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, during a one-month proof of concept in Versailles. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan.",
+        "SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The steering committee then chose the Versailles restaurant operating model to extend to other residences, with a few exceptions. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan.",
     },
     {
       range: "2023-2024",
