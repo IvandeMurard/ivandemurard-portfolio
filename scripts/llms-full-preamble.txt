@@ -19,7 +19,7 @@ CV: https://ivandemurard.com/cv. PDF: https://ivandemurard.com/Ivan_de_Murard_CV
 ## How he works
 
 1. Reading the ground. Field-level fluency in operations: boutique hotels, F&B, design partners, open-data ecosystems. He learns an environment before he designs for it.
-2. From insight to product decisions. Aetherix is the proof: built, tested on historical data, and being made pilot-ready.
+2. From insight to product decisions. Aetherix is the proof: built, tested on the Apaleo sandbox and on public restaurant data, and being made pilot-ready.
 3. Right tool for the problem. Sometimes a workflow, sometimes a checklist, sometimes an agentic system. The lightest mechanism that solves the job, with the human in the loop.
 
 ## Aetherix
