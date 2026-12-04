@@ -322,9 +322,6 @@
     "contrast-reflex": 1,
     "theatrical-fragment": 3
   },
-  "src/content/site.ts": {
-    "contrast-reflex": 1
-  },
   "src/content/systems.ts": {
     "contrast-reflex": 2,
     "theatrical-fragment": 1
@@ -351,10 +348,6 @@
   "src/pages/Atherix.tsx": {
     "contrast-reflex": 3,
     "theatrical-fragment": 1
-  },
-  "src/pages/Atrium.tsx": {
-    "contrast-reflex": 3,
-    "italic": 14
   },
   "src/pages/Compass.tsx": {
     "italic": 4
