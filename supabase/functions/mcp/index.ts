@@ -215,63 +215,67 @@ import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.24.0";
 // src/content/cv.ts
 var CV = {
   name: "Ivan de Murard",
-  title: "AI Product Builder",
+  title: "AI Deployment \xB7 Product & Customer Success",
   location: "Paris (open to relocation)",
   email: "ivandemurard@gmail.com",
   website: "ivandemurard.com",
   github: "github.com/IvandeMurard",
-  summary: "Product builder with 5 years in B2B SaaS: co-founded a SaaS company, led product inside large organisations, and now builds AI-native products from 0 to 1 by directing AI coding agents. I work across tech and non-tech teams, and I'm drawn to problems where the product still has to be made.",
+  summary: "Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I help operational teams adopt new tools, from scoping with field staff to user training. Today I design and test AI services for real workflows, directing AI coding agents.",
   founder: [
     {
-      title: "Product Builder, Hospitality agentic architecture",
+      title: "AI Product Builder \xB7 Independent project",
       dates: "Nov 2025 \u2013 present",
-      context: "Agentic systems for independent hotels: intelligence pushed into the tools staff already use, not another dashboard.",
+      context: "Agentic AI for hospitality operations, starting with food and beverage forecasting and operational decision support.",
       bullets: [
-        "Aetherix (F&B agent): one recommendation a day on WhatsApp, with the manager's reply and the actual outcome logged next to it. Built and running on the Apaleo sandbox (OAuth2, MCP) and on public data; staged for a 30-day pilot.",
-        "Anima (guest memory): keeps what guests said apart from what was inferred, and forgets what was never confirmed. Synthetic proof of concept with four memory layers and an MCP server; real guest data gated behind a data-protection assessment.",
-        "Evaluation by design: forecasting benchmarked publicly on the Kaggle Recruit dataset against a naive same-weekday baseline (the mean of the last four same weekdays), with mixed results reported as they are; 12 public ADRs.",
-        "Architecture: 5 agents around a central orchestrator, multi-tenant, with GDPR constraints designed in from the start."
+        "Aetherix (F&B agent): building and testing it on the Apaleo sandbox and on publicly available restaurant data. Pre-pilot, with no live hotel deployment and no real users.",
+        "Designing human-in-the-loop workflows, evaluation criteria and safeguards for operational recommendations.",
+        "Public benchmark on the Kaggle Recruit dataset: lower mean error than a naive same-weekday baseline, median error about level and slightly worse for the next day. Not tested on hotel data.",
+        "Anima (guest memory): synthetic proof of concept; real guest data gated behind a data-protection assessment.",
+        "Preparing a pilot validation with hospitality professionals."
       ]
     },
     {
       title: "Product Builder, Compass",
       dates: "2026 \u2013 present",
-      context: "Address-level context for commercial location decisions in Paris, built on open data.",
+      context: "Due diligence for commercial locations in Paris: what happened at an address before someone signs a lease.",
       bullets: [
-        "Product and data design, built by directing AI coding agents. A person and an AI agent see the same figures, sources and confidence levels.",
-        "Published MCP server (npm paris-compass-mcp, listed in the MCP registry)."
+        "Joined three public sources (APUR shopfront census, BODACC legal notices, INSEE Sirene) into an address-level view of 85,418 commercial units, with source, date and confidence level on every figure.",
+        "Published a read-only MCP server with six tools, so an AI agent queries the same evidence a person sees. Web demo on a sample of the 17th arrondissement.",
+        "Set what the product refuses: no single score, no rent estimate, no figure without a public source. Built by directing AI coding agents."
       ]
     },
     {
       title: "Co-founder & Product Manager, Sonor",
       dates: "2020 \u2013 2022",
-      context: "B2G SaaS helping local governments reduce noise pollution with open data.",
+      context: "An entrepreneurial open-data project helping local authorities understand urban noise pollution.",
       bullets: [
-        "Took the product from problem discovery to a working MVP and engaged local governments in a sales process, with 4 co-founders, plus one person who was both developer and data scientist (5 people).",
-        "Raised 20 000 \u20AC in grants; incubated at Matrice (Banque des Territoires)."
+        "Led discovery, requirements, roadmap prioritisation and MVP development, with 4 co-founders, plus one person who was both developer and data scientist (5 people).",
+        "Ran business development with local authorities and institutional partners, from discovery to product presentations; no commercial contract was signed.",
+        "Secured 20 000 \u20AC in grants with the founding team and developed a prototype with Matrice and Banque des Territoires."
       ]
     }
   ],
   product: [
     {
-      title: "Consultant Product Manager \xB7 DomusVi",
-      dates: "2024 to 2025",
-      context: "France's 2nd-largest private group in health and social care: 100+ establishments, a regulated health sector.",
+      title: "IT Project Manager (Consultant) \xB7 Fortil for DomusVi",
+      dates: "2024 \u2013 June 2025",
+      context: "France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.",
       bullets: [
-        "Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform.",
-        "Framing, functional specifications and a no-code POC (Airtable, Make) to validate the choices before deployment.",
-        "Coordinated the external SaaS vendor; interoperability and data governance.",
-        "Aligned 7 C-level executives; coordinated the IT department, IT, business teams, legal, marketing and the vendor.",
-        "Outcome: key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies."
+        "Led the scoping: existing systems, business requirements and target architecture.",
+        "Wrote business requirements (charge re-billing, multi-occupancy), followed actions with the software vendor, IT and residence directors, and prepared the contract and SLA with legal.",
+        "Led adoption of an existing no-code meal ordering app in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions.",
+        "Coordinated project governance (including a RACI), system interfaces and budget monitoring with IT leadership.",
+        "Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan."
       ]
     },
     {
-      title: "Consultant Product Manager, Objenious (Bouygues Telecom IoT)",
+      title: "Customer Success Manager (Consultant) \xB7 ALTEN for Objenious",
       dates: "2023 \u2013 2024",
-      context: "France's first B2B IoT operator.",
+      context: "Bouygues Telecom's B2B IoT business.",
       bullets: [
-        "Owned a data-driven tool to recover 1,9M \u20AC in unpaid invoices across a mixed European B2B customer base.",
-        "Coordinated IT, finance, sales and legal from build through adoption. 40% of the targeted debt recovered; tool adopted into standard process."
+        "Managed customer billing and debt recovery for a portfolio of B2B IoT accounts, on a receivables scope of 1,9M \u20AC.",
+        "Created a tracking dashboard and reconciled outstanding invoices with customer contracts to assess recoverability.",
+        "Coordinated recovery actions, customer communication and escalations with Sales, Finance, IT and Legal, and reported progress to management."
       ]
     },
     {
@@ -279,8 +283,9 @@ var CV = {
       dates: "2022 \u2013 2023",
       context: "SaaS platform for public open-data publishing.",
       bullets: [
-        "Owned the full customer lifecycle for 22 European cities and metro areas; zero churn.",
-        "Fed customer feedback into product and partnered with sales on upsell."
+        "Managed a portfolio of 22 European cities and metropolitan authorities across their open-data platform lifecycle.",
+        "Led kick-offs, onboarding, training and adoption plans, and monitored usage and satisfaction; three customers in the adoption plan reached its milestones.",
+        "Worked with Sales on upsell to higher subscription tiers, for more data volume and more seats, and relayed product feedback."
       ]
     }
   ],
@@ -288,13 +293,15 @@ var CV = {
     { label: "AI & agentic systems", text: "multi-agent architecture, MCP, RAG, orchestration, evaluation by design, human-in-the-loop." },
     { label: "Build & ship", text: "Claude Code, FastAPI, PostgreSQL, REST APIs, OAuth2, n8n, Make, Docker, Fly.io." },
     { label: "Discovery & delivery", text: "0-to-1 discovery (OST), workflow mapping, adoption metrics, Shape Up, Kanban." },
-    { label: "Cross-functional leadership", text: "stakeholder alignment up to C-level, change management, training across technical and non-technical teams." },
+    { label: "Cross-functional leadership", text: "stakeholder coordination up to leadership level, change management, training across technical and non-technical teams." },
     { label: "Field", text: "front-of-house experience in restaurants (waiter, bartender, barista)." },
     { label: "Languages", text: "English fluent (TOEIC 980/990), French native." }
   ],
   education: [
-    "Service Design, Interaction Design Foundation \xB7 2020",
-    "MSc Management & Entrepreneurship, Agro, IHEDREA \xB7 2012 \u2013 2017"
+    "Intensive Product Management programme, Maestro \xB7 2025",
+    "Agricultural and agrifood management and entrepreneurship, IAE Caen \xB7 2016 \u2013 2017",
+    "Master 1 programme in rural law and agricultural economics, IHEDREA \xB7 2011 \u2013 2016",
+    "Course: Service Design, How to Design Integrated Service Experiences, Interaction Design Foundation \xB7 2020"
   ]
 };
 
@@ -306,27 +313,27 @@ var ABOUT = {
   track_record: [
     {
       range: "2024-2025",
-      role: "Product Manager, SaaS",
-      company: "FORTIL for DomusVi",
-      outcome: "Key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies. Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform; no-code POC (Airtable, Make) before deployment."
+      role: "IT Project Manager (Consultant)",
+      company: "Fortil for DomusVi",
+      outcome: "SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan."
     },
     {
       range: "2023-2024",
-      role: "Product Manager, Data & Operations",
-      company: "ALTEN for Bouygues Telecom",
-      outcome: "Built a data-driven dashboard to track and recover 1.9M EUR of receivables. 40% recovered, adopted by ops teams."
+      role: "Customer Success Manager (Consultant)",
+      company: "ALTEN for Objenious (Bouygues Telecom)",
+      outcome: "Billing and debt recovery for B2B IoT accounts on a 1.9M EUR receivables scope: tracking dashboard, reconciliation with contracts, coordination with Sales, Finance, IT and Legal."
     },
     {
       range: "2022-2023",
-      role: "Customer Success Manager, Public Sector SaaS",
+      role: "Customer Success Manager",
       company: "Opendatasoft",
-      outcome: "Owned 22 European city and metropolitan clients from onboarding to production. 2 launches, zero churn."
+      outcome: "Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones. Worked with Sales on upsell to higher subscription tiers."
     },
     {
       range: "2020-2022",
       role: "Co-founder & Product Manager",
       company: "Sonor",
-      outcome: "0 to 1 B2G SaaS for urban noise mapping (open data). Backed by Matrice and Banque des Territoires, 20K EUR in grants, MVP shipped."
+      outcome: "Entrepreneurial open-data project on urban noise: discovery, MVP and prototype with Matrice and Banque des Territoires, 20K EUR in grants. No commercial contract signed."
     }
   ],
   current_builds: ["Aetherix", "Tacet", "Lore", "Paris Compass"],
