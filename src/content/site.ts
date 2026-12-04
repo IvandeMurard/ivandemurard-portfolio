@@ -21,7 +21,7 @@ export const SOCIAL_LINKS = {
 export const CONTACT = {
   kicker: "Contact",
   heading: "I design, build and evaluate AI services for operations.",
-  subline: "Open to AI Product Manager and Product Builder roles.",
+  subline: "Open to AI Deployment Strategist, AI Implementation and Customer Success roles.",
   buttons: { book: "Book a call", email: "Email Ivan", askAi: "Ask your AI" },
   allWays: "All ways to reach me",
   // The prompt behind "Ask your AI" (src/components/AskAiMenu.tsx): prefilled in Perplexity, ChatGPT and Claude, or copied.

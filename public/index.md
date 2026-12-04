@@ -70,7 +70,7 @@ Methods, tested on systems I built. [All notes](https://ivandemurard.com/journal
 
 I design, build and evaluate AI services for operations.
 
-Open to AI Product Manager and Product Builder roles.
+Open to AI Deployment Strategist, AI Implementation and Customer Success roles.
 
 - Book a call: https://cal.com/ivandemurard/discussion-and-introduction
 - Email Ivan: ivandemurard@gmail.com

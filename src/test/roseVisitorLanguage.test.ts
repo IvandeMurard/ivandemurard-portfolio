@@ -47,7 +47,7 @@ describe("a profile question in French is routed like the English one", () => {
       expect(shouldShowRoseBookingLine(q)).toBe(true);
       const prompt = await getRoseSystemPrompt({ page: { path: "/rose" }, question: q });
       expect(prompt).toContain("--- BEGIN CASE STUDY: cv ---");
-      expect(prompt).toContain("Open to AI Product Manager and Product Builder roles");
+      expect(prompt).toContain("Open to AI Deployment Strategist, AI Implementation and Customer Success roles");
       expect(prompt).toContain("Answer only from the CV reference and the Contact text");
       expect(prompt).toContain("never confirm openness to any other role");
       expect(prompt).toContain("propose_booking tool is not available");

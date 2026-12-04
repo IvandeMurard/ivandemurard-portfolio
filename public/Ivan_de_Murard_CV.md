@@ -4,11 +4,45 @@
 Paris (open to relocation)  
 ivandemurard@gmail.com · ivandemurard.com · github.com/IvandeMurard
 
-Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I help operational teams adopt new tools, from scoping with field staff to user training. Today I design and test AI services for real workflows, directing AI coding agents.
+Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I take new tools from field scoping to pilot, training and daily use. I managed 22 European local authority accounts on a SaaS platform and led a meal ordering pilot that senior residence teams ended up using unaided. Today I design and test AI services for real workflows, directing AI coding agents.
+
+## Product & Customer Roles
+
+### IT Project Manager (Consultant) · Fortil for DomusVi
+
+**2024 – June 2025**
+
+*France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.*
+
+- Led the scoping of a SaaS migration and integration project (existing systems, target architecture) and co-wrote business requirements, including charge re-billing and multi-occupancy.
+- Led a one-month proof of concept of a no-code meal ordering app in the Versailles residence: on-site and remote coaching and improvements from frontline feedback, until teams used it unaided.
+- The Versailles restaurant model, as built into the app, was carried into the new SaaS platform and chosen by the steering committee to extend to other residences, with a few exceptions.
+- Coordinated the pilot of the platform's first version in Bayonne and Versailles: test migration, key user training and multi-site rollout plan.
+- Coordinated governance across seven directors, including the IT director and the deputy managing director as sponsor: RACI, software vendor follow-up, budget monitoring, contract and SLA preparation with legal.
+
+### Customer Success Manager (Consultant) · ALTEN for Objenious
+
+**2023 – 2024**
+
+*Bouygues Telecom's B2B IoT business.*
+
+- Managed customer billing and debt recovery for a portfolio of B2B IoT accounts, on a receivables scope of 1,9M €.
+- Created a tracking dashboard and reconciled outstanding invoices with customer contracts to assess recoverability.
+- Coordinated recovery actions, customer communication and escalations with Sales, Finance, IT and Legal, and reported progress to management.
+
+### Customer Success Manager, Opendatasoft (now Huwise)
+
+**2022 – 2023**
+
+*SaaS platform for public open-data publishing.*
+
+- Managed a portfolio of 22 European cities and metropolitan authorities across their open-data platform lifecycle.
+- Led kick-offs, onboarding, training and adoption plans, and monitored usage and satisfaction; three customers in the adoption plan reached its milestones.
+- Worked with Sales on upsell to higher subscription tiers, for more data volume and more seats, and relayed product feedback.
 
 ## Founder & Builder
 
-### AI Product Builder · Independent project
+### Independent AI project
 
 **Nov 2025 – present**
 
@@ -40,46 +74,12 @@ Around five years across IT projects, SaaS implementation, customer success and 
 - Ran business development with local authorities and institutional partners, from discovery to product presentations; no commercial contract was signed.
 - Secured 20 000 € in grants with the founding team and developed a prototype with Matrice and Banque des Territoires.
 
-## Product & Customer Roles
-
-### IT Project Manager (Consultant) · Fortil for DomusVi
-
-**2024 – June 2025**
-
-*France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.*
-
-- Led the scoping: existing systems, business requirements and target architecture.
-- Wrote business requirements (charge re-billing, multi-occupancy), followed actions with the software vendor, IT and residence directors, and prepared the contract and SLA with legal.
-- Led adoption of an existing no-code meal ordering app in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions.
-- Coordinated project governance (including a RACI), system interfaces and budget monitoring with IT leadership.
-- Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan.
-
-### Customer Success Manager (Consultant) · ALTEN for Objenious
-
-**2023 – 2024**
-
-*Bouygues Telecom's B2B IoT business.*
-
-- Managed customer billing and debt recovery for a portfolio of B2B IoT accounts, on a receivables scope of 1,9M €.
-- Created a tracking dashboard and reconciled outstanding invoices with customer contracts to assess recoverability.
-- Coordinated recovery actions, customer communication and escalations with Sales, Finance, IT and Legal, and reported progress to management.
-
-### Customer Success Manager, Opendatasoft (now Huwise)
-
-**2022 – 2023**
-
-*SaaS platform for public open-data publishing.*
-
-- Managed a portfolio of 22 European cities and metropolitan authorities across their open-data platform lifecycle.
-- Led kick-offs, onboarding, training and adoption plans, and monitored usage and satisfaction; three customers in the adoption plan reached its milestones.
-- Worked with Sales on upsell to higher subscription tiers, for more data volume and more seats, and relayed product feedback.
-
 ## Skills
 
+- **Deployment & adoption:** scoping, pilots, user training, change management, adoption metrics, SaaS integration, 0-to-1 discovery (OST), Shape Up, Kanban.
+- **Cross-functional leadership:** coordination up to executive level, software vendors, technical and non-technical teams.
 - **AI & agentic systems:** multi-agent architecture, MCP, RAG, orchestration, evaluation by design, human-in-the-loop.
 - **Build & ship:** Claude Code, FastAPI, PostgreSQL, REST APIs, OAuth2, n8n, Make, Docker, Fly.io.
-- **Discovery & delivery:** 0-to-1 discovery (OST), workflow mapping, adoption metrics, Shape Up, Kanban.
-- **Cross-functional leadership:** stakeholder coordination up to leadership level, change management, training across technical and non-technical teams.
 - **Field:** front-of-house experience in restaurants (waiter, bartender, barista).
 - **Languages:** English fluent (TOEIC 980/990), French native.
 

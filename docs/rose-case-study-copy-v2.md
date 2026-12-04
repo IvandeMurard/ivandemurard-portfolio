@@ -246,5 +246,5 @@ The contact block is one shared component, written once in site.ts and used on t
 | Ask block | Label: Ask Rose. Link: What has Ivan actually built? Line: Start with the evidence. A human conversation is available when it adds context Rose cannot. |
 | Contact kicker | Contact |
 | Heading | I design, build and evaluate AI services for operations. |
-| Subline | Open to AI Product Manager and Product Builder roles. |
+| Subline | Open to AI Deployment Strategist, AI Implementation and Customer Success roles. |
 | Buttons | Book a call · Email Ivan · Ask your AI |

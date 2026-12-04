@@ -479,7 +479,7 @@ Start with the evidence. A human conversation is available when it adds context 
 
 I design, build and evaluate AI services for operations.
 
-Open to AI Product Manager and Product Builder roles.
+Open to AI Deployment Strategist, AI Implementation and Customer Success roles.
 
 - [Book a call](https://cal.com/ivandemurard/discussion-and-introduction)
 - [Email Ivan](mailto:ivandemurard@gmail.com)

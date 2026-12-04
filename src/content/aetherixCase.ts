@@ -126,5 +126,5 @@ export const TECH_LABEL = "For the technical reader: stack, evaluation contract,
 export const CLOSE = {
   kicker: "07 · Talk",
   heading: "About a pilot, or a role",
-  text: "Open to a first pilot hotel running Apaleo, and to AI Product Manager and Product Builder roles.",
+  text: "Open to a first pilot hotel running Apaleo, and to AI Deployment Strategist, AI Implementation and Customer Success roles.",
 };
