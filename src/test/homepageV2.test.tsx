@@ -104,6 +104,13 @@ describe("The hero light follows the sun over Paris", () => {
     expect(glow(container).getAttribute("aria-hidden")).toBe("true");
     expect(css).toMatch(/\.hero-glow \{ position: absolute; inset: 0; pointer-events: none; \}/);
   });
+
+  it("shows the light only: no projected window on the wall", () => {
+    const { container } = render(wrap(<HeroGlow />));
+    expect(container.querySelector(".hero-sun")).toBeNull();
+    expect(container.querySelector(".hero-sun-pane")).toBeNull();
+    expect(css).not.toMatch(/\.hero-sun\b/);
+  });
 });
 
 describe("The rooms of the homepage", () => {
