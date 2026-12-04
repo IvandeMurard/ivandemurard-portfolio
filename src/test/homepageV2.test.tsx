@@ -134,7 +134,7 @@ describe("The rooms of the homepage", () => {
 
   it("keeps the hero kicker as it was, without a clock in it", () => {
     render(wrap(<Index />));
-    expect(screen.getByText("AI Product Manager & Builder · Paris")).toBeTruthy();
+    expect(screen.getByText("AI Deployment, Product & Customer Success · Paris")).toBeTruthy();
   });
 });
 

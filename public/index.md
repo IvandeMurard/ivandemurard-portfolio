@@ -1,10 +1,12 @@
-# Ivan de Murard, AI Product Manager & Builder, Paris
+# Ivan de Murard, AI Deployment, Product & Customer Success, Paris
 
-AI Product Manager & Builder · Paris
+AI Deployment, Product & Customer Success · Paris
 
-## I build AI services for operations, and measure what they change. Before that, SaaS product manager and co-founder.
+## From field problems to better services.
 
-Every project on this site states what runs today, what was tested and what is not proven yet.
+I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor.
+
+Each project says what runs, what was tested and what is not proven yet.
 
 ## 01 · Flagship: Aetherix
 

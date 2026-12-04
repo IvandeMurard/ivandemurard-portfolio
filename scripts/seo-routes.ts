@@ -56,9 +56,9 @@ const personJsonLd = {
 export const SEO_ROUTES: SeoRoute[] = [
   {
     path: "/",
-    title: "Ivan de Murard, AI Product Manager & Builder, Paris",
+    title: "Ivan de Murard, AI Deployment, Product & Customer Success, Paris",
     description:
-      "AI Product Manager & Builder in Paris. I build AI services for operations, and measure what they change. Before that, SaaS product manager and co-founder.",
+      "AI Deployment, Product & Customer Success in Paris. From field problems to better services, with AI services designed around how operations really work.",
     type: "website",
     changefreq: "weekly",
     priority: "1.0",
