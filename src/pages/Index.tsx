@@ -123,9 +123,9 @@ const Index = () => {
   return (
     <SiteLayout>
       <Seo
-        title="Ivan de Murard, AI Product Manager & Builder, Paris"
+        title="Ivan de Murard, AI Deployment, Product & Customer Success, Paris"
         rawTitle
-        description="AI Product Manager & Builder in Paris. I build AI services for operations, and measure what they change. Before that, SaaS product manager and co-founder."
+        description="AI Deployment, Product & Customer Success in Paris. From field problems to better services, with AI services designed around how operations really work."
         path="/"
         jsonLd={[personJsonLd, { "@context": "https://schema.org", "@type": "WebSite", name: "Ivan de Murard", url: SITE.url, inLanguage: "en" }]}
       />
@@ -136,15 +136,15 @@ const Index = () => {
       <Reveal as="header" className="relative pt-24 md:pt-24 pb-16 md:pb-20 px-6 md:px-10 max-w-screen-2xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px] gap-12 lg:gap-16 lg:items-start">
           <div className="max-w-[760px]" data-reveal-child>
-            <p className={`${kicker} text-secondary mb-5`}>AI Product Manager & Builder · Paris</p>
+            <p className={`${kicker} text-secondary mb-5`}>AI Deployment, Product & Customer Success · Paris</p>
             <h1 className="font-headline font-normal text-heading text-[38px] md:text-[54px] lg:text-[46px] xl:text-[50px] leading-[1.04] tracking-normal">
-              I build AI services for operations, and measure what they change.{" "}
-              <span className="mt-3 block text-[22px] md:text-[28px] lg:text-[26px] xl:text-[28px] leading-[1.2] text-on-surface-variant">
-                Before that, SaaS product manager and co-founder.
-              </span>
+              From field problems to better services.
             </h1>
             <p className="mt-6 text-[17px] md:text-[19px] lg:text-[17px] leading-[1.6] text-on-surface max-w-[600px]">
-              Every project on this site states what runs today, what was tested and what is not proven yet.
+              I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor.
+            </p>
+            <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] text-on-surface-variant max-w-[600px]">
+              Each project says what runs, what was tested and what is not proven yet.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-8">
               <Button asChild className="h-auto bg-primary text-on-primary px-8 py-4 rounded-md font-medium tracking-wide hover:bg-secondary hover:text-on-secondary transition-colors">
