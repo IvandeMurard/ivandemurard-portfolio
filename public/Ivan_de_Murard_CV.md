@@ -1,9 +1,10 @@
 # Ivan de Murard
 
-**AI Product Builder** · Paris (open to relocation)  
+**AI Deployment · Product & Customer Success**  
+Paris (open to relocation)  
 ivandemurard@gmail.com · ivandemurard.com · github.com/IvandeMurard
 
-Around five years of experience across IT projects, SaaS implementation, customer success and entrepreneurship. Currently exploring AI-enabled operational services through hands-on product building, directing AI coding agents.
+Around five years across IT projects, SaaS implementation, customer success and entrepreneurship. I help operational teams adopt new tools, from scoping with field staff to user training. Today I design and test AI services for real workflows, directing AI coding agents.
 
 ## Founder & Builder
 
@@ -23,10 +24,11 @@ Around five years of experience across IT projects, SaaS implementation, custome
 
 **2026 – present**
 
-*Address-level context for commercial location decisions in Paris, built on open data.*
+*Due diligence for commercial locations in Paris: what happened at an address before someone signs a lease.*
 
-- Product and data design, built by directing AI coding agents. A person and an AI agent see the same figures, sources and confidence levels.
-- Published MCP server (npm paris-compass-mcp, listed in the MCP registry).
+- Joined three public sources (APUR shopfront census, BODACC legal notices, INSEE Sirene) into an address-level view of 85,418 commercial units, with source, date and confidence level on every figure.
+- Published a read-only MCP server with six tools, so an AI agent queries the same evidence a person sees. Web demo on a sample of the 17th arrondissement.
+- Set what the product refuses: no single score, no rent estimate, no figure without a public source. Built by directing AI coding agents.
 
 ### Co-founder & Product Manager, Sonor
 
@@ -47,9 +49,10 @@ Around five years of experience across IT projects, SaaS implementation, custome
 *France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.*
 
 - Led the scoping: existing systems, business requirements and target architecture.
-- Defined functional requirements for food and beverage, tenancy management and billing with business teams and external software vendors; worked on a no-code proof of concept for food and beverage.
-- Coordinated stakeholders, project governance (including a RACI), system interfaces, vendor contractual requirements and budget monitoring with IT leadership.
-- Coordinated the pilot and the delivery of the initial solution, trained key users and prepared the multi-site rollout plan.
+- Wrote business requirements (charge re-billing, multi-occupancy), followed actions with the software vendor, IT and residence directors, and prepared the contract and SLA with legal.
+- DomResto, an in-house no-code meal ordering app (Airtable, Make) largely built before my arrival: followed the end of its design, improved it and fixed bugs from field feedback with a no-code consultant, and led adoption by the Versailles teams during a one-month proof of concept to qualify restaurant needs.
+- Coordinated project governance (including a RACI), system interfaces and budget monitoring with IT leadership.
+- Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan.
 
 ### Customer Success Manager (Consultant) · ALTEN for Objenious
 
@@ -69,7 +72,7 @@ Around five years of experience across IT projects, SaaS implementation, custome
 
 - Managed a portfolio of 22 European cities and metropolitan authorities across their open-data platform lifecycle.
 - Led kick-offs, onboarding, training and adoption plans, and monitored usage and satisfaction; three customers in the adoption plan reached its milestones.
-- Coordinated with business teams, IT, Product and Sales: ongoing support, product feedback and collaboration on upsell and cross-sell opportunities.
+- Worked with Sales on upsell to higher subscription tiers, for more data volume and more seats, and relayed product feedback.
 
 ## Skills
 

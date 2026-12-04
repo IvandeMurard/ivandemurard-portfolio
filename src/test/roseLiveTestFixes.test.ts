@@ -19,7 +19,7 @@ describe("Rose's live-test rules", () => {
     const d = CV.product.find((r) => r.title.includes("DomusVi"));
     if (!d) throw new Error("DomusVi missing from CV");
     expect(d.title).toBe("IT Project Manager (Consultant) · Fortil for DomusVi");
-    expect(d.bullets.at(-1)).toBe("Coordinated the pilot and the delivery of the initial solution, trained key users and prepared the multi-site rollout plan.");
+    expect(d.bullets.at(-1)).toBe("Coordinated the pilot of the first version of the new SaaS platform in the Bayonne and Versailles residences, trained key users and prepared the multi-site rollout plan.");
     const prompt = await getRoseSystemPrompt({ page: { path: "/cv" }, question: "What did Ivan do at DomusVi?" });
     expect(prompt).not.toMatch(/DomusVi[^\n]{0,80}delivered the MVP/i);
     for (const f of ["src/content/site.ts", "public/llms.txt", "scripts/llms-full-preamble.txt", "src/lib/mcp/tools/get-about.ts"])

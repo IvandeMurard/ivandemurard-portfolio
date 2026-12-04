@@ -12,7 +12,7 @@ const ABOUT = {
       role: "IT Project Manager (Consultant)",
       company: "Fortil for DomusVi",
       outcome:
-        "SaaS migration and integration project for senior living residences and home care services: scoping, functional requirements, vendor and stakeholder coordination, budget monitoring. Coordinated the pilot and the initial delivery, trained key users and prepared the multi-site rollout plan.",
+        "SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, during a one-month proof of concept in Versailles. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan.",
     },
     {
       range: "2023-2024",
@@ -26,7 +26,7 @@ const ABOUT = {
       role: "Customer Success Manager",
       company: "Opendatasoft",
       outcome:
-        "Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones.",
+        "Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones. Worked with Sales on upsell to higher subscription tiers.",
     },
     {
       range: "2020-2022",
