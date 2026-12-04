@@ -69,9 +69,9 @@ export const SEO_ROUTES: SeoRoute[] = [
   },
   {
     path: "/atrium",
-    title: "About Ivan de Murard, Product Builder · Ivan de Murard",
+    title: "About Ivan de Murard · Ivan de Murard",
     description:
-      "Ivan de Murard is a product builder based in Paris. Five years across start-ups, scale-ups and large groups, plus two years co-founding Sonor. Convictions, method, and track record.",
+      "From business operations to AI-enabled services. Ivan de Murard works across product, technology and operations, with a background in software implementation, customer success and entrepreneurship.",
     type: "profile",
     changefreq: "monthly",
     priority: "0.8",

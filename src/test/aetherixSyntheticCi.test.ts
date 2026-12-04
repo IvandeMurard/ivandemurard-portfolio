@@ -14,11 +14,19 @@ describe("Aetherix CI gate wording", () => {
     }
   });
 
-  it("the Atrium blurb states today's stage and the snapshot matches it", () => {
+  // Known skip (4 Dec 2026): the validated About rewrite removes the "What I'm building" list that carried this
+  // blurb. The test below keeps the part that still holds. For Ivan to confirm or replace.
+  it.skip("the Atrium blurb states today's stage and the snapshot matches it", () => {
     const blurb = "Built to forecast covers every day from each hotel's own data. Today: evaluated on historical data and staged on the Apaleo sandbox; staffing and waste outcomes are pilot hypotheses, not measured results.";
     expect(readFileSync("src/content/site.ts", "utf8")).toContain(blurb);
     expect(readFileSync("prerendered/atrium.html", "utf8")).toContain(blurb);
     expect(readFileSync("prerendered/atrium.html", "utf8")).not.toContain("against real data");
   });
-});
 
+  it("the About snapshot states the pre-pilot limits", () => {
+    const html = readFileSync("prerendered/atrium.html", "utf8");
+    expect(html).toContain("It is pre-pilot, built and tested on the Apaleo sandbox and on public restaurant data");
+    expect(html).toContain("no hotel and no real user yet");
+    expect(html).not.toContain("against real data");
+  });
+});
