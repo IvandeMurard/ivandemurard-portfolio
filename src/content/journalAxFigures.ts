@@ -83,7 +83,7 @@ export const AX_SHARED_FACT = {
   status: STATUSES.aetherix.word,
   boundary: STATUSES.aetherix.note,
   agentText: statusLine("aetherix"),
-  caption: "Source excerpts, not a recorded Rose answer or a live MCP call. Rose can still misread the source; her answer must be checked against it.",
+  caption: "These excerpts show maintained sources. No Rose answer or MCP call was recorded for this comparison. Rose can still misread the source; her answer must be checked against it.",
 };
 
 export const AX_FACT_SURFACES = [
@@ -141,7 +141,7 @@ export const axFigureMarkdown = (id: AxFigureId): string => {
       return [AX_BRICKS.map((b) => `${b.short}: ${b.text}`).join("\n"), AX_BRICKS_CAPTION].join("\n\n");
     case "readers":
       return [
-        `${AX_SHARED_FACT.project}: ${AX_SHARED_FACT.status}. ${AX_SHARED_FACT.boundary}`,
+        `${AX_SHARED_FACT.project} is ${AX_SHARED_FACT.status}. ${AX_SHARED_FACT.boundary}`,
         ...AX_FACT_SURFACES.map((s) => `**${s.reader}** (${s.via})\n\n${s.text}`),
         AX_SHARED_FACT.caption,
         table(AX_READERS_HEAD, AX_READERS_ROWS),

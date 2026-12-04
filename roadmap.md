@@ -164,5 +164,5 @@
 - [x] Bring the working demo before the sandbox status in mobile reading order while preserving the desktop layout and published facts. Verified at 390/800/1280/1440 in Day/Dusk with reduced motion, no overflow or runtime errors; 26 targeted tests pass. Real devices and numerical contrast not rechecked; not published.
 
 # AX comparative reading thread
-- [ ] Replace the generic reader cards with Aetherix's shared status and evidence boundary, distinguish source excerpts from live answers, and fold the seven historical milestones. Verify both themes, four widths, keyboard disclosure and machine-readable parity; no publication or function deployment authorized.
+- [x] Replace the generic reader cards with Aetherix's shared status and evidence boundary, distinguish source excerpts from live answers, and fold the seven historical milestones. Checked 390/800/1280/1440 in Day/Dusk with reduced motion, keyboard disclosure, no overflow or runtime errors. 1351 tests pass, 4 existing skips; build telemetry OK. Mirrors and article pre-render refreshed locally; generated public/MCP files excluded from the commit and regenerated on build. Real devices, screen readers, numerical contrast and live Rose/MCP responses not checked. Nothing published or deployed.
 
