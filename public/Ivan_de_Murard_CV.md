@@ -3,20 +3,21 @@
 **AI Product Builder** · Paris (open to relocation)  
 ivandemurard@gmail.com · ivandemurard.com · github.com/IvandeMurard
 
-Product builder with 5 years in B2B SaaS: co-founded a SaaS company, led product inside large organisations, and now builds AI-native products from 0 to 1 by directing AI coding agents. I work across tech and non-tech teams, and I'm drawn to problems where the product still has to be made.
+Around five years of experience across IT projects, SaaS implementation, customer success and entrepreneurship. Currently exploring AI-enabled operational services through hands-on product building, directing AI coding agents.
 
 ## Founder & Builder
 
-### Product Builder, Hospitality agentic architecture
+### AI Product Builder · Independent project
 
 **Nov 2025 – present**
 
-*Agentic systems for independent hotels: intelligence pushed into the tools staff already use, not another dashboard.*
+*Agentic AI for hospitality operations, starting with food and beverage forecasting and operational decision support.*
 
-- **[Aetherix](/aetherix) (F&B agent):** one recommendation a day on WhatsApp, with the manager's reply and the actual outcome logged next to it. Built and running on the Apaleo sandbox (OAuth2, MCP) and on public data; staged for a 30-day pilot.
-- **[Anima](/anima) (guest memory):** keeps what guests said apart from what was inferred, and forgets what was never confirmed. Synthetic proof of concept with four memory layers and an MCP server; real guest data gated behind a data-protection assessment.
-- **Evaluation by design:** forecasting benchmarked publicly on the Kaggle Recruit dataset against a naive same-weekday baseline (the mean of the last four same weekdays), with mixed results reported as they are; 12 public ADRs.
-- **Architecture:** 5 agents around a central orchestrator, multi-tenant, with GDPR constraints designed in from the start.
+- **[Aetherix](/aetherix) (F&B agent):** building and testing it on the Apaleo sandbox and on publicly available restaurant data. Pre-pilot, with no live hotel deployment and no real users.
+- Designing human-in-the-loop workflows, evaluation criteria and safeguards for operational recommendations.
+- Public benchmark on the Kaggle Recruit dataset: lower mean error than a naive same-weekday baseline, median error about level and slightly worse for the next day. Not tested on hotel data.
+- **[Anima](/anima) (guest memory):** synthetic proof of concept; real guest data gated behind a data-protection assessment.
+- Preparing a pilot validation with hospitality professionals.
 
 ### Product Builder, Compass
 
@@ -31,33 +32,34 @@ Product builder with 5 years in B2B SaaS: co-founded a SaaS company, led product
 
 **2020 – 2022**
 
-*B2G SaaS helping local governments reduce noise pollution with open data.*
+*An entrepreneurial open-data project helping local authorities understand urban noise pollution.*
 
-- Took the product from problem discovery to a working MVP and engaged local governments in a sales process, with 4 co-founders, plus one person who was both developer and data scientist (5 people).
-- Raised 20 000 € in grants; incubated at Matrice (Banque des Territoires).
+- Led discovery, requirements, roadmap prioritisation and MVP development, with 4 co-founders, plus one person who was both developer and data scientist (5 people).
+- Ran business development with local authorities and institutional partners, from discovery to product presentations; no commercial contract was signed.
+- Secured 20 000 € in grants with the founding team and developed a prototype with Matrice and Banque des Territoires.
 
 ## Product & Customer Roles
 
-### Consultant Product Manager · DomusVi
+### IT Project Manager (Consultant) · Fortil for DomusVi
 
-**2024 to 2025**
+**2024 – June 2025**
 
-*France's 2nd-largest private group in health and social care: 100+ establishments, a regulated health sector.*
+*France's second-largest private for-profit nursing-home (EHPAD) group. SaaS migration and integration project for senior living residences and home care services.*
 
-- Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform.
-- Framing, functional specifications and a no-code POC (Airtable, Make) to validate the choices before deployment.
-- Coordinated the external SaaS vendor; interoperability and data governance.
-- Aligned 7 C-level executives; coordinated the IT department, IT, business teams, legal, marketing and the vendor.
-- Outcome: key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies.
+- Led the scoping: existing systems, business requirements and target architecture.
+- Defined functional requirements for food and beverage, tenancy management and billing with business teams and external software vendors; worked on a no-code proof of concept for food and beverage.
+- Coordinated stakeholders, project governance (including a RACI), system interfaces, vendor contractual requirements and budget monitoring with IT leadership.
+- Coordinated the pilot and the delivery of the initial solution, trained key users and prepared the multi-site rollout plan.
 
-### Consultant Product Manager, Objenious (Bouygues Telecom IoT)
+### Customer Success Manager (Consultant) · ALTEN for Objenious
 
 **2023 – 2024**
 
-*France's first B2B IoT operator.*
+*Bouygues Telecom's B2B IoT business.*
 
-- Owned a data-driven tool to recover 1,9M € in unpaid invoices across a mixed European B2B customer base.
-- Coordinated IT, finance, sales and legal from build through adoption. 40% of the targeted debt recovered; tool adopted into standard process.
+- Managed customer billing and debt recovery for a portfolio of B2B IoT accounts, on a receivables scope of 1,9M €.
+- Created a tracking dashboard and reconciled outstanding invoices with customer contracts to assess recoverability.
+- Coordinated recovery actions, customer communication and escalations with Sales, Finance, IT and Legal, and reported progress to management.
 
 ### Customer Success Manager, Opendatasoft (now Huwise)
 
@@ -65,19 +67,22 @@ Product builder with 5 years in B2B SaaS: co-founded a SaaS company, led product
 
 *SaaS platform for public open-data publishing.*
 
-- Owned the full customer lifecycle for 22 European cities and metro areas; zero churn.
-- Fed customer feedback into product and partnered with sales on upsell.
+- Managed a portfolio of 22 European cities and metropolitan authorities across their open-data platform lifecycle.
+- Led kick-offs, onboarding, training and adoption plans, and monitored usage and satisfaction; three customers in the adoption plan reached its milestones.
+- Coordinated with business teams, IT, Product and Sales: ongoing support, product feedback and collaboration on upsell and cross-sell opportunities.
 
 ## Skills
 
 - **AI & agentic systems:** multi-agent architecture, MCP, RAG, orchestration, evaluation by design, human-in-the-loop.
 - **Build & ship:** Claude Code, FastAPI, PostgreSQL, REST APIs, OAuth2, n8n, Make, Docker, Fly.io.
 - **Discovery & delivery:** 0-to-1 discovery (OST), workflow mapping, adoption metrics, Shape Up, Kanban.
-- **Cross-functional leadership:** stakeholder alignment up to C-level, change management, training across technical and non-technical teams.
+- **Cross-functional leadership:** stakeholder coordination up to leadership level, change management, training across technical and non-technical teams.
 - **Field:** front-of-house experience in restaurants (waiter, bartender, barista).
 - **Languages:** English fluent (TOEIC 980/990), French native.
 
 ## Education
 
-- Service Design, Interaction Design Foundation · 2020
-- MSc Management & Entrepreneurship, Agro, IHEDREA · 2012 – 2017
+- Intensive Product Management programme, Maestro · 2025
+- Agricultural and agrifood management and entrepreneurship, IAE Caen · 2016 – 2017
+- Master 1 programme in rural law and agricultural economics, IHEDREA · 2011 – 2016
+- Course: Service Design, How to Design Integrated Service Experiences, Interaction Design Foundation · 2020

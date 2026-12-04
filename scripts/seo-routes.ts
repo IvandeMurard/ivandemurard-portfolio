@@ -44,7 +44,7 @@ const personJsonLd = {
   url: BASE_URL,
   jobTitle: "Product Builder",
   description:
-    "Product builder with five years across start-ups, scale-ups and large groups, plus two years co-founding a SaaS. Designs from operational experience, ships with AI, keeps the human at the center.",
+    "Product builder with around five years across IT projects, SaaS implementation, customer success and entrepreneurship. Designs from operational experience, ships with AI, keeps the human at the center.",
   address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
   sameAs: [
     "https://www.linkedin.com/in/ivandemurard/",

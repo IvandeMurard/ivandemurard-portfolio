@@ -52,10 +52,10 @@ Each note ends with "Apply this to your project": a checklist and a copyable bri
 
 The complete CV, including Founder & Builder, Product & Customer Roles, Skills and Education, is available at https://ivandemurard.com/cv and as Markdown at https://ivandemurard.com/Ivan_de_Murard_CV.md.
 
-- 2024 to 2025, Consultant Product Manager at FORTIL for DomusVi: key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies. Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform; no-code POC (Airtable, Make) before deployment.
-- 2023 to 2024, Product Manager at ALTEN for Bouygues Telecom: data-driven dashboard recovered 40% of 1.9M EUR receivables.
-- 2022 to 2023, Customer Success Manager at Opendatasoft: 22 European city and metropolitan clients, 2 launches, zero churn.
-- 2020 to 2022, Co-founder & Product Manager at Sonor: 0 to 1 B2G SaaS, backed by Matrice and Banque des Territoires, 20K EUR in grants.
+- 2024 to 2025, IT Project Manager (Consultant), Fortil for DomusVi. SaaS migration and integration project for senior living residences and home care services: scoping, functional requirements, vendor and stakeholder coordination, budget monitoring. Coordinated the pilot and the initial delivery, trained key users and prepared the multi-site rollout plan.
+- 2023 to 2024, Customer Success Manager (Consultant), ALTEN for Objenious (Bouygues Telecom). Billing and debt recovery for B2B IoT accounts on a 1.9M EUR receivables scope: tracking dashboard, reconciliation with contracts, coordination with Sales, Finance, IT and Legal.
+- 2022 to 2023, Customer Success Manager, Opendatasoft. Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones.
+- 2020 to 2022, Co-founder & Product Manager, Sonor. Entrepreneurial open-data project on urban noise: discovery, MVP and prototype with Matrice and Banque des Territoires, 20K EUR in grants. No commercial contract signed.
 
 
 ## Markdown representations

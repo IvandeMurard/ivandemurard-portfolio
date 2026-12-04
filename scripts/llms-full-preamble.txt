@@ -4,7 +4,7 @@
 
 Homepage statement: "Product builder. Agentic AI systems for operations." Currently building an architecture of specialised agents for hotel operations.
 
-Ivan de Murard is a product builder based in Paris, France. He has five years of product management experience across start-ups, scale-ups and large groups, plus two years as co-founder and product lead of Sonor, a B2G SaaS for urban noise mapping. He designs from operational experience, ships with AI, and keeps the human at the center.
+Ivan de Murard is a product builder based in Paris, France. He has around five years of experience across IT projects, SaaS implementation, customer success and entrepreneurship, including Sonor, a project he co-founded on urban noise data. He designs from operational experience, ships with AI, and keeps the human at the center.
 
 Contact: ivandemurard@gmail.com. Booking: https://cal.com/ivandemurard/discussion-and-introduction. LinkedIn: https://www.linkedin.com/in/ivandemurard/. GitHub: https://github.com/IvandeMurard.
 
@@ -83,10 +83,10 @@ Every address has a story. Compass reads it before you sign. Open data turned in
 
 ## Track record
 
-- 2024 to 2025, Consultant Product Manager, FORTIL for DomusVi. Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform; no-code POC (Airtable, Make) before deployment. Outcome: key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies.
-- 2023 to 2024, Product Manager, Data & Operations, ALTEN for Bouygues Telecom. Built a data-driven dashboard to track and recover 1.9M EUR of receivables. 40% recovered, adopted by ops teams.
-- 2022 to 2023, Customer Success Manager, Public Sector SaaS, Opendatasoft. Owned 22 European city and metropolitan clients from onboarding to production. 2 launches, zero churn.
-- 2020 to 2022, Co-founder & Product Manager, Sonor. 0 to 1 B2G SaaS for urban noise mapping, backed by Matrice and Banque des Territoires.
+- 2024 to 2025, IT Project Manager (Consultant), Fortil for DomusVi. SaaS migration and integration project for senior living residences and home care services: scoping, functional requirements, vendor and stakeholder coordination, budget monitoring. Coordinated the pilot and the initial delivery, trained key users and prepared the multi-site rollout plan.
+- 2023 to 2024, Customer Success Manager (Consultant), ALTEN for Objenious (Bouygues Telecom). Billing and debt recovery for B2B IoT accounts on a 1.9M EUR receivables scope: tracking dashboard, reconciliation with contracts, coordination with Sales, Finance, IT and Legal.
+- 2022 to 2023, Customer Success Manager, Opendatasoft. Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones.
+- 2020 to 2022, Co-founder & Product Manager, Sonor. Entrepreneurial open-data project on urban noise: discovery, MVP and prototype with Matrice and Banque des Territoires, 20K EUR in grants. No commercial contract signed.
 
 ## Current builds
 
@@ -107,7 +107,7 @@ Index: https://ivandemurard.com/journal. Four complementary questions: 01 Evalua
 ## Frequently asked questions
 
 Q: Who is Ivan de Murard?
-A: A Paris-based product builder with five years across start-ups, scale-ups and large groups, plus two years co-founding Sonor. He focuses on product management, service design, and agentic AI for operations.
+A: A Paris-based product builder with around five years across IT projects, SaaS implementation, customer success and entrepreneurship, including co-founding Sonor. He focuses on product management, service design, and agentic AI for operations.
 
 Q: What is Aetherix?
 A: The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.

@@ -15,11 +15,11 @@ const grade = (id: string, answer: string) => {
 };
 
 describe("Rose's live-test rules", () => {
-  it("DomusVi: never MVP; deployment planned, in the CV and Rose's facts", async () => {
+  it("DomusVi: never MVP; rollout only prepared, in the CV and Rose's facts", async () => {
     const d = CV.product.find((r) => r.title.includes("DomusVi"));
     if (!d) throw new Error("DomusVi missing from CV");
-    expect(d.title).toBe("Consultant Product Manager · DomusVi");
-    expect(d.bullets.at(-1)).toBe("Outcome: key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies.");
+    expect(d.title).toBe("IT Project Manager (Consultant) · Fortil for DomusVi");
+    expect(d.bullets.at(-1)).toBe("Coordinated the pilot and the delivery of the initial solution, trained key users and prepared the multi-site rollout plan.");
     const prompt = await getRoseSystemPrompt({ page: { path: "/cv" }, question: "What did Ivan do at DomusVi?" });
     expect(prompt).not.toMatch(/DomusVi[^\n]{0,80}delivered the MVP/i);
     for (const f of ["src/content/site.ts", "public/llms.txt", "scripts/llms-full-preamble.txt", "src/lib/mcp/tools/get-about.ts"])
