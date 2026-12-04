@@ -115,7 +115,7 @@ export function flagRoseReaderValue(question: string, answer: string, pagePath =
     if (mention) warnings.push({
       code: "inflated_delivery_status",
       excerpt: excerptAround(answer, mention.index, mention[0].length),
-      reason: "For DomusVi, the POC and the migration were done; the deployment to 500+ users was planned, not live. Never MVP, operational, live or in production.",
+      reason: "For DomusVi, there was a pilot and an initial delivery; the deployment to 500+ users was planned, not live. Never MVP, operational, live or in production.",
     });
   }
 

@@ -46,7 +46,7 @@ const Role = ({ role }: { role: CvRole }) => (
 const Cv = () => (
   <SiteLayout title="CV">
     <Seo
-      title="CV, Ivan de Murard, AI Product Builder"
+      title="CV, Ivan de Murard, AI Deployment, Product & Customer Success"
       description="Ivan de Murard's CV: founder and builder experience, product and customer roles, skills, and education."
       path="/cv"
       type="profile"

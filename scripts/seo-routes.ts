@@ -44,7 +44,7 @@ const personJsonLd = {
   url: BASE_URL,
   jobTitle: "Product Builder",
   description:
-    "Product builder with five years across start-ups, scale-ups and large groups, plus two years co-founding a SaaS. Designs from operational experience, ships with AI, keeps the human at the center.",
+    "Product builder with around five years across IT projects, SaaS implementation, customer success and entrepreneurship. Designs from operational experience, ships with AI, keeps the human at the center.",
   address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
   sameAs: [
     "https://www.linkedin.com/in/ivandemurard/",
@@ -79,7 +79,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   {
     path: "/cv",
     markdown: "Ivan_de_Murard_CV.md",
-    title: "CV, Ivan de Murard, AI Product Builder · Ivan de Murard",
+    title: "CV, Ivan de Murard, AI Deployment, Product & Customer Success · Ivan de Murard",
     description:
       "Ivan de Murard's CV: founder and builder experience, product and customer roles, skills, and education.",
     type: "profile",

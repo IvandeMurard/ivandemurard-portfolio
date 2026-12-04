@@ -1,6 +1,5 @@
 {
   "public/Ivan_de_Murard_CV.md": {
-    "contrast-reflex": 1,
     "italic": 6
   },
   "public/aetherix.md": {
@@ -283,9 +282,6 @@
   "src/content/compass.ts": {
     "contrast-reflex": 2,
     "mood-word": 1
-  },
-  "src/content/cv.ts": {
-    "contrast-reflex": 1
   },
   "src/content/glossary.ts": {
     "contrast-reflex": 5,

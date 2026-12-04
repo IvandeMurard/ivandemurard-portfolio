@@ -9,31 +9,31 @@ const ABOUT = {
   track_record: [
     {
       range: "2024-2025",
-      role: "Product Manager, SaaS",
-      company: "FORTIL for DomusVi",
+      role: "IT Project Manager (Consultant)",
+      company: "Fortil for DomusVi",
       outcome:
-        "Key users trained; deployment planned for 500+ users across 100+ establishments and 20 agencies. Led the information-system overhaul across 3 business lines: 10+ legacy tools consolidated and migrated onto one SaaS platform; no-code POC (Airtable, Make) before deployment.",
+        "SaaS migration and integration project for senior living residences and home care services: scoping, business requirements, vendor and stakeholder coordination, budget monitoring. Led adoption of DomResto, an existing no-code meal ordering app, in the Versailles residence (one-month proof of concept). Teams were using it unaided by the end. The proof of concept carried the Versailles restaurant model, as built into the app, into the new SaaS platform, and the steering committee chose it to extend to other residences, with a few exceptions. Coordinated the pilot of the new platform's first version in Bayonne and Versailles, trained key users and prepared the multi-site rollout plan.",
     },
     {
       range: "2023-2024",
-      role: "Product Manager, Data & Operations",
-      company: "ALTEN for Bouygues Telecom",
+      role: "Customer Success Manager (Consultant)",
+      company: "ALTEN for Objenious (Bouygues Telecom)",
       outcome:
-        "Built a data-driven dashboard to track and recover 1.9M EUR of receivables. 40% recovered, adopted by ops teams.",
+        "Billing and debt recovery for B2B IoT accounts on a 1.9M EUR receivables scope: tracking dashboard, reconciliation with contracts, coordination with Sales, Finance, IT and Legal.",
     },
     {
       range: "2022-2023",
-      role: "Customer Success Manager, Public Sector SaaS",
+      role: "Customer Success Manager",
       company: "Opendatasoft",
       outcome:
-        "Owned 22 European city and metropolitan clients from onboarding to production. 2 launches, zero churn.",
+        "Portfolio of 22 European cities and metropolitan authorities: kick-offs, onboarding, training and adoption plans. Three customers in the adoption plan reached its milestones. Worked with Sales on upsell to higher subscription tiers.",
     },
     {
       range: "2020-2022",
       role: "Co-founder & Product Manager",
       company: "Sonor",
       outcome:
-        "0 to 1 B2G SaaS for urban noise mapping (open data). Backed by Matrice and Banque des Territoires, 20K EUR in grants, MVP shipped.",
+        "Entrepreneurial open-data project on urban noise: discovery, MVP and prototype with Matrice and Banque des Territoires, 20K EUR in grants. No commercial contract signed.",
     },
   ],
   current_builds: ["Aetherix", "Tacet", "Lore", "Paris Compass"],
