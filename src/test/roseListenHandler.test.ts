@@ -16,6 +16,7 @@ const memoryStore = () => {
   const store: ListenStore = {
     getCached: async (key) => cache.get(key) ?? null,
     putCached: async (key, text, s) => { cache.set(key, { audioUrl: `https://signed.example/${key}.mp3`, text, words: s.words, durationMs: s.durationMs, model: s.model }); return `https://signed.example/${key}.mp3`; },
+    allReads: async (since) => usage.filter((u) => u.at >= since).length,
     sessionReads: async (session, since) => usage.filter((u) => u.session === session && u.at >= since).length,
     charsSince: async (since) => usage.filter((u) => u.at >= since).reduce((n, u) => n + u.chars, 0),
     record: async (session, chars, cached) => { usage.push({ session, at: clock, chars, cached }); },

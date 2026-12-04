@@ -25,6 +25,7 @@ export type Database = {
           referrer: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           href: string
@@ -54,6 +55,7 @@ export type Database = {
           ok: boolean
           tool: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -75,6 +77,7 @@ export type Database = {
           slug: string | null
           tool: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -106,6 +109,7 @@ export type Database = {
           target_path: string | null
           used_chip: boolean
         }
+        ComputedFields: never
         Insert: {
           booking_source?: string | null
           created_at?: string
@@ -148,6 +152,7 @@ export type Database = {
           id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           cached?: boolean
           chars?: number
@@ -173,8 +178,9 @@ export type Database = {
           page: string | null
           referrer: string | null
           session_id: string | null
-          transcript: Json
+          transcript: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           booking_clicked?: boolean
           created_at?: string
@@ -183,7 +189,7 @@ export type Database = {
           page?: string | null
           referrer?: string | null
           session_id?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
         }
         Update: {
           booking_clicked?: boolean
@@ -193,7 +199,7 @@ export type Database = {
           page?: string | null
           referrer?: string | null
           session_id?: string | null
-          transcript?: Json
+          transcript?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -203,6 +209,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

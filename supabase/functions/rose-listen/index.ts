@@ -38,6 +38,11 @@ const storeFor = (url: string, serviceKey: string): ListenStore => {
         .eq("session_id", sessionId).gte("created_at", new Date(sinceMs).toISOString());
       return count ?? 0;
     },
+    async allReads(sinceMs) {
+      const { count } = await db.from("rose_listen_usage").select("id", { count: "exact", head: true })
+        .gte("created_at", new Date(sinceMs).toISOString());
+      return count ?? 0;
+    },
     async charsSince(sinceMs) {
       const { data } = await db.from("rose_listen_usage").select("chars").gte("created_at", new Date(sinceMs).toISOString());
       return (data ?? []).reduce((sum: number, r: { chars: number }) => sum + r.chars, 0);

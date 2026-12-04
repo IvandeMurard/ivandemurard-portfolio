@@ -13,7 +13,7 @@
  */
 import { verifyRoseTurn } from "./rose-history-signature.ts";
 import {
-  LISTEN_MAX_CHARS, LISTEN_MODEL, LISTEN_PINNED_PLAN, LISTEN_SESSION_LIMIT, LISTEN_SESSION_WINDOW_MS,
+  LISTEN_MAX_CHARS, LISTEN_MODEL, LISTEN_PINNED_PLAN, LISTEN_GLOBAL_HOURLY_LIMIT, LISTEN_SESSION_LIMIT, LISTEN_SESSION_WINDOW_MS,
   ListenProviderError, barsFromAudio, isBars, listenCacheKey, synthesizeListen, textToSend, type ListenDecoder,
   type ListenSynthesis, type ListenWord,
 } from "./listen-core.ts";
@@ -29,6 +29,8 @@ export interface ListenStore {
   putCached(key: string, text: string, s: ListenSynthesis, bars?: number[] | null): Promise<string>;
   /** Reads this session has made since the given time (cached or not). */
   sessionReads(sessionId: string, sinceMs: number): Promise<number>;
+  /** Reads made since the given time, all sessions. */
+  allReads(sinceMs: number): Promise<number>;
   /** Characters sent to ElevenLabs since the given time, all sessions. */
   charsSince(sinceMs: number): Promise<number>;
   record(sessionId: string, chars: number, cached: boolean): Promise<void>;
@@ -106,6 +108,7 @@ export async function handleListen(req: Request, deps: ListenDeps): Promise<Resp
 
   // 4. Caps.
   if (await deps.store.sessionReads(sessionId, now - LISTEN_SESSION_WINDOW_MS) >= LISTEN_SESSION_LIMIT) return speech(429, "Listen limit reached for this session");
+  if (await deps.store.allReads(now - LISTEN_SESSION_WINDOW_MS) >= LISTEN_GLOBAL_HOURLY_LIMIT) return speech(429, "Listen is busy, try again later");
 
   const key = await listenCacheKey(text, LISTEN_MODEL);
   const hit = await deps.store.getCached(key);

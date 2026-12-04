@@ -99,6 +99,13 @@
       "when": 1795280000001,
       "tag": "0013_confirm_rose_listen",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796383448838,
+      "tag": "0014_rose_events_global_cap",
+      "breakpoints": true
     }
   ]
 }

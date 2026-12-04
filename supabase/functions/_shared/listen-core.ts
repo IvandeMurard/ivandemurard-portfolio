@@ -33,6 +33,8 @@ export const LISTEN_PINNED_PLAN: ListenPlanId | null = null;
 /** Reads per session per hour, and the longest text one read may send. */
 export const LISTEN_SESSION_LIMIT = 5;
 export const LISTEN_SESSION_WINDOW_MS = 60 * 60 * 1000;
+/** Reads per hour across all sessions: session ids are chosen by the browser, so only a global cap bounds spending. */
+export const LISTEN_GLOBAL_HOURLY_LIMIT = 60;
 export const LISTEN_MAX_CHARS = 1800;
 
 /** Cached audio and timings are kept for about 90 days, then deleted (said on /privacy). */
