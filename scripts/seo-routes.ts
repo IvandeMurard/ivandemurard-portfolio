@@ -81,7 +81,7 @@ export const SEO_ROUTES: SeoRoute[] = [
     markdown: "Ivan_de_Murard_CV.md",
     title: "CV, Ivan de Murard, AI Deployment, Product & Customer Success · Ivan de Murard",
     description:
-      "Ivan de Murard's CV: founder and builder experience, product and customer roles, skills, and education.",
+      "Ivan de Murard's CV: product and customer roles, founder and builder experience, skills, and education.",
     type: "profile",
     changefreq: "monthly",
     priority: "0.8",

@@ -47,7 +47,7 @@ const Cv = () => (
   <SiteLayout title="CV">
     <Seo
       title="CV, Ivan de Murard, AI Deployment, Product & Customer Success"
-      description="Ivan de Murard's CV: founder and builder experience, product and customer roles, skills, and education."
+      description="Ivan de Murard's CV: product and customer roles, founder and builder experience, skills, and education."
       path="/cv"
       type="profile"
       markdown="/Ivan_de_Murard_CV.md"
@@ -78,16 +78,16 @@ const Cv = () => (
         <p className="mt-10 max-w-4xl font-body text-lg md:text-xl text-on-surface-variant leading-relaxed">{CV.summary}</p>
       </header>
 
-      <SectionDivider label="Founder & Builder" />
-      <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16" aria-labelledby="founder-builder">
-        <h2 id="founder-builder" className="font-headline italic text-3xl md:text-5xl text-heading mb-8">Founder & Builder</h2>
-        {CV.founder.map((role) => <Role key={role.title} role={role} />)}
-      </section>
-
       <SectionDivider label="Product & Customer Roles" />
       <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16" aria-labelledby="product-roles">
         <h2 id="product-roles" className="font-headline italic text-3xl md:text-5xl text-heading mb-8">Product & Customer Roles</h2>
         {CV.product.map((role) => <Role key={role.title} role={role} />)}
+      </section>
+
+      <SectionDivider label="Founder & Builder" />
+      <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16" aria-labelledby="founder-builder">
+        <h2 id="founder-builder" className="font-headline italic text-3xl md:text-5xl text-heading mb-8">Founder & Builder</h2>
+        {CV.founder.map((role) => <Role key={role.title} role={role} />)}
       </section>
 
       <SectionDivider label="Skills" />

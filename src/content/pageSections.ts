@@ -71,8 +71,8 @@ export const ARCHITECTURE_SECTIONS: PageSection[] = [
 ];
 
 export const CV_SECTIONS: PageSection[] = [
-  same("founder-builder", "Founder & Builder"),
   same("product-roles", "Product & Customer Roles"),
+  same("founder-builder", "Founder & Builder"),
   same("skills", "Skills"),
   same("education", "Education"),
 ];
