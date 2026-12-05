@@ -197,3 +197,39 @@ export const sunLight = (minutes: number, sun: SunTimes): SunLight => {
   if (minutes >= sun.sunset && minutes < dusk) return { phase: "dusk", progress: 1, height: 0, glow: 1 - (minutes - sun.sunset) / Math.max(1, dusk - sun.sunset) };
   return { phase: "night", progress: minutes >= sun.sunset ? 1 : 0, height: 0, glow: 0 };
 };
+
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+const ease = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
+
+/** Continuous, bounded light levels; the palette itself belongs to the CSS tokens.
+ * The arc is a visual approximation, not an ephemeris or a scattering simulation.
+ * Dusk is the visitor's indoor lighting choice, never an automatic theme change.
+ */
+export const heroAmbience = (minutes: number, mood: "day" | "dusk", sun: SunTimes) => {
+  const light = sunLight(minutes, sun);
+  const morning = 1 - ease(light.progress / 0.35);
+  const late = ease((light.progress - 0.65) / 0.35);
+  const solar = mood === "day" && light.phase === "day"
+    ? (0.6 + 0.4 * light.height) * ease((minutes - sun.sunrise) / 45) * (1 - ease((minutes - sun.sunset + 60) / 60)) : 0;
+  const dawn = light.phase === "dawn" || (light.phase === "day" && minutes < sun.sunrise + 45);
+  const sunset = light.phase === "dusk" || (light.phase === "day" && minutes > sun.sunset - 60);
+  const twilight = light.phase === "day"
+    ? dawn ? 1 - ease((minutes - sun.sunrise) / 45) : sunset ? ease((minutes - sun.sunset + 60) / 60) : 0
+    : light.phase === "night" ? 0 : ease(light.glow);
+  // Dawn advances from night to gold; sunset reverses from gold to night.
+  const palette = light.phase === "day" ? 1 : ease(light.glow);
+  return {
+    phase: light.phase,
+    x: 8 + 84 * light.progress,
+    y: 42 - 36 * light.height,
+    morning: solar * morning,
+    midday: solar * (1 - morning - late),
+    late: solar * late,
+    lamp: mood === "dusk" ? 1 : light.phase === "day" ? 0 : 1 - ease(light.glow),
+    twilight: mood === "day" ? twilight * 0.85 : 0,
+    palette: dawn ? "dawn" : "sunset",
+    early: ease(palette * 3),
+    middle: ease(palette * 3 - 1),
+    gold: ease(palette * 3 - 2),
+  };
+};

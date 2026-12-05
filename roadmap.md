@@ -1,3 +1,7 @@
+# Homepage solar light
+- [x] Implement the approved left-to-right seasonal sun course, cool dawn, warm multicolour sunset and indoor night relay without a window projection or automatic mood changes.
+- [x] Verify solar boundaries and seasonal intensity; 42 targeted tests pass. Forty fixed-time browser states checked at 390/800/1280/1440 in Day/Dusk with reduced motion, no overflow or runtime errors; build telemetry OK. Full suite: 1355 passed, 5 skipped, 3 failures outside this change (generatedMirrorDates content drift and two styleRules failures on the AX Markdown mirror). Real devices, numerical contrast and a full-day real-time observation unverified. Nothing published or deployed.
+
 # Aetherix reading rhythm
 - [x] Replace chapter 02's four-column grid with one connected reading sequence, keeping the published steps and pilot limits unchanged. Checked at 390/800/1280/1440 in Day/Dusk with reduced motion, no horizontal overflow or runtime errors; build telemetry OK. Suite: 1344 passed, 4 existing skips, one pre-existing obsolete Rose style allowlist failure. No publication or deployment; physical devices unverified.
 - [x] Chapter 03: emphasize distribution, unframe the shared parties diagram and disclose the remaining product decisions without changing facts. Keyboard disclosure, no overflow or runtime errors at 390/800/1280/1440 in Day/Dusk; suite unchanged (one pre-existing Rose allowlist failure).

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useMood } from "@/components/MoodProvider";
-import { heroLight, sunTimes, useParisNow, type HeroLight } from "@/lib/parisClock";
+import { heroAmbience, heroLight, sunTimes, useParisNow, type HeroLight } from "@/lib/parisClock";
 
 const LIGHTS: HeroLight[] = ["morning", "midday", "late", "dusk"];
 
@@ -10,11 +10,9 @@ let arrived = false;
 export const resetHeroArrival = () => { arrived = false; };
 
 /**
- * The light of the homepage hero: a soft radial glow from the top right, warmer or paler with the sun over Paris
- * (sunrise and sunset computed in parisClock.ts, from the nav clock's own source), always the lamp glow in the Dusk
- * mood. The hour never changes the mood.
- * All four layers are mounted and only the active one is visible, so a change of period (or of mood) is a crossfade.
- * A fine mineral grain gives the wall its matter.
+ * A diffuse light moving with Paris time and seasonal solar height, with distinct dawn and sunset palettes.
+ * Layers stay mounted for continuous blending. At night, or in Dusk mood, an indoor glow takes over.
+ * Only geometry and blend levels come from the clock; all colours remain CSS tokens.
  */
 export const HeroGlow = () => {
   const { mood, preview } = useMood();
@@ -22,13 +20,24 @@ export const HeroGlow = () => {
   const m = preview ?? mood;
   const sun = sunTimes(date);
   const active = heroLight(minutes, m, sun);
+  const light = heroAmbience(minutes, m, sun);
+  const style = {
+    "--sun-x": `${light.x}%`, "--sun-y": `${light.y}%`,
+    "--light-morning": light.morning, "--light-midday": light.midday,
+    "--light-late": light.late, "--light-lamp": light.lamp,
+    "--light-twilight": light.twilight,
+    "--twilight-early": `${light.early * 100}%`,
+    "--twilight-middle": `${light.middle * 100}%`,
+    "--twilight-gold": `${light.gold * 100}%`,
+  } as CSSProperties;
   const [arrive] = useState(() => !arrived);
   useEffect(() => { arrived = true; }, []);
   return (
-    <div aria-hidden="true" className="hero-glow" data-hero-glow={active} {...(arrive ? { "data-arrive": "" } : {})}>
+    <div aria-hidden="true" className="hero-glow" style={style} data-hero-glow={active} data-sun-phase={light.phase} data-twilight={light.palette} {...(arrive ? { "data-arrive": "" } : {})}>
       {LIGHTS.map((l) => (
         <div key={l} className="hero-glow-layer" data-light={l} {...(l === active ? { "data-active": "" } : {})} />
       ))}
+      <div className="hero-glow-layer hero-twilight" />
       <div className="hero-grain" />
     </div>
   );

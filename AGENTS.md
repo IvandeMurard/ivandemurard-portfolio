@@ -1,4 +1,5 @@
 # Project rules
+- HeroGlow reads continuous geometry and blend levels from the shared Paris clock; atmospheric palettes live in CSS tokens and Dusk keeps indoor light, so time never overrides the visitor's mood. The solar arc and twilight colours are visual approximations, not a physical simulation.
 - The AX three-reader figure derives its status and limits from `statuses.ts`, labels Rose's lane as source evidence rather than a delivered answer, and shares its data with Markdown so comparison cannot imply unverified live results.
 - Rose milestones 01 to 04 keep decision anchors outside native disclosures; only historical context and comparisons fold, so dock navigation never targets hidden decisions.
 - Aetherix chapter 06 keeps its agent demonstration in the reading flow and its architecture in an anchor-aware disclosure, so technical detail remains reachable without repeating the main story.
