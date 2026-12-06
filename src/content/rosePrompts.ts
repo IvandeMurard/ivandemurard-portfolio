@@ -51,8 +51,8 @@ const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> 
   { match: "/cv", prompts: PROFILE },
   { match: "/atrium", prompts: PROFILE },
   { match: "/journal", prompts: [
-    p("Which Field Note should I read?", "On Field Notes: which of the four notes should I read, given what I am working on?", "technical"),
-    p("Show me how the notes connect to the projects.", "Show me how the four Field Notes connect to the projects on this site.", "technical"),
+    p("Which Field Note should I read?", "On Field Notes: which of the five notes should I read, given what I am working on?", "technical"),
+    p("Show me how the notes connect to the projects.", "Show me how the five Field Notes connect to the projects on this site.", "technical"),
   ] },
   { match: "/journal/harnesses-graders-closed-loops", prompts: [
     p("What should block an agent release?", "On the evaluation note: what should block an agent release?", "technical"),

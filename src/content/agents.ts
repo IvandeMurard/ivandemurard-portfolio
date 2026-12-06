@@ -33,6 +33,7 @@ export const AGENTS_DOC = {
     ["/llms-full.txt", "the whole site in one text file"],
     ["/index.md", "the homepage, statuses included"],
     ["/<page>.md", "the mirror of any page, e.g. /aetherix.md"],
+    ["/portfolio-graph.json", "Documented project and concept relationships, with reasons and evidence scope"],
     ["/journal/<slug>.md", "the preferred mirror of a Field Note (legacy /<slug>.md still works)"],
   ],
   exampleIntro: "Ask about a project that stopped. The answer says it stopped.",
@@ -54,6 +55,7 @@ export const AGENTS_DOC = {
       ["01 Evaluate", "How do you know an agent is working?", "/journal/harnesses-graders-closed-loops"],
       ["02 Set boundaries", "Where should an agent's responsibility end?", "/journal/agent-boundaries-aetherix"],
       ["03 Learn", "Whose truth should an agent learn from?", "/journal/whose-truth-is-the-ground-truth"],
+      ["05 Record decisions", "What happens after a recommendation?", "/journal/decision-ledger"],
       ["04 Be read", "What does each reader of your product actually get?", "/journal/one-text-three-readers"],
     ],
     modes: [

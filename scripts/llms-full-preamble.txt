@@ -26,7 +26,7 @@ CV: https://ivandemurard.com/cv. PDF: https://ivandemurard.com/Ivan_de_Murard_CV
 
 URL: https://ivandemurard.com/aetherix. Meta-repo (public): https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture.
 
-Aetherix. The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet. Full narrative: https://ivandemurard.com/aetherix.md
+Aetherix. The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet. Full narrative: https://ivandemurard.com/aetherix.md
 
 Roadmap. Phase 0 Validation done · Phase 1 Observability done · Phase 2 Receipts done · Phase 3 Pilot current · Phase 4 Scale planned (Mews, POS, Federated HiveMemory, Context Graph, Anima) · Phase 5 Vision planned (Revenue Orchestrator).
 
@@ -98,7 +98,7 @@ Every address has a story. Compass reads it before you sign. Open data turned in
 
 ## Field Notes
 
-Index: https://ivandemurard.com/journal. Four complementary questions: 01 Evaluate (how do you know an agent is working?), 02 Set boundaries (where should an agent's responsibility end?), 03 Learn (whose truth should an agent learn from?), 04 Be read (what does each reader of your product actually get?). Notes teach methods; case studies and public repositories hold the evidence. Each note ends with a checklist and a copyable brief for the reader's own agent. Preferred Markdown form: /journal/<slug>.md.
+Index: https://ivandemurard.com/journal. Five complementary questions: 01 Evaluate (how do you know an agent is working?), 02 Set boundaries (where should an agent's responsibility end?), 03 Learn (whose truth should an agent learn from?), 04 Be read (what does each reader of your product actually get?). Notes teach methods; case studies and public repositories hold the evidence. Each note ends with a checklist and a copyable brief for the reader's own agent. Preferred Markdown form: /journal/<slug>.md.
 
 - What is an LLM evaluation harness? Graders, protocols and closed loops for AI agents (2026-07-31). URL: https://ivandemurard.com/journal/harnesses-graders-closed-loops. A working vocabulary for building evaluation into AI products from day one: case set, grader, harness, protocol, open loop, closed loop. Covers the three arms of evaluation, "working" against "reliable" across five dimensions, the reliability pyramid, evaluation as a contract, acceptance criteria and tiered severity, confidence, human in the loop by design or by default, and what a harness finds that no unit test sees. Tested on Aetherix and Lore.
 - Where should an agent's responsibility end? (2026-04-20). URL: https://ivandemurard.com/journal/agent-boundaries-aetherix. Prophet is a statistical forecasting library. Claude is a large language model. Keeping them as two components, rather than letting one model both predict and act, is the decision that shaped everything after it.
@@ -110,7 +110,7 @@ Q: Who is Ivan de Murard?
 A: A Paris-based product builder with around five years across IT projects, SaaS implementation, customer success and entrepreneurship, including co-founding Sonor. He focuses on product management, service design, and agentic AI for operations.
 
 Q: What is Aetherix?
-A: The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+A: The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 
 Q: What is Lore?
 A: A voice AI mentor that captures, qualifies, and leverages the tacit expertise from senior to junior collaborators. Just ask. Used by a junior technician on the shop floor, hands busy. Prototype, built at a Speechmatics hackathon in early 2026.

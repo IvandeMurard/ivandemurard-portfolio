@@ -2,7 +2,7 @@
 
 The F&B agent for boutique hotels.
 
-It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs.
+It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox.
 
 - Status: Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 - Role: AI Product Manager and Product Builder, solo · 2026
@@ -122,7 +122,7 @@ Kaggle Recruit, 30 Japanese restaurants out of 829, 1,193 scored points, determi
 
 ## 05 · The Decision Ledger (Built in Aetherix, Design as a shared layer)
 
-### The outcomes layer the others do not have
+### Connecting recommendations to outcomes
 
 Every recommendation Aetherix sends becomes one row: the context, what it recommended, what the manager said, what happened. That ledger is built, with no real user yet. The bet is to make it a layer: every agent of the architecture writes its rows there, and agents built by others read it through MCP.
 
@@ -140,7 +140,7 @@ First row: built, shown on the sandbox run at the top of the page. The other row
 
 Agents on marketplaces such as Apaleo's Agent Hub recommend. The ledger is the part that records what happened next, for Aetherix's own agents and for others'.
 
-Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design.
+Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design. See [Decision Ledger: the two feedback loops and Arm C](https://ivandemurard.com/journal/decision-ledger).
 
 #### The shared layer: design, nothing built yet
 
@@ -233,3 +233,10 @@ Open to a first pilot hotel running Apaleo, and to AI Deployment Strategist, AI 
 
 - Book a call: https://cal.com/ivandemurard/discussion-and-introduction
 - Architecture repo: https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture
+
+## Integrating into an existing hotel system
+
+- PMS: Apaleo read-only OAuth2 and MCP in sandbox.
+- POS: actual covers and sales for outcome evaluation; target, not verified live.
+- External APIs: weather and events enrich the forecast.
+- WhatsApp: existing work channel; human decision authority.

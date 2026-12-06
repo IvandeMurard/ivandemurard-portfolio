@@ -18,6 +18,7 @@ export type ApplyGuide = {
 };
 
 export const APPLY_GUIDES: Record<string, ApplyGuide> = {
+  "decision-ledger": { slug: "decision-ledger", title: "Decision Ledger", method: "Link recommendation, human decision and observed outcome.", decision: "Which signals may inform evaluation?", inputs: ["Recommendation log", "Human response", "Authoritative outcome source"], artifact: "A joined record with provenance and explicit missing outcomes.", verify: "Replay a disagreement and confirm both estimates remain distinct from observed truth.", task: ["Identify the decision and its owner.", "Define the outcome and source.", "Keep qualitative and quantitative feedback distinct."], deliverables: ["Ledger schema", "Outcome metric", "Replay test"] },
   "harnesses-graders-closed-loops": {
     slug: "harnesses-graders-closed-loops",
     title: "What is an LLM evaluation harness?",

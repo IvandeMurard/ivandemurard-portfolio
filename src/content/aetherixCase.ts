@@ -15,14 +15,14 @@ export const AETHERIX_CHAPTERS: AetherixChapter[] = [
   { id: "product-strategy", toc: "03 Product strategy", kicker: "03 · Product strategy", heading: "Understand a property the way its manager does", marks: ["Design"] },
   { id: "where-it-stands", toc: "04 What is proven", kicker: "04 · What is proven, what is not", heading: "The loop is built. The forecast is not yet proven on hotels.", marks: ["Validation"] },
   // Chapters 05 and 06: their copy is in aetherixInside.ts.
-  { id: "decision-ledger", toc: "05 The Decision Ledger", kicker: "05 · The Decision Ledger", heading: "The outcomes layer the others do not have", marks: ["Built", "Design"], markNote: { Built: "Built in Aetherix", Design: "Design as a shared layer" } },
+  { id: "decision-ledger", toc: "05 The Decision Ledger", kicker: "05 · The Decision Ledger", heading: "Connecting recommendations to outcomes", marks: ["Built", "Design"], markNote: { Built: "Built in Aetherix", Design: "Design as a shared layer" } },
   { id: "how-its-built", toc: "06 How it's built", kicker: "06 · How it's built", heading: "Specified, reviewed and tested before anything ships", marks: ["Built"] },
 ];
 
 export const HERO = {
   label: "Case study · Aetherix",
   headline: ["The F&B agent for ", "boutique hotels."],
-  lead: "It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs.",
+  lead: "It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox.",
   role: "AI Product Manager and Product Builder, solo · 2026",
   /** Never written here: the status line is the one in src/content/statuses.ts. */
   status: STATUSES.aetherix.note,

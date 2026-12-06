@@ -51,7 +51,7 @@ Source: the site's commit history.
 
 Aetherix's status is the test. A visitor sees it on the case study. Rose reads the Markdown source. An outside agent receives the status with the case study through MCP. Each needs the same boundary between what has been tested and what remains unproven.
 
-Aetherix: Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+Aetherix is Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 
 **The visitor** (/aetherix)
 
@@ -65,7 +65,7 @@ Built and tested on the Apaleo sandbox and on public restaurant data. 0 real use
 
 Status: Pre-pilot · Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 
-Source excerpts, not a recorded Rose answer or a live MCP call. Rose can still misread the source; her answer must be checked against it.
+These excerpts show maintained sources. No Rose answer or MCP call was recorded for this comparison. Rose can still misread the source; her answer must be checked against it.
 
 | Reader | What it reads | What it needs | How it fails |
 | --- | --- | --- | --- |

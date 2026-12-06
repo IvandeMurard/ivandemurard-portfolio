@@ -31,7 +31,7 @@ const TRUTH = "whose-truth-is-the-ground-truth";
 const AX = "one-text-three-readers";
 // The three notes the reference boards (docs/field-notes-prototype) cover; the fourth note has its own board (board O of the canvas), which is not in the repository.
 const SLUGS = [HARNESS, BOUNDARIES, TRUTH];
-const ALL = [...SLUGS, AX];
+const ALL = [...SLUGS, AX, "decision-ledger"];
 const OLD_TITLE = "A wrong forecast is absorbed. A wrong action reaches a guest.";
 const NEW_TITLE = "Where should an agent's responsibility end?";
 
@@ -116,7 +116,7 @@ describe("Computed meta lines", () => {
     expect(revisedLabel(7)).toBe("revised 7 times");
     expect(joinNames(["Aetherix", "Lore"])).toBe("Aetherix and Lore");
     const revisions = JOURNAL_ENTRIES.reduce((n, e) => n + (e.updates?.length ?? 0), 0);
-    expect(heroMeta()).toBe(`4 notes · revised ${revisions} times · tested on Aetherix, Lore and Rose`);
+    expect(heroMeta()).toBe(`5 notes · revised ${revisions} times · tested on Aetherix, Lore and Rose`);
     expect(revisions).toBe(14);
     expect(metaLine(entry(TRUTH))).toBe(`${entry(TRUTH).readingMinutes} min · tested on ${joinNames(testedOn(TRUTH))} · revised once`);
   });
@@ -127,9 +127,9 @@ describe("The index", () => {
     const strings = [
       INDEX_HERO.kicker, INDEX_HERO.title, INDEX_HERO.line, INDEX_COPY.startHere, INDEX_COPY.readNote, INDEX_COPY.systems, INDEX_COPY.allCases,
       INDEX_COPY.compare.lead, INDEX_COPY.compare.link, LEAD.pitch, LEAD.why, LEAD.proof.kicker, LEAD.proof.lead, LEAD.proof.steps[2].text, // step 2 and the first step were reworded on the PR 53 review
-      ...Object.entries(CARDS).filter(([slug]) => slug !== AX).map(([, c]) => c).flatMap((c) => [c.pitch.replace(/"/g, "&quot;").length ? c.pitch : "", c.moment.label, c.moment.text]),
-      ...JOURNAL_ENTRIES.filter((e) => e.slug !== AX).map((e) => e.decision),
-      ...JOURNAL_ENTRIES.filter((e) => e.slug !== HARNESS && e.slug !== AX).map((e) => e.title),
+      ...Object.entries(CARDS).filter(([slug]) => slug !== AX && slug !== "decision-ledger").map(([, c]) => c).flatMap((c) => [c.pitch.replace(/"/g, "&quot;").length ? c.pitch : "", c.moment.label, c.moment.text]),
+      ...JOURNAL_ENTRIES.filter((e) => e.slug !== AX && e.slug !== "decision-ledger").map((e) => e.decision),
+      ...JOURNAL_ENTRIES.filter((e) => e.slug !== HARNESS && e.slug !== AX && e.slug !== "decision-ledger").map((e) => e.title),
       "What is an LLM evaluation harness?",
     ];
     // The reference marks some words up (<b>): compare its text, with the tags and the entities removed.
@@ -238,7 +238,7 @@ describe("The note pattern", () => {
       }
       expect(p.kicker).not.toMatch(/^Peak/);
     }
-    for (const e of JOURNAL_ENTRIES.filter((x) => x.slug !== AX)) expect(html, e.hook).toContain(e.hook);
+    for (const e of JOURNAL_ENTRIES.filter((x) => x.slug !== AX && x.slug !== "decision-ledger")) expect(html, e.hook).toContain(e.hook);
   });
 
   it("the harness peak tells the section 12 story, without the 61/64 console, and the console stays in section 6", () => {
@@ -249,13 +249,13 @@ describe("The note pattern", () => {
     expect(entry(HARNESS).body.some((x) => x.kind === "console")).toBe(true);
     const { container } = note(HARNESS);
     // Since harness/phase-1 the peak asks a question first: two answer buttons, and no other control.
-    expect([...container.querySelector("[data-peak]")!.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Normal", "Too high"]);
+    expect([...container.querySelector("[data-peak]")!.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Pass the answer", "Reject the answer"]);
   });
 
   it("renders the failing peak box and the lead proof panel with no FAIL prefix before the sentence", () => {
     const { container } = note(HARNESS);
     const peak = container.querySelector("[data-peak]")!;
-    fireEvent.click(within(peak as HTMLElement).getByRole("button", { name: "Normal" })); // the boxes come after an answer
+    fireEvent.click(within(peak as HTMLElement).getByRole("button", { name: "Pass the answer" })); // the boxes come after an answer
     const box = Array.from(peak.querySelectorAll("p")).find((el) => el.textContent === entry(HARNESS).body.find((b): b is PeakBlock => b.kind === "peak")!.boxes[1].text);
     expect(box, "the box text renders as the sentence alone").toBeTruthy();
     expect(box!.querySelector("strong")).toBeNull();

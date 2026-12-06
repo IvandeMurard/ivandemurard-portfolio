@@ -1,0 +1,40 @@
+import type { JournalEntry } from "./journal";
+
+export const LEDGER_ENTRY: JournalEntry = {
+  slug: "decision-ledger",
+  title: "Decision Ledger: from recommendation to observed outcome",
+  decision: "For deciding what an agent should learn from",
+  hook: "A recommendation is not a result.",
+  date: "2026-12-06",
+  category: "Evaluation",
+  excerpt: "A Decision Ledger connects agent recommendations, human decisions and observed outcomes. Two feedback loops, one record, and the missing evidence for outcome evaluation (Arm C).",
+  tldr: "A Decision Ledger is a structured, auditable record connecting a recommendation to its context, human decision and observed outcome. Built and exercised in Aetherix's sandbox; a shared ledger and production outcome evaluation remain design.",
+  glance: { audience: "you are designing an agent that recommends operational decisions.", promise: "a contract for connecting human feedback to measured outcomes without confusing either with causal proof.", proof: "Aetherix sandbox scenario; no real hotel or manager." },
+  takeaways: ["Record the context and recommendation before the decision.", "Keep qualitative human feedback separate from measured outcomes.", "Use both as evidence for Arm C, not as an automatic learning signal."],
+  related: [
+    { role: "evidence", label: "Aetherix · Decision Ledger", to: "/aetherix#decision-ledger", why: "The existing implementation and sandbox example." },
+    { role: "method", label: "Evaluation harness", to: "/journal/harnesses-graders-closed-loops", why: "Arm C evaluates outcomes; Arms A and B test and monitor behaviour." },
+    { role: "method", label: "Ground truth", to: "/journal/whose-truth-is-the-ground-truth", why: "Approval and observed correctness are different signals." },
+  ],
+  body: [
+    { kind: "h2", text: "One service, three numbers", id: "one-service" },
+    { kind: "peak", aria: "Decision Ledger sandbox replay", kicker: "Aetherix · sandbox, not production", lead: "You manage breakfast tomorrow. The agent forecasts 101 guests. You expect 79. What would you record?", cols: 3,
+      challenge: { rule: "The manager retains decision authority. The actual number of covers is not known yet.", question: "Which estimate should become the ground truth?", choices: ["The manager's 79", "Neither yet"], reveal: ["79 is a human estimate, not an observed outcome.", "Correct. Both estimates remain distinct until the service ends."] },
+      boxes: [{ label: "Agent forecast", text: "101 covers", big: true }, { label: "Manager correction", text: "79 covers", big: true }, { label: "Observed outcome", text: "95 covers", note: "Forecast error 6%; manager estimate error 17% (rounded).", big: true }],
+      after: "The ledger preserves the disagreement. It does not decide who should be trusted next time." },
+    { kind: "h2", text: "Two feedback loops", id: "feedback-loops" },
+    { kind: "cards", items: [
+      { icon: "forum", title: "Qualitative · human feedback", body: "Accept, reject or correct. Record reasons when available; distinguish preference, constraint and judgement." },
+      { icon: "insights", title: "Quantitative · observed outcome", body: "Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. PMS reservations supply context, not necessarily actual covers." },
+      { icon: "verified", title: "Arm C · outcome evaluation", body: "Compare like-for-like, track missing outcomes and evaluate a predefined metric. Review findings before changing policy or model." },
+    ] },
+    { kind: "h2", text: "The record", id: "record-contract" },
+    { kind: "table", head: ["Record", "Purpose"], rows: [["Context + source + timestamp", "Reconstruct what the agent knew."], ["Recommendation + version", "Preserve the original output."], ["Human response + reason if available", "Separate judgement from execution."], ["Observed outcome + source", "Measure what happened."], ["Metric + limitations", "Evaluate without claiming causality."]], caption: "Proposed portable contract, not a claim that every field is implemented." },
+    { kind: "p", text: "A conversation log stores exchanges; a Decision Ledger links a decision to evidence before and after it. An approval is not proof of correctness. An outcome is not a counterfactual: staffing, weather or demand may have changed. No automatic policy update follows from a smaller error." },
+    { kind: "h2", text: "Evidence and limits", id: "evidence" },
+    { kind: "list", items: ["Built: Aetherix records recommendation, context, human response and outcome; tested in sandbox.", "Design: shared multi-agent ledger, production POS outcome connection and systematic Arm C evaluation.", "Not proven: real customer impact, causal attribution, or autonomous continuous learning."] },
+    { kind: "h2", text: "Apply this to your project" },
+    { kind: "apply", slug: "decision-ledger" },
+    { kind: "callout", title: "See the implementation", text: "The ledger, records and limits in the Aetherix case study.", link: { to: "/aetherix#decision-ledger", text: "Open the Decision Ledger" } },
+  ],
+};

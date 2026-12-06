@@ -4,7 +4,7 @@ Case study · Rose
 
 Status: Live, voice in pilot
 
-Last updated 2026-11-23.
+Last updated 2026-12-06.
 
 Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.
 
@@ -317,6 +317,22 @@ How Rose works. Solid lines are built; dashed lines are design.
   The same thesis, one industry over: a manager who leaves and a technician who retires take the same knowledge with them. Lore stays a standalone project.
 - Rose how she reads the site [Field Notes (agent experience)](https://ivandemurard.com/journal/one-text-three-readers)
   This Field Note shows how one source serves Rose, visitors and outside agents, each in the form they need.
+- [Aetherix](https://ivandemurard.com/aetherix) implements (sandbox) [Decision Ledger](https://ivandemurard.com/journal/decision-ledger)
+  No real manager yet.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) provides evidence for (design) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
+  Production evaluation remains design.
+- [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops) records declared [Ground truth](https://ivandemurard.com/journal/whose-truth-is-the-ground-truth)
+  Human response declares judgement, not observed correctness.
+- [PMS / POS outcomes](https://ivandemurard.com/journal/decision-ledger#feedback-loops) can supply (target) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
+  Live POS integration is not verified.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) preserves [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
+  Acceptance, rejection and correction remain separate from measured outcomes.
+- [Anima](https://ivandemurard.com/anima) applies (synthetic replay) [Temporal memory & consent](https://ivandemurard.com/anima)
+  Declared claims with purpose-specific consent and retention.
+- [Lore](https://ivandemurard.com/lore) tests using [Field Notes (evaluation harness)](https://ivandemurard.com/journal/harnesses-graders-closed-loops)
+  64-case evaluation harness on synthetic maintenance scenarios.
+- Rose shares source through [MCP & Markdown](https://ivandemurard.com/agents)
+  Public read-only MCP and Markdown mirrors.
 - [Compass](https://ivandemurard.com/compass)
   Standalone project.
 

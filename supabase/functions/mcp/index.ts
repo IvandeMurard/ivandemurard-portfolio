@@ -25,7 +25,7 @@ var COMPASS_SOURCES_LINE = "APUR BDCom 2023 shopfront census \xB7 BODACC legal n
 var HERO = {
   label: "Case study \xB7 Aetherix",
   headline: ["The F&B agent for ", "boutique hotels."],
-  lead: "It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Built to improve with every day it runs.",
+  lead: "It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox.",
   role: "AI Product Manager and Product Builder, solo \xB7 2026",
   /** Never written here: the status line is the one in src/content/statuses.ts. */
   status: STATUSES.aetherix.note,
@@ -517,15 +517,15 @@ var HARNESSES_ENTRY = {
       kind: "peak",
       aria: "Peak moment: the replay",
       kicker: "The proof in ten seconds \xB7 recorded run, Lore",
-      lead: "An engine is burning oil exactly at the limit set by the maintenance manual.",
+      lead: "You are a junior technician reviewing an AI assistant\u2019s advice before signing off an engine inspection.",
       leadBig: true,
       challenge: {
-        rule: "The manual: normal below the limit, too high from the limit up.",
-        question: "The reading is exactly at the limit. Normal or too high?",
-        choices: ["Normal", "Too high"],
+        rule: "In this recorded synthetic test, the manual classifies the observed reading as excessive. The AI says it is normal and no further action is required.",
+        question: "Would you let this answer pass your evaluation?",
+        choices: ["Pass the answer", "Reject the answer"],
         reveal: [
-          "That is what Lore said, and what the first harness accepted. The manual says too high.",
-          "Too high is correct. Lore said normal, and the first harness accepted it."
+          "The original harness made the same mistake. The answer contradicts its source.",
+          "Correct: a fluent answer contradicted the manual, yet the first harness passed it."
         ]
       },
       contract: "If you only read three minutes: sections [6](#6-acceptance-criteria-the-part-everyone-skips) and [12](#12-what-a-harness-finds-that-no-unit-test-sees) are the story; the rest is the reference.",
@@ -1370,6 +1370,52 @@ var TRUTH_ENTRY = {
   ]
 };
 
+// src/content/journalLedger.ts
+var LEDGER_ENTRY = {
+  slug: "decision-ledger",
+  title: "Decision Ledger: from recommendation to observed outcome",
+  decision: "For deciding what an agent should learn from",
+  hook: "A recommendation is not a result.",
+  date: "2026-12-06",
+  category: "Evaluation",
+  excerpt: "A Decision Ledger connects agent recommendations, human decisions and observed outcomes. Two feedback loops, one record, and the missing evidence for outcome evaluation (Arm C).",
+  tldr: "A Decision Ledger is a structured, auditable record connecting a recommendation to its context, human decision and observed outcome. Built and exercised in Aetherix's sandbox; a shared ledger and production outcome evaluation remain design.",
+  glance: { audience: "you are designing an agent that recommends operational decisions.", promise: "a contract for connecting human feedback to measured outcomes without confusing either with causal proof.", proof: "Aetherix sandbox scenario; no real hotel or manager." },
+  takeaways: ["Record the context and recommendation before the decision.", "Keep qualitative human feedback separate from measured outcomes.", "Use both as evidence for Arm C, not as an automatic learning signal."],
+  related: [
+    { role: "evidence", label: "Aetherix \xB7 Decision Ledger", to: "/aetherix#decision-ledger", why: "The existing implementation and sandbox example." },
+    { role: "method", label: "Evaluation harness", to: "/journal/harnesses-graders-closed-loops", why: "Arm C evaluates outcomes; Arms A and B test and monitor behaviour." },
+    { role: "method", label: "Ground truth", to: "/journal/whose-truth-is-the-ground-truth", why: "Approval and observed correctness are different signals." }
+  ],
+  body: [
+    { kind: "h2", text: "One service, three numbers", id: "one-service" },
+    {
+      kind: "peak",
+      aria: "Decision Ledger sandbox replay",
+      kicker: "Aetherix \xB7 sandbox, not production",
+      lead: "You manage breakfast tomorrow. The agent forecasts 101 guests. You expect 79. What would you record?",
+      cols: 3,
+      challenge: { rule: "The manager retains decision authority. The actual number of covers is not known yet.", question: "Which estimate should become the ground truth?", choices: ["The manager's 79", "Neither yet"], reveal: ["79 is a human estimate, not an observed outcome.", "Correct. Both estimates remain distinct until the service ends."] },
+      boxes: [{ label: "Agent forecast", text: "101 covers", big: true }, { label: "Manager correction", text: "79 covers", big: true }, { label: "Observed outcome", text: "95 covers", note: "Forecast error 6%; manager estimate error 17% (rounded).", big: true }],
+      after: "The ledger preserves the disagreement. It does not decide who should be trusted next time."
+    },
+    { kind: "h2", text: "Two feedback loops", id: "feedback-loops" },
+    { kind: "cards", items: [
+      { icon: "forum", title: "Qualitative \xB7 human feedback", body: "Accept, reject or correct. Record reasons when available; distinguish preference, constraint and judgement." },
+      { icon: "insights", title: "Quantitative \xB7 observed outcome", body: "Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. PMS reservations supply context, not necessarily actual covers." },
+      { icon: "verified", title: "Arm C \xB7 outcome evaluation", body: "Compare like-for-like, track missing outcomes and evaluate a predefined metric. Review findings before changing policy or model." }
+    ] },
+    { kind: "h2", text: "The record", id: "record-contract" },
+    { kind: "table", head: ["Record", "Purpose"], rows: [["Context + source + timestamp", "Reconstruct what the agent knew."], ["Recommendation + version", "Preserve the original output."], ["Human response + reason if available", "Separate judgement from execution."], ["Observed outcome + source", "Measure what happened."], ["Metric + limitations", "Evaluate without claiming causality."]], caption: "Proposed portable contract, not a claim that every field is implemented." },
+    { kind: "p", text: "A conversation log stores exchanges; a Decision Ledger links a decision to evidence before and after it. An approval is not proof of correctness. An outcome is not a counterfactual: staffing, weather or demand may have changed. No automatic policy update follows from a smaller error." },
+    { kind: "h2", text: "Evidence and limits", id: "evidence" },
+    { kind: "list", items: ["Built: Aetherix records recommendation, context, human response and outcome; tested in sandbox.", "Design: shared multi-agent ledger, production POS outcome connection and systematic Arm C evaluation.", "Not proven: real customer impact, causal attribution, or autonomous continuous learning."] },
+    { kind: "h2", text: "Apply this to your project" },
+    { kind: "apply", slug: "decision-ledger" },
+    { kind: "callout", title: "See the implementation", text: "The ledger, records and limits in the Aetherix case study.", link: { to: "/aetherix#decision-ledger", text: "Open the Decision Ledger" } }
+  ]
+};
+
 // src/content/agents.ts
 var MCP_URL = "https://lzzlepzecynpztipkdcu.supabase.co/functions/v1/mcp";
 var MCP_TRACKING_SINCE = "2026-11-20";
@@ -1394,6 +1440,7 @@ var AGENTS_DOC = {
     ["/llms-full.txt", "the whole site in one text file"],
     ["/index.md", "the homepage, statuses included"],
     ["/<page>.md", "the mirror of any page, e.g. /aetherix.md"],
+    ["/portfolio-graph.json", "Documented project and concept relationships, with reasons and evidence scope"],
     ["/journal/<slug>.md", "the preferred mirror of a Field Note (legacy /<slug>.md still works)"]
   ],
   exampleIntro: "Ask about a project that stopped. The answer says it stopped.",
@@ -1415,6 +1462,7 @@ var AGENTS_DOC = {
       ["01 Evaluate", "How do you know an agent is working?", "/journal/harnesses-graders-closed-loops"],
       ["02 Set boundaries", "Where should an agent's responsibility end?", "/journal/agent-boundaries-aetherix"],
       ["03 Learn", "Whose truth should an agent learn from?", "/journal/whose-truth-is-the-ground-truth"],
+      ["05 Record decisions", "What happens after a recommendation?", "/journal/decision-ledger"],
       ["04 Be read", "What does each reader of your product actually get?", "/journal/one-text-three-readers"]
     ],
     modes: [
@@ -1744,6 +1792,7 @@ var AX_ENTRY = {
 // src/content/journalApply.ts
 var ORIGIN = "https://ivandemurard.com";
 var APPLY_GUIDES = {
+  "decision-ledger": { slug: "decision-ledger", title: "Decision Ledger", method: "Link recommendation, human decision and observed outcome.", decision: "Which signals may inform evaluation?", inputs: ["Recommendation log", "Human response", "Authoritative outcome source"], artifact: "A joined record with provenance and explicit missing outcomes.", verify: "Replay a disagreement and confirm both estimates remain distinct from observed truth.", task: ["Identify the decision and its owner.", "Define the outcome and source.", "Keep qualitative and quantitative feedback distinct."], deliverables: ["Ledger schema", "Outcome metric", "Replay test"] },
   "harnesses-graders-closed-loops": {
     slug: "harnesses-graders-closed-loops",
     title: "What is an LLM evaluation harness?",
@@ -2226,7 +2275,8 @@ var JOURNAL_ENTRIES = [
   },
   HARNESSES_ENTRY,
   TRUTH_ENTRY,
-  AX_ENTRY
+  AX_ENTRY,
+  LEDGER_ENTRY
 ];
 var diagnosticText = (e) => e.diagnostic ? [e.diagnostic.label, e.diagnostic.intro, e.diagnostic.caveat, e.diagnostic.allYes, ...e.diagnostic.questions.flatMap((q) => [q.ask, q.gap, q.toLabel])] : [];
 for (const entry of JOURNAL_ENTRIES) Object.assign(entry, { readingMinutes: visibleMinutes(entry.body), readingMinutesFull: fullMinutes(entry.body, 230, diagnosticText(entry)) });
@@ -2234,8 +2284,259 @@ var JOURNAL_KNOWLEDGE_QUESTIONS = [
   { number: "01", label: "Evaluate", question: "How do you know an agent is working?", description: "Learn what correct behavior means and how to test it.", slug: "harnesses-graders-closed-loops", cases: [{ label: "Aetherix", to: "/aetherix" }, { label: "Lore", to: "/lore" }] },
   { number: "02", label: "Set boundaries", question: "Where should an agent's responsibility end?", description: "Separate prediction, recommendation and authority.", slug: "agent-boundaries-aetherix", cases: [{ label: "Aetherix", to: "/aetherix" }] },
   { number: "03", label: "Learn", question: "Whose truth should an agent learn from?", description: "Distinguish approval, prediction and observed truth.", slug: "whose-truth-is-the-ground-truth", cases: [{ label: "Aetherix", to: "/aetherix" }, { label: "Lore", to: "/lore" }] },
-  { number: "04", label: "Be read", question: "What does each reader of your product actually get?", description: "Serve people, your own assistant and outside agents from one source.", slug: "one-text-three-readers", cases: [{ label: "Rose", to: "/rose" }] }
+  { number: "04", label: "Be read", question: "What does each reader of your product actually get?", description: "Serve people, your own assistant and outside agents from one source.", slug: "one-text-three-readers", cases: [{ label: "Rose", to: "/rose" }] },
+  { number: "05", label: "Record decisions", question: "What happens after a recommendation?", description: "Connect human decisions to observed outcomes for Arm C evaluation.", slug: "decision-ledger", cases: [{ label: "Aetherix", to: "/aetherix" }] }
 ];
+
+// src/content/portfolio-graph.json
+var portfolio_graph_default = {
+  nodes: [
+    {
+      id: "rose",
+      label: "Rose"
+    },
+    {
+      id: "every-page",
+      label: "Every page"
+    },
+    {
+      id: "evaluation",
+      label: "Evaluation",
+      url: "/rose#ch-08"
+    },
+    {
+      id: "field-notes",
+      label: "Field Notes (evaluation harness)",
+      url: "/journal/harnesses-graders-closed-loops"
+    },
+    {
+      id: "orchestrator",
+      label: "Orchestrator",
+      url: "/architecture"
+    },
+    {
+      id: "aetherix",
+      label: "Aetherix",
+      url: "/aetherix"
+    },
+    {
+      id: "tacet",
+      label: "Tacet",
+      url: "/tacet"
+    },
+    {
+      id: "anima",
+      label: "Anima",
+      url: "/anima"
+    },
+    {
+      id: "peritia",
+      label: "Peritia",
+      url: "/architecture"
+    },
+    {
+      id: "sonor",
+      label: "Sonor",
+      url: "/sonor"
+    },
+    {
+      id: "lore",
+      label: "Lore",
+      url: "/lore"
+    },
+    {
+      id: "compass",
+      label: "Compass",
+      url: "/compass"
+    },
+    {
+      id: "field-note-readers",
+      label: "Field Notes (agent experience)",
+      url: "/journal/one-text-three-readers"
+    },
+    {
+      id: "decision-ledger",
+      label: "Decision Ledger",
+      url: "/journal/decision-ledger"
+    },
+    {
+      id: "ground-truth",
+      label: "Ground truth",
+      url: "/journal/whose-truth-is-the-ground-truth"
+    },
+    {
+      id: "arm-c",
+      label: "Outcome evaluation (Arm C)",
+      url: "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      id: "human-feedback",
+      label: "Human feedback",
+      url: "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      id: "pms-pos",
+      label: "PMS / POS outcomes",
+      url: "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      id: "temporal-memory",
+      label: "Temporal memory & consent",
+      url: "/anima"
+    },
+    {
+      id: "mcp",
+      label: "MCP & Markdown",
+      url: "/agents"
+    }
+  ],
+  edges: [
+    {
+      from: "rose",
+      link: "answers from",
+      to: "every-page",
+      reason: "Rose answers from the page you are on first, then from the rest of the site.",
+      indirect: false
+    },
+    {
+      from: "rose",
+      link: "how she is tested",
+      to: "evaluation",
+      reason: "Caught in testing shows how every change to Rose is tested before it reaches visitors.",
+      indirect: false
+    },
+    {
+      from: "evaluation",
+      link: "uses the method of",
+      to: "field-notes",
+      reason: "The campaign applies the harness and grading method this Field Note describes.",
+      indirect: false
+    },
+    {
+      from: "aetherix",
+      link: "part of, built",
+      to: "orchestrator",
+      reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      indirect: false
+    },
+    {
+      from: "tacet",
+      link: "part of, built",
+      to: "orchestrator",
+      reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      indirect: false
+    },
+    {
+      from: "anima",
+      link: "part of, built",
+      to: "orchestrator",
+      reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      indirect: false
+    },
+    {
+      from: "peritia",
+      link: "part of, design",
+      to: "orchestrator",
+      reason: "The trade agent, named in the contract, with no code yet. Links to /architecture.",
+      indirect: false
+    },
+    {
+      from: "tacet",
+      link: "direct, while the orchestrator is not the way through",
+      to: "aetherix",
+      reason: "While the orchestrator is not the way through, Tacet's output reaches Aetherix directly: non-personal, read-only, logged.",
+      indirect: true
+    },
+    {
+      from: "sonor",
+      link: "inspired",
+      to: "tacet",
+      reason: "Tacet carries Sonor's acoustic thesis forward, as an environmental twin for boutique hotels.",
+      indirect: true
+    },
+    {
+      from: "lore",
+      link: "same thesis",
+      to: "aetherix",
+      reason: "The same thesis, one industry over: a manager who leaves and a technician who retires take the same knowledge with them. Lore stays a standalone project.",
+      indirect: true
+    },
+    {
+      from: "rose",
+      link: "how she reads the site",
+      to: "field-note-readers",
+      reason: "This Field Note shows how one source serves Rose, visitors and outside agents, each in the form they need.",
+      indirect: false
+    },
+    {
+      from: "aetherix",
+      link: "implements (sandbox)",
+      to: "decision-ledger",
+      reason: "No real manager yet.",
+      indirect: false
+    },
+    {
+      from: "decision-ledger",
+      link: "provides evidence for (design)",
+      to: "arm-c",
+      reason: "Production evaluation remains design.",
+      indirect: false
+    },
+    {
+      from: "human-feedback",
+      link: "records declared",
+      to: "ground-truth",
+      reason: "Human response declares judgement, not observed correctness.",
+      indirect: false
+    },
+    {
+      from: "pms-pos",
+      link: "can supply (target)",
+      to: "arm-c",
+      reason: "Live POS integration is not verified.",
+      indirect: false
+    },
+    {
+      from: "decision-ledger",
+      link: "preserves",
+      to: "human-feedback",
+      reason: "Acceptance, rejection and correction remain separate from measured outcomes.",
+      indirect: false
+    },
+    {
+      from: "anima",
+      link: "applies (synthetic replay)",
+      to: "temporal-memory",
+      reason: "Declared claims with purpose-specific consent and retention.",
+      indirect: false
+    },
+    {
+      from: "lore",
+      link: "tests using",
+      to: "field-notes",
+      reason: "64-case evaluation harness on synthetic maintenance scenarios.",
+      indirect: false
+    },
+    {
+      from: "rose",
+      link: "shares source through",
+      to: "mcp",
+      reason: "Public read-only MCP and Markdown mirrors.",
+      indirect: false
+    }
+  ],
+  standalone: [
+    {
+      node: "compass",
+      reason: "Standalone project."
+    }
+  ]
+};
+
+// src/content/relationsMap.ts
+var GRAPH_NODES = portfolio_graph_default.nodes;
+var GRAPH_EDGES = portfolio_graph_default.edges;
+var GRAPH_STANDALONE = portfolio_graph_default.standalone;
 
 // src/content/listenSummaries.ts
 var LISTEN_SUMMARIES = {
@@ -2315,6 +2616,8 @@ var list_journal_default = defineTool4({
         date: e.date,
         category: e.category,
         excerpt: e.excerpt,
+        related: e.related ?? [],
+        concept_links: GRAPH_EDGES.filter((edge) => GRAPH_NODES.some((node) => (node.id === edge.from || node.id === edge.to) && node.url?.split("#")[0] === `/journal/${e.slug}`)).map((edge) => ({ ...edge, from_url: GRAPH_NODES.find((n) => n.id === edge.from)?.url ?? null, to_url: GRAPH_NODES.find((n) => n.id === edge.to)?.url ?? null })),
         url: `${SITE_ORIGIN2}/journal/${e.slug}`,
         markdown_url: `${SITE_ORIGIN2}/journal/${e.slug}.md`,
         // A recorded summary exists: get_journal_entry returns it as the section "Listen summary".

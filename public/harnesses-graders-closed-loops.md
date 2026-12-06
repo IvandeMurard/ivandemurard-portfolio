@@ -42,9 +42,9 @@ The numbers below come from those two repositories, not from a whitepaper. Where
 
 **The proof in ten seconds · recorded run, Lore**
 
-An engine is burning oil exactly at the limit set by the maintenance manual.
+You are a junior technician reviewing an AI assistant’s advice before signing off an engine inspection.
 
-The manual: normal below the limit, too high from the limit up. The reading is exactly at the limit. Normal or too high? (Normal or Too high) If you answer Normal: That is what Lore said, and what the first harness accepted. The manual says too high. If you answer Too high: Too high is correct. Lore said normal, and the first harness accepted it.
+In this recorded synthetic test, the manual classifies the observed reading as excessive. The AI says it is normal and no further action is required. Would you let this answer pass your evaluation? (Pass the answer or Reject the answer) If you answer Pass the answer: The original harness made the same mistake. The answer contradicts its source. If you answer Reject the answer: Correct: a fluent answer contradicted the manual, yet the first harness passed it.
 
 **1 · The answer** Lore answers that the reading is "considered NORMAL" and that "no further action is required". Fluent, confident, and wrong.
 

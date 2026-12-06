@@ -73,6 +73,7 @@ Field Notes (four complementary notes, not prerequisites of one another):
 - 01 Evaluate, "How do you know an agent is working?": /journal/harnesses-graders-closed-loops. Teaches how to measure, grade and set acceptance criteria that can block a release (grader, harness, protocol, case set, open and closed loops).
 - 02 Set boundaries, "Where should an agent's responsibility end?": /journal/agent-boundaries-aetherix. Teaches how to allocate responsibility and keep human authority: in Aetherix, forecasting and recommendation are separate components, and the manager decides.
 - 03 Learn, "Whose truth should an agent learn from?": /journal/whose-truth-is-the-ground-truth. Teaches how to choose valid feedback: a manager's approval is a declared preference, not observed correctness.
+- 05 Record decisions: /journal/decision-ledger. Connect recommendations, human decisions and observed outcomes; two feedback loops supply Arm C evidence, not proof of causal impact or autonomous learning. See /rose#ch-06 for documented concept relations.
 - 04 Be read, "What does each reader of your product actually get?": /journal/one-text-three-readers. Teaches how to serve people, an assistant and outside agents from one source: the page, the Markdown mirror, llms.txt, the MCP server and Rose are generated from the same content, with checks that fail when a surface drifts.
 - Notes teach transferable methods; case studies (Aetherix, Lore) and public repositories hold the implementation evidence. Keep the four distinct, never merge them into one generic framework.
 - Lore: the procedure (SOP) is the authoritative upstream reference; the signed work record never returns to Lore, so Lore cannot claim a closed outcome-learning loop.
@@ -128,7 +129,7 @@ Track record:
 
 Current builds: Aetherix (F&B execution agent for boutique hotels, part of a Hospitality Multi-Agent Architecture), Tacet (headless environmental twin exposed via an MCP server), Lore, Compass (Standalone projects, corpus and MCP server live, web demo on a frozen sample in the 17th arrondissement).
 
-Case studies on the site: Sonor (/sonor), Aetherix (/aetherix), Tacet (/tacet), Lore (/lore), Anima (/anima), Compass (/compass, Standalone projects). Field Notes index: /journal (four notes, see above). Point visitors to the relevant note when useful.
+Case studies on the site: Sonor (/sonor), Aetherix (/aetherix), Tacet (/tacet), Lore (/lore), Anima (/anima), Compass (/compass, Standalone projects). Field Notes index: /journal (five notes, see above). Point visitors to the relevant note when useful.
 
 Contact channels: email ivandemurard@gmail.com, cal.com booking https://cal.com/ivandemurard/discussion-and-introduction, LinkedIn https://www.linkedin.com/in/ivandemurard/, GitHub https://github.com/IvandeMurard.`;
 
@@ -238,6 +239,7 @@ const TTL_MS = 5 * 60 * 1000;
 
 // Field Notes load on demand (current note, or a note the question names), never all at once.
 export const JOURNAL_NOTES = {
+  "decision-ledger": /decision ledger|arm c|feedback loops|observed outcome/i,
   "harnesses-graders-closed-loops": /harness|grader|eval|protocol|case set|closed loop|open loop|block .*release|release gate|canary/i,
   "agent-boundaries-aetherix": /boundar|responsib|authority|human approval|approval sit|forecast.*recommend|recommend.*forecast|prophet|split|blueprint|hotel operations|decision/i,
   "whose-truth-is-the-ground-truth": /ground truth|whose truth|approval|learn from|feedback|outcome|signed work record|counterfactual/i,

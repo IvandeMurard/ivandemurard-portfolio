@@ -90,6 +90,16 @@ export const JOURNAL_META: JournalMeta[] = [
         "date": "2026-11-21"
       }
     ]
+  },
+  {
+    "slug": "decision-ledger",
+    "title": "Decision Ledger: from recommendation to observed outcome",
+    "decision": "For deciding what an agent should learn from",
+    "hook": "A recommendation is not a result.",
+    "date": "2026-12-06",
+    "readingMinutes": 1,
+    "readingMinutesFull": 2,
+    "updates": []
   }
 ];
 
@@ -151,6 +161,19 @@ export const KNOWLEDGE_QUESTIONS: KnowledgeQuestion[] = [
       {
         "label": "Rose",
         "to": "/rose"
+      }
+    ]
+  },
+  {
+    "number": "05",
+    "label": "Record decisions",
+    "question": "What happens after a recommendation?",
+    "description": "Connect human decisions to observed outcomes for Arm C evaluation.",
+    "slug": "decision-ledger",
+    "cases": [
+      {
+        "label": "Aetherix",
+        "to": "/aetherix"
       }
     ]
   }

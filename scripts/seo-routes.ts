@@ -371,6 +371,14 @@ export const SEO_ROUTES: SeoRoute[] = [
     ],
   },
   {
+    path: "/journal/decision-ledger",
+    markdown: "decision-ledger.md",
+    title: "Decision Ledger: from recommendation to observed outcome · Ivan de Murard",
+    description: "A Decision Ledger links AI recommendations, human feedback and PMS/POS outcomes for Arm C evaluation. Sandbox evidence and production limits.",
+    type: "article", changefreq: "monthly", priority: "0.7",
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: "Decision Ledger: from recommendation to observed outcome", datePublished: "2026-12-06", inLanguage: "en", author: { "@type": "Person", name: "Ivan de Murard", url: BASE_URL }, url: `${BASE_URL}/journal/decision-ledger` }],
+  },
+  {
     path: "/journal/harnesses-graders-closed-loops",
     markdown: "harnesses-graders-closed-loops.md",
     title: "What is an LLM evaluation harness? Graders, protocols and closed loops for AI agents · Ivan de Murard",

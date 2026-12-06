@@ -75,3 +75,10 @@ Open to AI Deployment Strategist, AI Implementation and Customer Success roles.
 - Book a call: https://cal.com/ivandemurard/discussion-and-introduction
 - Email Ivan: ivandemurard@gmail.com
 - Ask your AI: a menu with Perplexity (https://www.perplexity.ai/search?q=...), ChatGPT (https://chatgpt.com/?q=...) and Claude (https://claude.ai/new?q=...), each opening a new tab prefilled with: "Read https://ivandemurard.com/llms.txt and summarise what Ivan de Murard has built and shipped, and which roles he would be strong in. Cite the pages you used." "Copy the prompt" copies the same prompt for any other assistant.
+
+## Evidence across projects
+
+- [Operational integration](https://ivandemurard.com/aetherix): PMS sandbox, MCP, WhatsApp.
+- [Agent evaluation](https://ivandemurard.com/journal/harnesses-graders-closed-loops): Lore, 64 cases.
+- [Human feedback and outcomes](https://ivandemurard.com/journal/decision-ledger): Decision Ledger, sandbox.
+- [Customer deployment](https://ivandemurard.com/cv): 22 European cities, SaaS onboarding.

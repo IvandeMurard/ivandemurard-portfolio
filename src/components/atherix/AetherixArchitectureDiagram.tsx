@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 export const AetherixArchitectureDiagram = () => {
   const internalContext = [
     { icon: "hotel", title: "Apaleo PMS", sub: "OAuth, MCP read" },
+    { icon: "receipt", title: "POS", sub: "Outcome data · target, not live" },
   ];
   const externalContext = [
     { icon: "cloud", title: "Weather", sub: "Open Meteo" },

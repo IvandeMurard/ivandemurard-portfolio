@@ -86,4 +86,16 @@ export const SECTION_INDEX: SectionIndexEntry[] = [
       { id: "sources", heading: "Sources" },
     ],
   },
+  {
+    path: "/journal/decision-ledger",
+    title: "Decision Ledger: from recommendation to observed outcome",
+    short: "Decision Ledger",
+    sections: [
+      { id: "one-service", heading: "One service, three numbers" },
+      { id: "feedback-loops", heading: "Two feedback loops" },
+      { id: "record-contract", heading: "The record" },
+      { id: "evidence", heading: "Evidence and limits" },
+      { id: "apply-this-to-your-project", heading: "Apply this to your project" },
+    ],
+  },
 ];
