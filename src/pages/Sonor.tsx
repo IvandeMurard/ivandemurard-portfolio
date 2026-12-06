@@ -184,7 +184,7 @@ const Sonor = () => {
           <span className="font-label uppercase tracking-[0.2em] text-kicker text-secondary mb-6 block">
             The Hypothesis
           </span>
-          <h2 className="text-4xl md:text-5xl font-headline italic text-heading mb-12">
+          <h2 id="hypothesis-heading" className="text-4xl md:text-5xl font-headline italic text-heading mb-12">
             Our first 2020 prototype
           </h2>
           <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
@@ -210,7 +210,7 @@ const Sonor = () => {
             <span className="font-label uppercase tracking-[0.2em] text-kicker text-secondary mb-6 block">
               The Product
             </span>
-            <h2 className="text-4xl md:text-5xl font-headline italic text-heading">
+            <h2 id="product-heading" className="text-4xl md:text-5xl font-headline italic text-heading">
               From prototype to MVP.
             </h2>
           </div>
@@ -278,7 +278,7 @@ const Sonor = () => {
           {NARRATIVE.map((n) => (
             <div key={n.id} id={n.id} className="flex flex-col md:flex-row gap-6 md:gap-20 scroll-mt-24">
               <div className="w-full md:w-1/3">
-                <h2 className="text-3xl md:text-4xl font-headline italic text-heading">{n.title}</h2>
+                <h2 id={`${n.id}-heading`} className="text-3xl md:text-4xl font-headline italic text-heading">{n.title}</h2>
               </div>
               <p className="w-full md:w-2/3 text-lg md:text-xl text-on-surface-variant leading-relaxed">{n.body}</p>
             </div>

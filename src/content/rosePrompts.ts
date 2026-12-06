@@ -165,6 +165,63 @@ SECTION_PROMPTS["/rose"] = {
   ],
 };
 
+/** Compass and Sonor: starters written from each page's published copy. */
+const C = (label: string, message: string): RosePrompt => p(label, `On Compass: ${message}`, "technical");
+SECTION_PROMPTS["/compass"] = {
+  "one-address-three-questions": [
+    C("Why are these sales Probable?", "why are the sales at 10 rue Mandar marked as Probable?"),
+    C("Why are census rows withheld?", "why are the 2017 census rows withheld?"),
+  ],
+  "product-strategy": [
+    C("What gap does Compass fill?", "what gap does Compass fill for someone choosing a shopfront?"),
+    C("Why no single score?", "why does Compass refuse a single score out of 100?"),
+  ],
+  "where-ai-sits": [
+    C("Where is AI kept out?", "where is AI kept out of Compass, and why?"),
+    C("What is planned for AI?", "what is planned for AI above the scoring core?"),
+  ],
+  "one-core-two-readers": [
+    C("How do agents read Compass?", "how does the MCP server serve the same core as the map?"),
+    C("What can the MCP server do?", "what can the MCP server do, and what not?"),
+  ],
+  "how-sure-is-it": [
+    C("What do the confidence levels mean?", "what do the four confidence levels mean?"),
+    C("Why is a third Probable?", "why does about a third of the corpus stay Probable?"),
+  ],
+  "where-it-stands": [
+    C("What runs live today?", "what runs live today, and what runs on a frozen sample?"),
+    C("What is still unproven?", "what is still unproven about Compass?"),
+  ],
+};
+
+const S = (label: string, message: string): RosePrompt => p(label, `On Sonor: ${message}`, "exploring");
+SECTION_PROMPTS["/sonor"] = {
+  "hypothesis-heading": [
+    S("What was the 2020 vision?", "what was the 2020 vision of a loop between a city and its residents?"),
+    S("How did residents feed the loop?", "how did residents feed information into the loop?"),
+  ],
+  "product-heading": [
+    S("What did the MVP do?", "what did the MVP do for city teams?"),
+    S("Who was it built for?", "which city teams was the platform built for?"),
+  ],
+  "what-happened-heading": [
+    S("What did cities ask for?", "what did each city ask for around the platform?"),
+    S("Why no contract?", "why did no commercial discussion become a contract?"),
+  ],
+  "why-it-stopped-heading": [
+    S("Why stop in 2022?", "why was Sonor stopped in 2022?"),
+    S("What did discovery conclude?", "what did discovery conclude?"),
+  ],
+  "what-id-change-heading": [
+    S("What would you change?", "what would Ivan change, looking back?"),
+    S("What is a neo-agency drift?", "what was the neo-agency drift, and what did it cost?"),
+  ],
+  "what-i-applied-next-heading": [
+    S("How did Sonor shape Aetherix?", "how did the lessons from Sonor shape Aetherix?"),
+    S("Why one job first?", "why start a product with one job that can be checked?"),
+  ],
+};
+
 export const getRosePrompts = (pathname: string, sectionId?: string | null): RosePrompt[] => {
   const path = pathname.replace(/\/+$/, "") || "/";
   const section = sectionId ? SECTION_PROMPTS[path]?.[sectionId] : undefined;
