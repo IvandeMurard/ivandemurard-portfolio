@@ -95,6 +95,7 @@ export const RelationsMap = () => (
         ))}
       </ul>
     </div>
+    <details className="mt-5 border-t border-outline-variant pt-3"><summary className="cursor-pointer font-label text-sm text-heading">Explore concepts and evidence</summary><div className="mt-3 grid gap-3 sm:grid-cols-2">{GRAPH_EDGES.filter(e => !BOX[e.from] || !BOX[e.to]).map(e => <div key={e.from + e.to} className="border-t border-outline-variant pt-2 text-sm"><Link className="underline text-primary" to={GRAPH_NODES.find(n => n.id === e.from)?.url ?? "/rose"}>{nodeLabel(e.from)}</Link> <span className="text-on-surface-variant">{e.link}</span> <Link className="underline text-primary" to={GRAPH_NODES.find(n => n.id === e.to)?.url ?? "/rose"}>{nodeLabel(e.to)}</Link><p className="mt-1 text-on-surface-variant">{e.reason}</p></div>)}</div></details>
     <figcaption className="mt-4 font-body text-[15px] leading-normal text-on-surface">{R.caption}</figcaption>{" "}
     <p className="m-0 mt-1 font-body text-[15px] leading-normal text-on-surface-variant">{R.note}</p>
   </figure>

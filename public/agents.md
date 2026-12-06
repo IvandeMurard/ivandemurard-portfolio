@@ -1,6 +1,6 @@
 # ivandemurard.com · for agents
 
-Public. Read-only. No key. Last updated 2026-11-20.
+Public. Read-only. No key. Last updated 2026-12-06.
 
 > Every case study, Field Note, the homepage, the CV and this page have a Markdown mirror, and a public MCP server answers with the text a person reads. Statuses and stated limits included. Nothing is upgraded for machines.
 
@@ -32,6 +32,7 @@ https://lzzlepzecynpztipkdcu.supabase.co/functions/v1/mcp
 - /llms-full.txt · the whole site in one text file
 - /index.md · the homepage, statuses included
 - /<page>.md · the mirror of any page, e.g. /aetherix.md
+- /portfolio-graph.json · Documented project and concept relationships, with reasons and evidence scope
 - /journal/<slug>.md · the preferred mirror of a Field Note (legacy /<slug>.md still works)
 
 ## Field Notes
@@ -41,6 +42,7 @@ Field Notes teach transferable methods. Case studies and public repositories hol
 - 01 Evaluate · How do you know an agent is working? · /journal/harnesses-graders-closed-loops (markdown: /journal/harnesses-graders-closed-loops.md)
 - 02 Set boundaries · Where should an agent's responsibility end? · /journal/agent-boundaries-aetherix (markdown: /journal/agent-boundaries-aetherix.md)
 - 03 Learn · Whose truth should an agent learn from? · /journal/whose-truth-is-the-ground-truth (markdown: /journal/whose-truth-is-the-ground-truth.md)
+- 05 Record decisions · What happens after a recommendation? · /journal/decision-ledger (markdown: /journal/decision-ledger.md)
 - 04 Be read · What does each reader of your product actually get? · /journal/one-text-three-readers (markdown: /journal/one-text-three-readers.md)
 
 - Browse summaries: list_journal_entries, or /llms.txt.

@@ -1,5 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { JOURNAL_ENTRIES, JOURNAL_KNOWLEDGE_QUESTIONS } from "../../../content/journal";
+import { GRAPH_NODES, GRAPH_EDGES } from "../../../content/relationsMap";
 import { listenSummaryFor } from "../../../content/listenSummaries";
 
 const SITE_ORIGIN = "https://ivandemurard.com";
@@ -21,6 +22,8 @@ export default defineTool({
       date: e.date,
       category: e.category,
       excerpt: e.excerpt,
+      related: e.related ?? [],
+      concept_links: GRAPH_EDGES.filter(edge => GRAPH_NODES.some(node => (node.id === edge.from || node.id === edge.to) && node.url?.split("#")[0] === `/journal/${e.slug}`)).map(edge => ({ ...edge, from_url: GRAPH_NODES.find(n => n.id === edge.from)?.url ?? null, to_url: GRAPH_NODES.find(n => n.id === edge.to)?.url ?? null })),
       url: `${SITE_ORIGIN}/journal/${e.slug}`,
       markdown_url: `${SITE_ORIGIN}/journal/${e.slug}.md`,
       // A recorded summary exists: get_journal_entry returns it as the section "Listen summary".

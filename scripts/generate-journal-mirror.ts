@@ -12,6 +12,7 @@ const SLUGS = [
   "harnesses-graders-closed-loops",
   "whose-truth-is-the-ground-truth",
   "one-text-three-readers",
+  "decision-ledger",
 ];
 
 for (const slug of SLUGS) {

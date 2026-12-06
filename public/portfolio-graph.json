@@ -1,0 +1,350 @@
+{
+  "nodes": [
+    {
+      "id": "rose",
+      "label": "Rose"
+    },
+    {
+      "id": "every-page",
+      "label": "Every page"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation",
+      "url": "/rose#ch-08"
+    },
+    {
+      "id": "field-notes",
+      "label": "Field Notes (evaluation harness)",
+      "url": "/journal/harnesses-graders-closed-loops"
+    },
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator",
+      "url": "/architecture"
+    },
+    {
+      "id": "aetherix",
+      "label": "Aetherix",
+      "url": "/aetherix"
+    },
+    {
+      "id": "tacet",
+      "label": "Tacet",
+      "url": "/tacet"
+    },
+    {
+      "id": "anima",
+      "label": "Anima",
+      "url": "/anima"
+    },
+    {
+      "id": "peritia",
+      "label": "Peritia",
+      "url": "/architecture"
+    },
+    {
+      "id": "sonor",
+      "label": "Sonor",
+      "url": "/sonor"
+    },
+    {
+      "id": "lore",
+      "label": "Lore",
+      "url": "/lore"
+    },
+    {
+      "id": "compass",
+      "label": "Compass",
+      "url": "/compass"
+    },
+    {
+      "id": "field-note-readers",
+      "label": "Field Notes (agent experience)",
+      "url": "/journal/one-text-three-readers"
+    },
+    {
+      "id": "decision-ledger",
+      "label": "Decision Ledger",
+      "url": "/journal/decision-ledger"
+    },
+    {
+      "id": "ground-truth",
+      "label": "Ground truth",
+      "url": "/journal/whose-truth-is-the-ground-truth"
+    },
+    {
+      "id": "arm-c",
+      "label": "Outcome evaluation (Arm C)",
+      "url": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "id": "human-feedback",
+      "label": "Human feedback",
+      "url": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "id": "pms-pos",
+      "label": "PMS / POS outcomes",
+      "url": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "id": "temporal-memory",
+      "label": "Temporal memory & consent",
+      "url": "/anima"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP & Markdown",
+      "url": "/agents"
+    },
+    {
+      "id": "arm-a",
+      "label": "Offline evaluation (Arm A)",
+      "url": "/journal/decision-ledger#evaluation"
+    },
+    {
+      "id": "arm-b",
+      "label": "Runtime monitoring (Arm B)",
+      "url": "/journal/decision-ledger#evaluation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rose",
+      "link": "answers from",
+      "to": "every-page",
+      "reason": "Rose answers from the page you are on first, then from the rest of the site.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "rose / every-page",
+      "source": "/rose#ch-06"
+    },
+    {
+      "from": "rose",
+      "link": "how she is tested",
+      "to": "evaluation",
+      "reason": "Caught in testing shows how every change to Rose is tested before it reaches visitors.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "rose / evaluation",
+      "source": "/rose#ch-08"
+    },
+    {
+      "from": "evaluation",
+      "link": "uses the method of",
+      "to": "field-notes",
+      "reason": "The campaign applies the harness and grading method this Field Note describes.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "evaluation / field-notes",
+      "source": "/journal/harnesses-graders-closed-loops"
+    },
+    {
+      "from": "aetherix",
+      "link": "part of, built",
+      "to": "orchestrator",
+      "reason": "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      "indirect": false,
+      "status": "design",
+      "scope": "aetherix / orchestrator",
+      "source": "/architecture"
+    },
+    {
+      "from": "tacet",
+      "link": "part of, built",
+      "to": "orchestrator",
+      "reason": "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      "indirect": false,
+      "status": "design",
+      "scope": "tacet / orchestrator",
+      "source": "/architecture"
+    },
+    {
+      "from": "anima",
+      "link": "part of, built",
+      "to": "orchestrator",
+      "reason": "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
+      "indirect": false,
+      "status": "design",
+      "scope": "anima / orchestrator",
+      "source": "/architecture"
+    },
+    {
+      "from": "peritia",
+      "link": "part of, design",
+      "to": "orchestrator",
+      "reason": "The trade agent, named in the contract, with no code yet. Links to /architecture.",
+      "indirect": false,
+      "status": "design",
+      "scope": "peritia / orchestrator",
+      "source": "/architecture"
+    },
+    {
+      "from": "tacet",
+      "link": "direct, while the orchestrator is not the way through",
+      "to": "aetherix",
+      "reason": "While the orchestrator is not the way through, Tacet's output reaches Aetherix directly: non-personal, read-only, logged.",
+      "indirect": true,
+      "status": "documented",
+      "scope": "tacet / aetherix",
+      "source": "/aetherix"
+    },
+    {
+      "from": "sonor",
+      "link": "inspired",
+      "to": "tacet",
+      "reason": "Tacet carries Sonor's acoustic thesis forward, as an environmental twin for boutique hotels.",
+      "indirect": true,
+      "status": "documented",
+      "scope": "sonor / tacet",
+      "source": "/tacet"
+    },
+    {
+      "from": "lore",
+      "link": "same thesis",
+      "to": "aetherix",
+      "reason": "The same thesis, one industry over: a manager who leaves and a technician who retires take the same knowledge with them. Lore stays a standalone project.",
+      "indirect": true,
+      "status": "documented",
+      "scope": "lore / aetherix",
+      "source": "/aetherix"
+    },
+    {
+      "from": "rose",
+      "link": "how she reads the site",
+      "to": "field-note-readers",
+      "reason": "This Field Note shows how one source serves Rose, visitors and outside agents, each in the form they need.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "rose / field-note-readers",
+      "source": "/journal/one-text-three-readers"
+    },
+    {
+      "from": "aetherix",
+      "link": "implements (sandbox)",
+      "to": "decision-ledger",
+      "reason": "No real manager yet.",
+      "indirect": false,
+      "status": "sandbox",
+      "scope": "aetherix / decision-ledger",
+      "source": "/journal/decision-ledger"
+    },
+    {
+      "from": "decision-ledger",
+      "link": "provides evidence for (design)",
+      "to": "arm-c",
+      "reason": "Production evaluation remains design.",
+      "indirect": false,
+      "status": "design",
+      "scope": "decision-ledger / arm-c",
+      "source": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "from": "human-feedback",
+      "link": "records declared",
+      "to": "ground-truth",
+      "reason": "A human response records judgement. Correctness requires a reference.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "human-feedback / ground-truth",
+      "source": "/journal/whose-truth-is-the-ground-truth"
+    },
+    {
+      "from": "pms-pos",
+      "link": "can supply (target)",
+      "to": "arm-c",
+      "reason": "Live POS integration is not verified.",
+      "indirect": false,
+      "status": "design",
+      "scope": "pms-pos / arm-c",
+      "source": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "from": "decision-ledger",
+      "link": "preserves",
+      "to": "human-feedback",
+      "reason": "Acceptance, rejection and correction remain separate from measured outcomes.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "decision-ledger / human-feedback",
+      "source": "/journal/decision-ledger#feedback-loops"
+    },
+    {
+      "from": "anima",
+      "link": "applies (synthetic replay)",
+      "to": "temporal-memory",
+      "reason": "Declared claims with purpose-specific consent and retention.",
+      "indirect": false,
+      "status": "synthetic replay",
+      "scope": "anima / temporal-memory",
+      "source": "/anima"
+    },
+    {
+      "from": "lore",
+      "link": "tests using",
+      "to": "field-notes",
+      "reason": "64-case evaluation harness on synthetic maintenance scenarios.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "lore / field-notes",
+      "source": "/journal/harnesses-graders-closed-loops"
+    },
+    {
+      "from": "rose",
+      "link": "shares source through",
+      "to": "mcp",
+      "reason": "Public read-only MCP and Markdown mirrors.",
+      "indirect": false,
+      "status": "documented",
+      "scope": "rose / mcp",
+      "source": "/agents"
+    },
+    {
+      "from": "decision-ledger",
+      "to": "arm-a",
+      "link": "can supply replay cases",
+      "reason": "A domain owner validates expected behaviour first.",
+      "status": "design",
+      "scope": "offline replay",
+      "source": "/journal/decision-ledger#evaluation",
+      "indirect": false
+    },
+    {
+      "from": "decision-ledger",
+      "to": "arm-b",
+      "link": "can support completeness checks",
+      "reason": "Source and response can be checked during service.",
+      "status": "design",
+      "scope": "runtime monitoring",
+      "source": "/journal/decision-ledger#evaluation",
+      "indirect": false
+    },
+    {
+      "from": "lore",
+      "to": "peritia",
+      "link": "inspired",
+      "reason": "Lore is a standalone aviation project. Peritia adapts its expert capture pattern to hospitality. Procedures and attributed experience carry different authority.",
+      "status": "design",
+      "scope": "hotel knowledge agent",
+      "source": "https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture/blob/main/COGNITION.md",
+      "indirect": false
+    },
+    {
+      "from": "human-feedback",
+      "to": "peritia",
+      "link": "could trigger capture",
+      "reason": "An override can prompt a question about local practice before a domain owner validates it.",
+      "status": "design",
+      "scope": "capture trigger",
+      "source": "https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture/blob/main/COGNITION.md",
+      "indirect": false
+    }
+  ],
+  "standalone": [
+    {
+      "node": "compass",
+      "reason": "Standalone project."
+    }
+  ]
+}

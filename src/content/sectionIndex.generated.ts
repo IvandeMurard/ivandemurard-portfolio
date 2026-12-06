@@ -86,4 +86,17 @@ export const SECTION_INDEX: SectionIndexEntry[] = [
       { id: "sources", heading: "Sources" },
     ],
   },
+  {
+    path: "/journal/decision-ledger",
+    title: "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
+    short: "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
+    sections: [
+      { id: "one-service", heading: "One service, three numbers" },
+      { id: "feedback-loops", heading: "Two sources of feedback" },
+      { id: "record-contract", heading: "The record" },
+      { id: "evaluation", heading: "How a record becomes a test" },
+      { id: "evidence", heading: "Evidence and limits" },
+      { id: "apply-this-to-your-project", heading: "Apply this to your project" },
+    ],
+  },
 ];

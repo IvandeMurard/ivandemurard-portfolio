@@ -371,6 +371,14 @@ export const SEO_ROUTES: SeoRoute[] = [
     ],
   },
   {
+    path: "/journal/decision-ledger",
+    markdown: "decision-ledger.md",
+    title: "The Decision Ledger: What happens after an AI recommendation in hotel operations? · Ivan de Murard",
+    description: "Trace a hotel breakfast forecast, manager estimate and observed covers. Explore staffing evidence, human approval and evaluation across three arms.",
+    type: "article", changefreq: "monthly", priority: "0.7",
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: "The Decision Ledger: What happens after an AI recommendation in hotel operations?", datePublished: "2026-12-06", inLanguage: "en", author: { "@type": "Person", name: "Ivan de Murard", url: BASE_URL }, url: `${BASE_URL}/journal/decision-ledger` }],
+  },
+  {
     path: "/journal/harnesses-graders-closed-loops",
     markdown: "harnesses-graders-closed-loops.md",
     title: "What is an LLM evaluation harness? Graders, protocols and closed loops for AI agents · Ivan de Murard",

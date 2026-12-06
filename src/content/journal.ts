@@ -1,5 +1,6 @@
 import { HARNESSES_ENTRY } from "./journalHarnesses";
 import { TRUTH_ENTRY } from "./journalTruth";
+import { LEDGER_ENTRY } from "./journalLedger";
 import { AX_ENTRY } from "./journalAx";
 import type { AxFigureId, AxPeakPanes } from "./journalAxFigures";
 import { fullMinutes, visibleMinutes } from "./readingTime";
@@ -418,6 +419,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
   HARNESSES_ENTRY,
   TRUTH_ENTRY,
   AX_ENTRY,
+  LEDGER_ENTRY,
 ];
 
 /** The text of a note's self-diagnostic, for the full reading time when it sits in the body (a `diagnostic` block). */
@@ -437,6 +439,7 @@ export const JOURNAL_KNOWLEDGE_QUESTIONS: {
   { number: "02", label: "Set boundaries", question: "Where should an agent's responsibility end?", description: "Separate prediction, recommendation and authority.", slug: "agent-boundaries-aetherix", cases: [{ label: "Aetherix", to: "/aetherix" }] },
   { number: "03", label: "Learn", question: "Whose truth should an agent learn from?", description: "Distinguish approval, prediction and observed truth.", slug: "whose-truth-is-the-ground-truth", cases: [{ label: "Aetherix", to: "/aetherix" }, { label: "Lore", to: "/lore" }] },
   { number: "04", label: "Be read", question: "What does each reader of your product actually get?", description: "Serve people, your own assistant and outside agents from one source.", slug: "one-text-three-readers", cases: [{ label: "Rose", to: "/rose" }] },
+  { number: "05", label: "Record decisions", question: "What happens after a recommendation?", description: "Trace forecasts, staffing decisions and observed outcomes.", slug: "decision-ledger", cases: [{ label: "Aetherix", to: "/aetherix" }] },
 ];
 
 // TODO: replace with real reading list

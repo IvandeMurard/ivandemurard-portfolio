@@ -4,7 +4,7 @@ import { JOURNAL_ENTRIES, JOURNAL_KNOWLEDGE_QUESTIONS } from "@/content/journal"
 import { getRosePrompts } from "@/content/rosePrompts";
 import { selectNotes } from "../../supabase/functions/_shared/rose-context";
 
-const NOTES = ["harnesses-graders-closed-loops", "agent-boundaries-aetherix", "whose-truth-is-the-ground-truth", "one-text-three-readers"];
+const NOTES = ["harnesses-graders-closed-loops", "agent-boundaries-aetherix", "whose-truth-is-the-ground-truth", "one-text-three-readers", "decision-ledger"];
 const read = (p: string) => readFileSync(p, "utf8");
 // Current text only: drop dated correction logs, which may quote an old claim.
 const current = (p: string) => read(p).split(/^## Updates|^## Update log/m)[0];

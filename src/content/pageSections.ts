@@ -18,7 +18,7 @@ export const AETHERIX_SECTIONS: PageSection[] = [
   { id: "where-it-stands", label: "What is proven", heading: "The loop is built. The forecast is not yet proven on hotels." },
   // A collapsible panel: its own summary text is its heading.
   { id: "the-numbers", label: "The numbers", heading: "The numbers", within: "where-it-stands" },
-  { id: "decision-ledger", label: "The Decision Ledger", heading: "The outcomes layer the others do not have" },
+  { id: "decision-ledger", label: "The Decision Ledger", heading: "Connecting recommendations to outcomes" },
   { id: "how-its-built", label: "How it's built", heading: "Specified, reviewed and tested before anything ships" },
   { id: "talk", label: "Talk", heading: "About a pilot, or a role" },
 ];

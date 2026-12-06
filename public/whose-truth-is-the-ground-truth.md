@@ -90,6 +90,8 @@ A product that simply repeated last Tuesday's numbers would be approved often, a
 - **From Aetherix's public benchmark (30 restaurants, Kaggle Recruit data):** the forecast beats "the last four same weekdays" by 0.6 points on the typical day. A product that simply repeated last Tuesday would be accepted often and teach nothing.
 - **The counterweight:** read acceptance with **manager minutes per accepted recommendation**. Watch *ignored* hardest: an override engages, an ignore routes around.
 
+For a worked breakfast example, follow the [Decision Ledger](https://ivandemurard.com/journal/decision-ledger): two estimates, one observed guest count and a staffing decision whose outcome is still unknown.
+
 ## 4. The truth that never comes back
 
 **SEC. 4** Some answers are structurally missing. Concrete case: Lore, in aviation maintenance.

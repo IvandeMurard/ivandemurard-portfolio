@@ -158,13 +158,14 @@ describe("03 · Field Notes on the homepage", () => {
   it("shows four cards in the index order: harness, boundaries, ground truth, one text three readers", () => {
     render(wrap(<Index />));
     const cards = within(block()).getAllByRole("listitem");
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(5);
     const links = cards.map((c) => within(c).getByRole("link").getAttribute("href"));
     expect(links).toEqual([
       "/journal/harnesses-graders-closed-loops",
       "/journal/agent-boundaries-aetherix",
       "/journal/whose-truth-is-the-ground-truth",
       "/journal/one-text-three-readers",
+      "/journal/decision-ledger",
     ]);
     expect(links).toEqual(notesInOrder().map((e) => `/journal/${e.slug}`));
   });
@@ -180,7 +181,7 @@ describe("03 · Field Notes on the homepage", () => {
     });
     expect(INDEX_COPY.readNote).toBe("Read the note");
     expect(cards.map((c) => c.querySelector(".font-headline")!.textContent)).toEqual([
-      "What is an LLM evaluation harness?", "Where should an agent's responsibility end?", "Whose truth is the ground truth?", "What is agent experience (AX)?",
+      "What is an LLM evaluation harness?", "Where should an agent's responsibility end?", "Whose truth is the ground truth?", "What is agent experience (AX)?", "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
     ]);
   });
 

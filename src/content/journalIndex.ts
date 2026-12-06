@@ -47,6 +47,7 @@ export const LEAD = {
 
 /** The other notes, as cards: a pitch and the moment that carries the note. */
 export const CARDS: Record<string, { pitch: string; moment: { label: string; text: string } }> = {
+  "decision-ledger": { pitch: "Connect recommendations to human responses and measured outcomes.", moment: { label: "One breakfast, three numbers", text: "101 forecast, 79 manager estimate, 95 observed covers. Which team actually worked the shift?" } },
   "agent-boundaries-aetherix": {
     pitch: "A wrong forecast is absorbed. A wrong action reaches a guest. Why I split prediction from action, and what the split costs.",
     moment: {

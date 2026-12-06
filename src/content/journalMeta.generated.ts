@@ -90,6 +90,16 @@ export const JOURNAL_META: JournalMeta[] = [
         "date": "2026-11-21"
       }
     ]
+  },
+  {
+    "slug": "decision-ledger",
+    "title": "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
+    "decision": "For deciding what an agent should learn from",
+    "hook": "A recommendation is not a result.",
+    "date": "2026-12-06",
+    "readingMinutes": 2,
+    "readingMinutesFull": 3,
+    "updates": []
   }
 ];
 
@@ -151,6 +161,19 @@ export const KNOWLEDGE_QUESTIONS: KnowledgeQuestion[] = [
       {
         "label": "Rose",
         "to": "/rose"
+      }
+    ]
+  },
+  {
+    "number": "05",
+    "label": "Record decisions",
+    "question": "What happens after a recommendation?",
+    "description": "Trace forecasts, staffing decisions and observed outcomes.",
+    "slug": "decision-ledger",
+    "cases": [
+      {
+        "label": "Aetherix",
+        "to": "/aetherix"
       }
     ]
   }

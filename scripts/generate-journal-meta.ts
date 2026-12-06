@@ -34,6 +34,7 @@ export const renderJournalMeta = (): string => {
 
 if (process.argv[1] && /generate-journal-meta\.ts$/.test(process.argv[1])) {
   const path = resolve("src/content/journalMeta.generated.ts");
+  if (!process.argv.includes("--check")) writeIfChanged(resolve("public/portfolio-graph.json"), readFileSync(resolve("src/content/portfolio-graph.json"), "utf8"));
   const out = renderJournalMeta();
   if (process.argv.includes("--check")) {
     const current = (() => { try { return readFileSync(path, "utf8"); } catch { return ""; } })();

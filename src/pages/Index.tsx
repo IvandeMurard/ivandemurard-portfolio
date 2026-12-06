@@ -146,6 +146,7 @@ const Index = () => {
             <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] text-on-surface-variant max-w-[600px]">
               Each project says what runs, what was tested and what is not proven yet.
             </p>
+            <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3">{[["Customer deployment", "/cv", "DomusVi · pilot and key-user training"], ["Operational integration", "/aetherix", "Apaleo sandbox · read-only PMS data"]].map(([label,to,proof]) => <Link key={to} to={to} className="border-t border-outline-variant pt-2 hover:underline"><span className="block text-sm font-medium text-heading">{label} →</span><span className="block font-mono text-meta text-on-surface-variant">{proof}</span></Link>)}</div>
             <div className="mt-6 flex flex-wrap items-center gap-8">
               <Button asChild className="h-auto bg-primary text-on-primary px-8 py-4 rounded-md font-medium tracking-wide hover:bg-secondary hover:text-on-secondary transition-colors">
                 <a href="#work" data-cta="primary">Explore the projects</a>

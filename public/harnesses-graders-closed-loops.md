@@ -42,9 +42,9 @@ The numbers below come from those two repositories, not from a whitepaper. Where
 
 **The proof in ten seconds · recorded run, Lore**
 
-An engine is burning oil exactly at the limit set by the maintenance manual.
+You are reviewing Lore’s test report. Every case passed. In one answer the agent called an elevated reading normal.
 
-The manual: normal below the limit, too high from the limit up. The reading is exactly at the limit. Normal or too high? (Normal or Too high) If you answer Normal: That is what Lore said, and what the first harness accepted. The manual says too high. If you answer Too high: Too high is correct. Lore said normal, and the first harness accepted it.
+Recorded synthetic case. The first grader found the word NORMAL in the answer and returned PASS. Which check would catch the defect on replay? (Check the required word or Check the classification against the source) If you answer Check the required word: That reproduces the original PASS. It only checks that a word appeared. If you answer Check the classification against the source: On replay the band-classification grader rejects the very same answer. Section 12 shows both grader outputs.
 
 **1 · The answer** Lore answers that the reading is "considered NORMAL" and that "no further action is required". Fluent, confident, and wrong.
 

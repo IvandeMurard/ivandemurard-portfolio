@@ -10,7 +10,7 @@ export const RELATIONS_MAP = {
   note: "Rose links what the site's pages say about each project. A dashed label marks an indirect link.",
 } as const;
 
-export type GraphEdge = { from: string; link: string; to: string; reason: string; indirect: boolean };
+export type GraphEdge = { status: string; scope: string; source: string; from: string; link: string; to: string; reason: string; indirect: boolean };
 export type RelationRow = { from: string[]; fromIds: string[]; link: string; to: string; toId: string; reason: string; indirect: boolean };
 
 /** A node. `url` is an internal path (with an optional anchor) of the page it stands for; rose and every-page have none. */
