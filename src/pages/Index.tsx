@@ -85,7 +85,7 @@ const AetherixFlagship = ({ onOpenCase }: { onOpenCase: () => void }) => {
   const intro = (
     <>
       <p className={`${kicker} text-secondary mb-8`}>01 · Flagship</p>
-      <h2 className="font-headline font-light text-heading text-[clamp(72px,9vw,136px)] leading-[0.9] tracking-[-0.04em]">Aetherix</h2>
+      <h2 className="font-headline font-light text-heading text-[clamp(72px,9vw,136px)] leading-[0.9] tracking-[-0.04em]"><Link to="/aetherix" onClick={onOpenCase} className="rounded-sm decoration-1 underline-offset-[0.15em] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">Aetherix</Link></h2>
       <p className="mt-8 text-[18px] md:text-[21px] leading-relaxed text-on-surface max-w-[520px]">{PROJECTS.atherix.tagline}</p>
       <Link to="/aetherix" onClick={onOpenCase}
         className="mt-10 inline-flex items-center min-h-[48px] px-6 border border-on-surface rounded-md text-on-surface font-medium hover:bg-on-surface hover:text-surface transition-colors">
@@ -191,7 +191,7 @@ const Index = () => {
                 <h3 className="font-headline font-normal text-heading text-[44px] leading-none">
                   {isRose ? (
                     <span className="inline-flex items-center gap-3">
-                      <RoseMark kind="underline" cue="home-rose" skipWhenReduced tip>{p.name}</RoseMark>
+                      <Link to={href ?? `/${p.slug}`} onClick={() => track({ label: p.name, href: href ?? `/${p.slug}`, kind: "project" })} className="rounded-sm decoration-1 underline-offset-[0.15em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"><RoseMark kind="underline" cue="home-rose" skipWhenReduced tip>{p.name}</RoseMark></Link>
                       <button type="button" aria-label="Open Rose, the same compass as the dock below"
                         onClick={() => window.dispatchEvent(new CustomEvent("rose:ask"))}
                         onMouseEnter={() => window.dispatchEvent(new CustomEvent("rose:echo", { detail: true }))}
@@ -202,7 +202,7 @@ const Index = () => {
                         <CompassMark className="h-7 w-7 shrink-0 transition-transform duration-700 ease-out group-hover/compass:rotate-45 group-focus-visible/compass:rotate-45 motion-reduce:transition-none" />
                       </button>
                     </span>
-                  ) : p.name}
+                  ) : <Link to={href ?? `/${p.slug}`} onClick={() => track({ label: p.name, href: href ?? `/${p.slug}`, kind: "project" })} className="rounded-sm decoration-1 underline-offset-[0.15em] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{p.name}</Link>}
                 </h3>
                 <SignalLamp state={p.status.signal} label={p.status.word} />
               </div>
