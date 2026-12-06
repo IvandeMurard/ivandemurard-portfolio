@@ -249,13 +249,13 @@ describe("The note pattern", () => {
     expect(entry(HARNESS).body.some((x) => x.kind === "console")).toBe(true);
     const { container } = note(HARNESS);
     // Since harness/phase-1 the peak asks a question first: two answer buttons, and no other control.
-    expect([...container.querySelector("[data-peak]")!.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Pass the answer", "Reject the answer"]);
+    expect([...container.querySelector("[data-peak]")!.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Check the required word", "Check the classification against the source"]);
   });
 
   it("renders the failing peak box and the lead proof panel with no FAIL prefix before the sentence", () => {
     const { container } = note(HARNESS);
     const peak = container.querySelector("[data-peak]")!;
-    fireEvent.click(within(peak as HTMLElement).getByRole("button", { name: "Pass the answer" })); // the boxes come after an answer
+    fireEvent.click(within(peak as HTMLElement).getByRole("button", { name: "Check the required word" })); // the boxes come after an answer
     const box = Array.from(peak.querySelectorAll("p")).find((el) => el.textContent === entry(HARNESS).body.find((b): b is PeakBlock => b.kind === "peak")!.boxes[1].text);
     expect(box, "the box text renders as the sentence alone").toBeTruthy();
     expect(box!.querySelector("strong")).toBeNull();

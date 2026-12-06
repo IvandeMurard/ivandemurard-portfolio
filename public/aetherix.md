@@ -2,7 +2,7 @@
 
 The F&B agent for boutique hotels.
 
-It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox.
+It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox.
 
 - Status: Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 - Role: AI Product Manager and Product Builder, solo · 2026
@@ -140,7 +140,7 @@ First row: built, shown on the sandbox run at the top of the page. The other row
 
 Agents on marketplaces such as Apaleo's Agent Hub recommend. The ledger is the part that records what happened next, for Aetherix's own agents and for others'.
 
-Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design. See [Decision Ledger: the two feedback loops and Arm C](https://ivandemurard.com/journal/decision-ledger).
+Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design. See [Decision Ledger: what happened after the forecast?](https://ivandemurard.com/journal/decision-ledger).
 
 #### The shared layer: design, nothing built yet
 
@@ -237,6 +237,12 @@ Open to a first pilot hotel running Apaleo, and to AI Deployment Strategist, AI 
 ## Integrating into an existing hotel system
 
 - PMS: Apaleo read-only OAuth2 and MCP in sandbox.
-- POS: actual covers and sales for outcome evaluation; target, not verified live.
+- POS: actual covers and sales for outcome evaluation; proposed pilot source.
 - External APIs: weather and events enrich the forecast.
 - WhatsApp: existing work channel; human decision authority.
+
+### Who actually worked the shift?
+
+Aetherix uses each hotel’s staffing ratios and usual team. Without those rules it sends the covers forecast alone. Weekly adjustments require a named approver and support rollback. Tested on constructed data.
+
+Pilot measures: compare the recommended team, scheduled team and hours actually worked. Pair labour hours with wait time at the busiest point. A service headcount or verified POS count measures covers; reservations supply context.

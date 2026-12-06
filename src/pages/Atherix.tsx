@@ -281,7 +281,7 @@ const Ledger = () => (
   <>
     <p className={cn(bodyCls, "mt-5 max-w-2xl")}>{LEDGER.intro} <span className="border-b-[1.5px] border-secondary">{LEDGER.bet}</span></p>
     <AetherixLedger />
-    <p className="mt-5 text-sm"><Link to="/journal/decision-ledger" className={linkCls}>Decision Ledger: the two feedback loops and Arm C →</Link></p>
+    <p className="mt-5 text-sm"><Link to="/journal/decision-ledger" className={linkCls}>Decision Ledger: what happened after the forecast? →</Link></p>
     <div className="mt-12 max-w-2xl">
       <h3 className={subheadCls}>{LEDGER.whyLabel}</h3>
       <p className={cn(bodyCls, "mt-3")}>{LEDGER.why}</p>
@@ -315,7 +315,8 @@ const Built = () => (
         <AetherixArchitectureFigure />
       </AetherixDisclosure>
     </div>
-    <aside className="mt-10 max-w-3xl border-t border-outline-variant pt-6"><h3 className={subheadCls}>Integrating into an existing hotel system</h3><dl className="mt-4 grid gap-4 sm:grid-cols-2">{[["PMS · Apaleo", "Read-only OAuth2 and MCP in a sandbox: reservations and occupancy without changing guest records."], ["POS · target", "Actual covers and sales for outcome evaluation; no live POS integration verified."], ["External APIs", "Weather and events enrich the forecast."], ["WhatsApp", "Recommendations reach the existing work channel; the manager retains authority."]].map(([label, text]) => <div key={label}><dt className="font-semibold text-heading">{label}</dt><dd className="mt-1 text-sm text-on-surface-variant">{text}</dd></div>)}</dl></aside>
+    <aside className="mt-10 max-w-3xl border-t border-outline-variant pt-6"><h3 className={subheadCls}>Integrating into an existing hotel system</h3><dl className="mt-4 grid gap-4 sm:grid-cols-2">{[["Apaleo PMS", "Read-only OAuth2 and MCP in a sandbox: reservations and occupancy without changing guest records."], ["POS (target)", "Actual covers and sales for outcome evaluation; no live POS integration verified."], ["External APIs", "Weather and events enrich the forecast."], ["WhatsApp", "Recommendations reach the existing work channel; the manager retains authority."]].map(([label, text]) => <div key={label}><dt className="font-semibold text-heading">{label}</dt><dd className="mt-1 text-sm text-on-surface-variant">{text}</dd></div>)}</dl></aside>
+    <div className="mt-8 max-w-3xl"><h3 className={subheadCls}>Who actually worked the shift?</h3><p className={bodyCls}>Aetherix uses each hotel’s staffing ratios and usual team. Without those rules it sends the covers forecast alone. Weekly adjustments require a named approver and support rollback. Tested on constructed data.</p><p className="mt-3 text-sm text-on-surface-variant">Pilot measures: compare the recommended team, scheduled team and hours actually worked. Pair labour hours with wait time at the busiest point. A service headcount or verified POS count measures covers; reservations supply context.</p></div>
     <Technical />
   </>
 );

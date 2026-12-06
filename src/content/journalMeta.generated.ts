@@ -93,12 +93,12 @@ export const JOURNAL_META: JournalMeta[] = [
   },
   {
     "slug": "decision-ledger",
-    "title": "Decision Ledger: from recommendation to observed outcome",
+    "title": "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
     "decision": "For deciding what an agent should learn from",
     "hook": "A recommendation is not a result.",
     "date": "2026-12-06",
-    "readingMinutes": 1,
-    "readingMinutesFull": 2,
+    "readingMinutes": 2,
+    "readingMinutesFull": 3,
     "updates": []
   }
 ];
@@ -168,7 +168,7 @@ export const KNOWLEDGE_QUESTIONS: KnowledgeQuestion[] = [
     "number": "05",
     "label": "Record decisions",
     "question": "What happens after a recommendation?",
-    "description": "Connect human decisions to observed outcomes for Arm C evaluation.",
+    "description": "Trace forecasts, staffing decisions and observed outcomes.",
     "slug": "decision-ledger",
     "cases": [
       {

@@ -30,17 +30,17 @@ describe("The peak asks first", () => {
   it("shows the lead, the rule and the question with two buttons, and no box yet", () => {
     const { container } = page();
     const peak = container.querySelector("[data-peak]") as HTMLElement;
-    expect(peak.textContent).toContain("An engine is burning oil exactly at the limit set by the maintenance manual.");
-    expect(peak.textContent).toContain("The manual: normal below the limit, too high from the limit up.");
-    expect(peak.textContent).toContain("The reading is exactly at the limit. Normal or too high?");
-    expect(within(peak).getAllByRole("button").map((b) => b.textContent)).toEqual(["Normal", "Too high"]);
+    expect(peak.textContent).toContain("You are reviewing Lore’s test report.");
+    expect(peak.textContent).toContain("The first grader found the word NORMAL");
+    expect(peak.textContent).toContain("Which check would catch the defect on replay?");
+    expect(within(peak).getAllByRole("button").map((b) => b.textContent)).toEqual(["Check the required word", "Check the classification against the source"]);
     expect(peak.textContent).not.toContain("1 · The answer");
     expect(within(peak).getByRole("link", { name: "Replay it in section 12" })).toBeTruthy();
   });
 
   it.each([
-    ["Normal", "That is what Lore said, and what the first harness accepted. The manual says too high."],
-    ["Too high", "Too high is correct. Lore said normal, and the first harness accepted it."],
+    ["Check the required word", "That reproduces the original PASS. It only checks that a word appeared."],
+    ["Check the classification against the source", "On replay the band-classification grader rejects the very same answer. Section 12 shows both grader outputs."],
   ])("after %s: one polite status line, then the three boxes", (name, line) => {
     const { container } = page();
     const peak = container.querySelector("[data-peak]") as HTMLElement;
@@ -56,14 +56,14 @@ describe("The peak asks first", () => {
     (window as unknown as { __prerender?: boolean }).__prerender = true;
     const { container } = page();
     const peak = container.querySelector("[data-peak]") as HTMLElement;
-    expect(peak.textContent).toContain("Normal or too high?");
+    expect(peak.textContent).toContain("Which check would catch the defect on replay?");
     expect(within(peak).queryAllByRole("button")).toHaveLength(0);
     for (const label of ["1 · The answer", "2 · The graders", "3 · The code"]) expect(peak.textContent).toContain(label);
   });
 
   it("is in the Markdown mirror: the question as text, every box", () => {
     const md = readFileSync("public/harnesses-graders-closed-loops.md", "utf8");
-    expect(md).toContain("The reading is exactly at the limit. Normal or too high?");
+    expect(md).toContain("Which check would catch the defect on replay?");
     for (const b of peakBlock.boxes) expect(md).toContain(b.text);
   });
 });
@@ -156,7 +156,7 @@ describe("Review fixes on PR 57", () => {
   it("sets the rule line in the body font at body size or more, in the lead's ink", () => {
     const { container } = page();
     const rule = container.querySelector("[data-peak-rule]")!;
-    expect(rule.textContent).toBe("The manual: normal below the limit, too high from the limit up.");
+    expect(rule.textContent).toBe("Recorded synthetic case. The first grader found the word NORMAL in the answer and returned PASS.");
     expect(rule.className).toContain("font-body");
     expect(rule.className).not.toContain("font-mono");
     expect(Number(/text-\[(\d+)px\]/.exec(rule.className)![1])).toBeGreaterThanOrEqual(17);

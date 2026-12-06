@@ -88,12 +88,13 @@ export const SECTION_INDEX: SectionIndexEntry[] = [
   },
   {
     path: "/journal/decision-ledger",
-    title: "Decision Ledger: from recommendation to observed outcome",
-    short: "Decision Ledger",
+    title: "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
+    short: "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
     sections: [
       { id: "one-service", heading: "One service, three numbers" },
-      { id: "feedback-loops", heading: "Two feedback loops" },
+      { id: "feedback-loops", heading: "Two sources of feedback" },
       { id: "record-contract", heading: "The record" },
+      { id: "evaluation", heading: "How a record becomes a test" },
       { id: "evidence", heading: "Evidence and limits" },
       { id: "apply-this-to-your-project", heading: "Apply this to your project" },
     ],

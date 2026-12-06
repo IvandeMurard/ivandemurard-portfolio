@@ -138,6 +138,7 @@ export const TRUTH_ENTRY: JournalEntry = {
       "**The counterweight:** read acceptance with **manager minutes per accepted recommendation**. Watch *ignored* hardest: an override engages, an ignore routes around.",
     ] },
 
+    { kind: "p", text: "For a worked breakfast example, follow the [Decision Ledger](/journal/decision-ledger): two estimates, one observed guest count and a staffing decision whose outcome is still unknown." },
     { kind: "h2", text: "4. The truth that never comes back" },
     { kind: "key", sigil: "SEC. 4", icon: "flight", oneLine: "Some answers are structurally missing.", concrete: "Lore, in aviation maintenance." },
     { kind: "list", items: [

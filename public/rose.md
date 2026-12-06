@@ -322,7 +322,7 @@ How Rose works. Solid lines are built; dashed lines are design.
 - [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) provides evidence for (design) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
   Production evaluation remains design.
 - [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops) records declared [Ground truth](https://ivandemurard.com/journal/whose-truth-is-the-ground-truth)
-  Human response declares judgement, not observed correctness.
+  A human response records judgement. Correctness requires a reference.
 - [PMS / POS outcomes](https://ivandemurard.com/journal/decision-ledger#feedback-loops) can supply (target) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
   Live POS integration is not verified.
 - [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) preserves [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
@@ -333,6 +333,14 @@ How Rose works. Solid lines are built; dashed lines are design.
   64-case evaluation harness on synthetic maintenance scenarios.
 - Rose shares source through [MCP & Markdown](https://ivandemurard.com/agents)
   Public read-only MCP and Markdown mirrors.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) can supply replay cases [Offline evaluation (Arm A)](https://ivandemurard.com/journal/decision-ledger#evaluation)
+  A domain owner validates expected behaviour first.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) can support completeness checks [Runtime monitoring (Arm B)](https://ivandemurard.com/journal/decision-ledger#evaluation)
+  Source and response can be checked during service.
+- [Lore](https://ivandemurard.com/lore) inspired [Peritia](https://ivandemurard.com/architecture)
+  Lore is a standalone aviation project. Peritia adapts its expert capture pattern to hospitality. Procedures and attributed experience carry different authority.
+- [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops) could trigger capture [Peritia](https://ivandemurard.com/architecture)
+  An override can prompt a question about local practice before a domain owner validates it.
 - [Compass](https://ivandemurard.com/compass)
   Standalone project.
 

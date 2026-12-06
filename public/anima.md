@@ -9,7 +9,7 @@ URL: https://ivandemurard.com/anima
 
 ## October 2026 synthetic replay
 
-28 fictional guests, 11 events, deterministic reference planner. At 07:00 an inferred high-floor preference is refused; at 08:15 room 206 becomes available earlier; at 08:40 the guest declares an 11:15 arrival and cleaning is prioritised (10:30 instead of 11:50). Declared-only claims, consent per purpose. The four-layer weighted memory below is earlier design, not proof of all layers in the replay. No real guests. [Reference replay](https://github.com/IvandeMurard/Anima/blob/main/reference/replay.py).
+28 fictional guests, 11 events, deterministic reference planner. At 07:00 an inferred high-floor preference is refused; at 08:15 room 206 becomes available earlier; at 08:40 the guest declares an 11:15 arrival and cleaning is prioritised (10:30 instead of 11:50). Declared-only claims, consent per purpose. The earlier synthetic PoC documents four memory layers. October’s reference planner exercises declared claims, consent and expiry in this specific replay. No real guests. [Reference replay](https://github.com/IvandeMurard/Anima/blob/main/reference/replay.py).
 
 ## 1. The questions it exists to answer
 

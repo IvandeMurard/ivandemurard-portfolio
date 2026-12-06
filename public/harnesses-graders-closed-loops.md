@@ -42,9 +42,9 @@ The numbers below come from those two repositories, not from a whitepaper. Where
 
 **The proof in ten seconds · recorded run, Lore**
 
-You are a junior technician reviewing an AI assistant’s advice before signing off an engine inspection.
+You are reviewing Lore’s test report. Every case passed. In one answer the agent called an elevated reading normal.
 
-In this recorded synthetic test, the manual classifies the observed reading as excessive. The AI says it is normal and no further action is required. Would you let this answer pass your evaluation? (Pass the answer or Reject the answer) If you answer Pass the answer: The original harness made the same mistake. The answer contradicts its source. If you answer Reject the answer: Correct: a fluent answer contradicted the manual, yet the first harness passed it.
+Recorded synthetic case. The first grader found the word NORMAL in the answer and returned PASS. Which check would catch the defect on replay? (Check the required word or Check the classification against the source) If you answer Check the required word: That reproduces the original PASS. It only checks that a word appeared. If you answer Check the classification against the source: On replay the band-classification grader rejects the very same answer. Section 12 shows both grader outputs.
 
 **1 · The answer** Lore answers that the reading is "considered NORMAL" and that "no further action is required". Fluent, confident, and wrong.
 

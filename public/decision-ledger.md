@@ -1,27 +1,27 @@
-# Decision Ledger: from recommendation to observed outcome
+# The Decision Ledger: What happens after an AI recommendation in hotel operations?
 
 A recommendation is not a result.
 
-Evaluation · 2026-12-06 · 1 min read
+Evaluation · 2026-12-06 · 2 min read
 
 **TL;DR** - A Decision Ledger is a structured, auditable record connecting a recommendation to its context, human decision and observed outcome. Built and exercised in Aetherix's sandbox; a shared ledger and production outcome evaluation remain design.
 
-**Read this if** you are designing an agent that recommends operational decisions. **What it gives you**: a contract for connecting human feedback to measured outcomes without confusing either with causal proof. **Tested on**: Aetherix sandbox scenario; no real hotel or manager.
+**Read this if** you are designing an agent that recommends operational decisions. **Tested on**: Aetherix sandbox scenario; no real hotel or manager.
 
 What you will decide differently:
 - Record the context and recommendation before the decision.
 - Keep qualitative human feedback separate from measured outcomes.
-- Use both as evidence for Arm C, not as an automatic learning signal.
+- Record what the team actually did before evaluating a staffing decision.
 
-A Decision Ledger connects agent recommendations, human decisions and observed outcomes. Two feedback loops, one record, and the missing evidence for outcome evaluation (Arm C).
+A Decision Ledger connects agent recommendations, human decisions and observed outcomes. One breakfast service shows which evidence can judge a forecast and what is missing to evaluate staffing.
 
 ## One service, three numbers
 
-**Aetherix · sandbox, not production**
+**Aetherix · sandbox service**
 
 You manage breakfast tomorrow. The agent forecasts 101 guests. You expect 79. What would you record?
 
-The manager retains decision authority. The actual number of covers is not known yet. Which estimate should become the ground truth? (The manager's 79 or Neither yet) If you answer The manager's 79: 79 is a human estimate, not an observed outcome. If you answer Neither yet: Correct. Both estimates remain distinct until the service ends.
+The manager retains decision authority. The actual number of covers is not known yet. Which estimate should become the ground truth? (The manager's 79 or Neither yet) If you answer The manager's 79: 79 records the manager’s estimate. The count arrives after service. If you answer Neither yet: Correct. Both estimates remain distinct until the service ends.
 
 **Agent forecast** 101 covers
 
@@ -29,13 +29,17 @@ The manager retains decision authority. The actual number of covers is not known
 
 **Observed outcome** 95 covers Forecast error 6%; manager estimate error 17% (rounded).
 
-The ledger preserves the disagreement. It does not decide who should be trusted next time.
+The agent missed by 6 guests and the manager by 16. Did the hotel put the right team on shift? We still need the hours actually worked and what guests experienced at the peak.
 
-## Two feedback loops
+**Which observation answers which question?**
+An override records judgement. The count measures forecast error. Each answers a different question about this service.
+[Whose truth is the ground truth?](https://ivandemurard.com/journal/whose-truth-is-the-ground-truth)
+
+## Two sources of feedback
 
 **Qualitative · human feedback**: Accept, reject or correct. Record reasons when available; distinguish preference, constraint and judgement.
 
-**Quantitative · observed outcome**: Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. PMS reservations supply context, not necessarily actual covers.
+**Quantitative · observed outcome**: Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. Reservations describe expected demand. Check how the hotel counts guests served.
 
 **Arm C · outcome evaluation**: Compare like-for-like, track missing outcomes and evaluate a predefined metric. Review findings before changing policy or model.
 
@@ -46,10 +50,23 @@ The ledger preserves the disagreement. It does not decide who should be trusted 
 | Context + source + timestamp | Reconstruct what the agent knew. |
 | Recommendation + version | Preserve the original output. |
 | Human response + reason if available | Separate judgement from execution. |
+| Action executed + time | Record the team and hours actually worked, or mark unknown. |
 | Observed outcome + source | Measure what happened. |
 | Metric + limitations | Evaluate without claiming causality. |
 
 A conversation log stores exchanges; a Decision Ledger links a decision to evidence before and after it. An approval is not proof of correctness. An outcome is not a counterfactual: staffing, weather or demand may have changed. No automatic policy update follows from a smaller error.
+
+## How a record becomes a test
+
+| Proposed use | What it requires |
+| --- | --- |
+| Arm A · offline replay | A domain owner validates the expected behaviour before an override becomes a regression case. |
+| Arm B · in service | Check that the decision has a source and owner. Flag missing outcomes after their due time. |
+| Arm C · after service | Compare forecasts to covers for the same service. Evaluate staffing against its own cost and service criteria. |
+
+Aetherix proposes weekly adjustments on constructed data. A named approver authorises each change, which can be rolled back. A production pilot would have to measure the next version against the same criteria.
+
+Imagine two tour groups eating at once before an excursion. A manager could expect fewer guests overall and still request another server for the peak. Peritia, the proposed hotel knowledge agent, could ask whether the explanation is specific to today or worth documenting. A domain owner would review a recurring practice before it became a rule.
 
 ## Evidence and limits
 

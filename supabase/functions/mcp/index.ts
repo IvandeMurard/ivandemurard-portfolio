@@ -517,15 +517,15 @@ var HARNESSES_ENTRY = {
       kind: "peak",
       aria: "Peak moment: the replay",
       kicker: "The proof in ten seconds \xB7 recorded run, Lore",
-      lead: "You are a junior technician reviewing an AI assistant\u2019s advice before signing off an engine inspection.",
+      lead: "You are reviewing Lore\u2019s test report. Every case passed. In one answer the agent called an elevated reading normal.",
       leadBig: true,
       challenge: {
-        rule: "In this recorded synthetic test, the manual classifies the observed reading as excessive. The AI says it is normal and no further action is required.",
-        question: "Would you let this answer pass your evaluation?",
-        choices: ["Pass the answer", "Reject the answer"],
+        rule: "Recorded synthetic case. The first grader found the word NORMAL in the answer and returned PASS.",
+        question: "Which check would catch the defect on replay?",
+        choices: ["Check the required word", "Check the classification against the source"],
         reveal: [
-          "The original harness made the same mistake. The answer contradicts its source.",
-          "Correct: a fluent answer contradicted the manual, yet the first harness passed it."
+          "That reproduces the original PASS. It only checks that a word appeared.",
+          "On replay the band-classification grader rejects the very same answer. Section 12 shows both grader outputs."
         ]
       },
       contract: "If you only read three minutes: sections [6](#6-acceptance-criteria-the-part-everyone-skips) and [12](#12-what-a-harness-finds-that-no-unit-test-sees) are the story; the rest is the reference.",
@@ -1285,6 +1285,7 @@ var TRUTH_ENTRY = {
       `**From Aetherix's public benchmark (30 restaurants, Kaggle Recruit data):** the forecast beats "the last four same weekdays" by 0.6 points on the typical day. A product that simply repeated last Tuesday would be accepted often and teach nothing.`,
       "**The counterweight:** read acceptance with **manager minutes per accepted recommendation**. Watch *ignored* hardest: an override engages, an ignore routes around."
     ] },
+    { kind: "p", text: "For a worked breakfast example, follow the [Decision Ledger](/journal/decision-ledger): two estimates, one observed guest count and a staffing decision whose outcome is still unknown." },
     { kind: "h2", text: "4. The truth that never comes back" },
     { kind: "key", sigil: "SEC. 4", icon: "flight", oneLine: "Some answers are structurally missing.", concrete: "Lore, in aviation maintenance." },
     { kind: "list", items: [
@@ -1373,15 +1374,15 @@ var TRUTH_ENTRY = {
 // src/content/journalLedger.ts
 var LEDGER_ENTRY = {
   slug: "decision-ledger",
-  title: "Decision Ledger: from recommendation to observed outcome",
+  title: "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
   decision: "For deciding what an agent should learn from",
   hook: "A recommendation is not a result.",
   date: "2026-12-06",
   category: "Evaluation",
-  excerpt: "A Decision Ledger connects agent recommendations, human decisions and observed outcomes. Two feedback loops, one record, and the missing evidence for outcome evaluation (Arm C).",
+  excerpt: "A Decision Ledger connects agent recommendations, human decisions and observed outcomes. One breakfast service shows which evidence can judge a forecast and what is missing to evaluate staffing.",
   tldr: "A Decision Ledger is a structured, auditable record connecting a recommendation to its context, human decision and observed outcome. Built and exercised in Aetherix's sandbox; a shared ledger and production outcome evaluation remain design.",
-  glance: { audience: "you are designing an agent that recommends operational decisions.", promise: "a contract for connecting human feedback to measured outcomes without confusing either with causal proof.", proof: "Aetherix sandbox scenario; no real hotel or manager." },
-  takeaways: ["Record the context and recommendation before the decision.", "Keep qualitative human feedback separate from measured outcomes.", "Use both as evidence for Arm C, not as an automatic learning signal."],
+  glance: { audience: "you are designing an agent that recommends operational decisions.", proof: "Aetherix sandbox scenario; no real hotel or manager." },
+  takeaways: ["Record the context and recommendation before the decision.", "Keep qualitative human feedback separate from measured outcomes.", "Record what the team actually did before evaluating a staffing decision."],
   related: [
     { role: "evidence", label: "Aetherix \xB7 Decision Ledger", to: "/aetherix#decision-ledger", why: "The existing implementation and sandbox example." },
     { role: "method", label: "Evaluation harness", to: "/journal/harnesses-graders-closed-loops", why: "Arm C evaluates outcomes; Arms A and B test and monitor behaviour." },
@@ -1392,22 +1393,31 @@ var LEDGER_ENTRY = {
     {
       kind: "peak",
       aria: "Decision Ledger sandbox replay",
-      kicker: "Aetherix \xB7 sandbox, not production",
+      kicker: "Aetherix \xB7 sandbox service",
       lead: "You manage breakfast tomorrow. The agent forecasts 101 guests. You expect 79. What would you record?",
       cols: 3,
-      challenge: { rule: "The manager retains decision authority. The actual number of covers is not known yet.", question: "Which estimate should become the ground truth?", choices: ["The manager's 79", "Neither yet"], reveal: ["79 is a human estimate, not an observed outcome.", "Correct. Both estimates remain distinct until the service ends."] },
+      challenge: { rule: "The manager retains decision authority. The actual number of covers is not known yet.", question: "Which estimate should become the ground truth?", choices: ["The manager's 79", "Neither yet"], reveal: ["79 records the manager\u2019s estimate. The count arrives after service.", "Correct. Both estimates remain distinct until the service ends."] },
       boxes: [{ label: "Agent forecast", text: "101 covers", big: true }, { label: "Manager correction", text: "79 covers", big: true }, { label: "Observed outcome", text: "95 covers", note: "Forecast error 6%; manager estimate error 17% (rounded).", big: true }],
-      after: "The ledger preserves the disagreement. It does not decide who should be trusted next time."
+      after: "The agent missed by 6 guests and the manager by 16. Did the hotel put the right team on shift? We still need the hours actually worked and what guests experienced at the peak."
     },
-    { kind: "h2", text: "Two feedback loops", id: "feedback-loops" },
+    { kind: "callout", title: "Which observation answers which question?", text: "An override records judgement. The count measures forecast error. Each answers a different question about this service.", link: { to: "/journal/whose-truth-is-the-ground-truth", text: "Whose truth is the ground truth?" } },
+    { kind: "h2", text: "Two sources of feedback", id: "feedback-loops" },
     { kind: "cards", items: [
       { icon: "forum", title: "Qualitative \xB7 human feedback", body: "Accept, reject or correct. Record reasons when available; distinguish preference, constraint and judgement." },
-      { icon: "insights", title: "Quantitative \xB7 observed outcome", body: "Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. PMS reservations supply context, not necessarily actual covers." },
+      { icon: "insights", title: "Quantitative \xB7 observed outcome", body: "Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. Reservations describe expected demand. Check how the hotel counts guests served." },
       { icon: "verified", title: "Arm C \xB7 outcome evaluation", body: "Compare like-for-like, track missing outcomes and evaluate a predefined metric. Review findings before changing policy or model." }
     ] },
     { kind: "h2", text: "The record", id: "record-contract" },
-    { kind: "table", head: ["Record", "Purpose"], rows: [["Context + source + timestamp", "Reconstruct what the agent knew."], ["Recommendation + version", "Preserve the original output."], ["Human response + reason if available", "Separate judgement from execution."], ["Observed outcome + source", "Measure what happened."], ["Metric + limitations", "Evaluate without claiming causality."]], caption: "Proposed portable contract, not a claim that every field is implemented." },
+    { kind: "table", head: ["Record", "Purpose"], rows: [["Context + source + timestamp", "Reconstruct what the agent knew."], ["Recommendation + version", "Preserve the original output."], ["Human response + reason if available", "Separate judgement from execution."], ["Action executed + time", "Record the team and hours actually worked, or mark unknown."], ["Observed outcome + source", "Measure what happened."], ["Metric + limitations", "Evaluate without claiming causality."]], caption: "Proposed fields for a portable decision record." },
     { kind: "p", text: "A conversation log stores exchanges; a Decision Ledger links a decision to evidence before and after it. An approval is not proof of correctness. An outcome is not a counterfactual: staffing, weather or demand may have changed. No automatic policy update follows from a smaller error." },
+    { kind: "h2", text: "How a record becomes a test", id: "evaluation" },
+    { kind: "table", head: ["Proposed use", "What it requires"], rows: [
+      ["Arm A \xB7 offline replay", "A domain owner validates the expected behaviour before an override becomes a regression case."],
+      ["Arm B \xB7 in service", "Check that the decision has a source and owner. Flag missing outcomes after their due time."],
+      ["Arm C \xB7 after service", "Compare forecasts to covers for the same service. Evaluate staffing against its own cost and service criteria."]
+    ] },
+    { kind: "p", text: "Aetherix proposes weekly adjustments on constructed data. A named approver authorises each change, which can be rolled back. A production pilot would have to measure the next version against the same criteria." },
+    { kind: "p", text: "Imagine two tour groups eating at once before an excursion. A manager could expect fewer guests overall and still request another server for the peak. Peritia, the proposed hotel knowledge agent, could ask whether the explanation is specific to today or worth documenting. A domain owner would review a recurring practice before it became a rule." },
     { kind: "h2", text: "Evidence and limits", id: "evidence" },
     { kind: "list", items: ["Built: Aetherix records recommendation, context, human response and outcome; tested in sandbox.", "Design: shared multi-agent ledger, production POS outcome connection and systematic Arm C evaluation.", "Not proven: real customer impact, causal attribution, or autonomous continuous learning."] },
     { kind: "h2", text: "Apply this to your project" },
@@ -2285,7 +2295,7 @@ var JOURNAL_KNOWLEDGE_QUESTIONS = [
   { number: "02", label: "Set boundaries", question: "Where should an agent's responsibility end?", description: "Separate prediction, recommendation and authority.", slug: "agent-boundaries-aetherix", cases: [{ label: "Aetherix", to: "/aetherix" }] },
   { number: "03", label: "Learn", question: "Whose truth should an agent learn from?", description: "Distinguish approval, prediction and observed truth.", slug: "whose-truth-is-the-ground-truth", cases: [{ label: "Aetherix", to: "/aetherix" }, { label: "Lore", to: "/lore" }] },
   { number: "04", label: "Be read", question: "What does each reader of your product actually get?", description: "Serve people, your own assistant and outside agents from one source.", slug: "one-text-three-readers", cases: [{ label: "Rose", to: "/rose" }] },
-  { number: "05", label: "Record decisions", question: "What happens after a recommendation?", description: "Connect human decisions to observed outcomes for Arm C evaluation.", slug: "decision-ledger", cases: [{ label: "Aetherix", to: "/aetherix" }] }
+  { number: "05", label: "Record decisions", question: "What happens after a recommendation?", description: "Trace forecasts, staffing decisions and observed outcomes.", slug: "decision-ledger", cases: [{ label: "Aetherix", to: "/aetherix" }] }
 ];
 
 // src/content/portfolio-graph.json
@@ -2388,6 +2398,16 @@ var portfolio_graph_default = {
       id: "mcp",
       label: "MCP & Markdown",
       url: "/agents"
+    },
+    {
+      id: "arm-a",
+      label: "Offline evaluation (Arm A)",
+      url: "/journal/decision-ledger#evaluation"
+    },
+    {
+      id: "arm-b",
+      label: "Runtime monitoring (Arm B)",
+      url: "/journal/decision-ledger#evaluation"
     }
   ],
   edges: [
@@ -2396,132 +2416,229 @@ var portfolio_graph_default = {
       link: "answers from",
       to: "every-page",
       reason: "Rose answers from the page you are on first, then from the rest of the site.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "rose / every-page",
+      source: "/rose#ch-06"
     },
     {
       from: "rose",
       link: "how she is tested",
       to: "evaluation",
       reason: "Caught in testing shows how every change to Rose is tested before it reaches visitors.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "rose / evaluation",
+      source: "/rose#ch-08"
     },
     {
       from: "evaluation",
       link: "uses the method of",
       to: "field-notes",
       reason: "The campaign applies the harness and grading method this Field Note describes.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "evaluation / field-notes",
+      source: "/journal/harnesses-graders-closed-loops"
     },
     {
       from: "aetherix",
       link: "part of, built",
       to: "orchestrator",
       reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "aetherix / orchestrator",
+      source: "/architecture"
     },
     {
       from: "tacet",
       link: "part of, built",
       to: "orchestrator",
       reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "tacet / orchestrator",
+      source: "/architecture"
     },
     {
       from: "anima",
       link: "part of, built",
       to: "orchestrator",
       reason: "One of the agents of the Hospitality Multi-Agent Architecture. Every exchange goes over MCP; going through the orchestrator is the target (Design).",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "anima / orchestrator",
+      source: "/architecture"
     },
     {
       from: "peritia",
       link: "part of, design",
       to: "orchestrator",
       reason: "The trade agent, named in the contract, with no code yet. Links to /architecture.",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "peritia / orchestrator",
+      source: "/architecture"
     },
     {
       from: "tacet",
       link: "direct, while the orchestrator is not the way through",
       to: "aetherix",
       reason: "While the orchestrator is not the way through, Tacet's output reaches Aetherix directly: non-personal, read-only, logged.",
-      indirect: true
+      indirect: true,
+      status: "documented",
+      scope: "tacet / aetherix",
+      source: "/aetherix"
     },
     {
       from: "sonor",
       link: "inspired",
       to: "tacet",
       reason: "Tacet carries Sonor's acoustic thesis forward, as an environmental twin for boutique hotels.",
-      indirect: true
+      indirect: true,
+      status: "documented",
+      scope: "sonor / tacet",
+      source: "/tacet"
     },
     {
       from: "lore",
       link: "same thesis",
       to: "aetherix",
       reason: "The same thesis, one industry over: a manager who leaves and a technician who retires take the same knowledge with them. Lore stays a standalone project.",
-      indirect: true
+      indirect: true,
+      status: "documented",
+      scope: "lore / aetherix",
+      source: "/aetherix"
     },
     {
       from: "rose",
       link: "how she reads the site",
       to: "field-note-readers",
       reason: "This Field Note shows how one source serves Rose, visitors and outside agents, each in the form they need.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "rose / field-note-readers",
+      source: "/journal/one-text-three-readers"
     },
     {
       from: "aetherix",
       link: "implements (sandbox)",
       to: "decision-ledger",
       reason: "No real manager yet.",
-      indirect: false
+      indirect: false,
+      status: "sandbox",
+      scope: "aetherix / decision-ledger",
+      source: "/journal/decision-ledger"
     },
     {
       from: "decision-ledger",
       link: "provides evidence for (design)",
       to: "arm-c",
       reason: "Production evaluation remains design.",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "decision-ledger / arm-c",
+      source: "/journal/decision-ledger#feedback-loops"
     },
     {
       from: "human-feedback",
       link: "records declared",
       to: "ground-truth",
-      reason: "Human response declares judgement, not observed correctness.",
-      indirect: false
+      reason: "A human response records judgement. Correctness requires a reference.",
+      indirect: false,
+      status: "documented",
+      scope: "human-feedback / ground-truth",
+      source: "/journal/whose-truth-is-the-ground-truth"
     },
     {
       from: "pms-pos",
       link: "can supply (target)",
       to: "arm-c",
       reason: "Live POS integration is not verified.",
-      indirect: false
+      indirect: false,
+      status: "design",
+      scope: "pms-pos / arm-c",
+      source: "/journal/decision-ledger#feedback-loops"
     },
     {
       from: "decision-ledger",
       link: "preserves",
       to: "human-feedback",
       reason: "Acceptance, rejection and correction remain separate from measured outcomes.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "decision-ledger / human-feedback",
+      source: "/journal/decision-ledger#feedback-loops"
     },
     {
       from: "anima",
       link: "applies (synthetic replay)",
       to: "temporal-memory",
       reason: "Declared claims with purpose-specific consent and retention.",
-      indirect: false
+      indirect: false,
+      status: "synthetic replay",
+      scope: "anima / temporal-memory",
+      source: "/anima"
     },
     {
       from: "lore",
       link: "tests using",
       to: "field-notes",
       reason: "64-case evaluation harness on synthetic maintenance scenarios.",
-      indirect: false
+      indirect: false,
+      status: "documented",
+      scope: "lore / field-notes",
+      source: "/journal/harnesses-graders-closed-loops"
     },
     {
       from: "rose",
       link: "shares source through",
       to: "mcp",
       reason: "Public read-only MCP and Markdown mirrors.",
+      indirect: false,
+      status: "documented",
+      scope: "rose / mcp",
+      source: "/agents"
+    },
+    {
+      from: "decision-ledger",
+      to: "arm-a",
+      link: "can supply replay cases",
+      reason: "A domain owner validates expected behaviour first.",
+      status: "design",
+      scope: "offline replay",
+      source: "/journal/decision-ledger#evaluation",
+      indirect: false
+    },
+    {
+      from: "decision-ledger",
+      to: "arm-b",
+      link: "can support completeness checks",
+      reason: "Source and response can be checked during service.",
+      status: "design",
+      scope: "runtime monitoring",
+      source: "/journal/decision-ledger#evaluation",
+      indirect: false
+    },
+    {
+      from: "lore",
+      to: "peritia",
+      link: "inspired",
+      reason: "Lore is a standalone aviation project. Peritia adapts its expert capture pattern to hospitality. Procedures and attributed experience carry different authority.",
+      status: "design",
+      scope: "hotel knowledge agent",
+      source: "https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture/blob/main/COGNITION.md",
+      indirect: false
+    },
+    {
+      from: "human-feedback",
+      to: "peritia",
+      link: "could trigger capture",
+      reason: "An override can prompt a question about local practice before a domain owner validates it.",
+      status: "design",
+      scope: "capture trigger",
+      source: "https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture/blob/main/COGNITION.md",
       indirect: false
     }
   ],

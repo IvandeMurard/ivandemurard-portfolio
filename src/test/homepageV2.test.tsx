@@ -181,7 +181,7 @@ describe("03 · Field Notes on the homepage", () => {
     });
     expect(INDEX_COPY.readNote).toBe("Read the note");
     expect(cards.map((c) => c.querySelector(".font-headline")!.textContent)).toEqual([
-      "What is an LLM evaluation harness?", "Where should an agent's responsibility end?", "Whose truth is the ground truth?", "What is agent experience (AX)?", "Decision Ledger",
+      "What is an LLM evaluation harness?", "Where should an agent's responsibility end?", "Whose truth is the ground truth?", "What is agent experience (AX)?", "The Decision Ledger: What happens after an AI recommendation in hotel operations?",
     ]);
   });
 

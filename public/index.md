@@ -78,7 +78,5 @@ Open to AI Deployment Strategist, AI Implementation and Customer Success roles.
 
 ## Evidence across projects
 
-- [Operational integration](https://ivandemurard.com/aetherix): PMS sandbox, MCP, WhatsApp.
-- [Agent evaluation](https://ivandemurard.com/journal/harnesses-graders-closed-loops): Lore, 64 cases.
-- [Human feedback and outcomes](https://ivandemurard.com/journal/decision-ledger): Decision Ledger, sandbox.
-- [Customer deployment](https://ivandemurard.com/cv): 22 European cities, SaaS onboarding.
+- [Customer deployment](https://ivandemurard.com/cv): DomusVi pilot and key-user training.
+- [Operational integration](https://ivandemurard.com/aetherix): read-only PMS data in the Apaleo sandbox.

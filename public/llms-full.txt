@@ -26,7 +26,7 @@ CV: https://ivandemurard.com/cv. PDF: https://ivandemurard.com/Ivan_de_Murard_CV
 
 URL: https://ivandemurard.com/aetherix. Meta-repo (public): https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture.
 
-Aetherix. The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet. Full narrative: https://ivandemurard.com/aetherix.md
+Aetherix. The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet. Full narrative: https://ivandemurard.com/aetherix.md
 
 Roadmap. Phase 0 Validation done · Phase 1 Observability done · Phase 2 Receipts done · Phase 3 Pilot current · Phase 4 Scale planned (Mews, POS, Federated HiveMemory, Context Graph, Anima) · Phase 5 Vision planned (Revenue Orchestrator).
 
@@ -110,7 +110,7 @@ Q: Who is Ivan de Murard?
 A: A Paris-based product builder with around five years across IT projects, SaaS implementation, customer success and entrepreneurship, including co-founding Sonor. He focuses on product management, service design, and agentic AI for operations.
 
 Q: What is Aetherix?
-A: The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
+A: The F&B agent for boutique hotels. It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 
 Q: What is Lore?
 A: A voice AI mentor that captures, qualifies, and leverages the tacit expertise from senior to junior collaborators. Just ask. Used by a junior technician on the shop floor, hands busy. Prototype, built at a Speechmatics hackathon in early 2026.
@@ -655,7 +655,7 @@ How Rose works. Solid lines are built; dashed lines are design.
 - [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) provides evidence for (design) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
   Production evaluation remains design.
 - [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops) records declared [Ground truth](https://ivandemurard.com/journal/whose-truth-is-the-ground-truth)
-  Human response declares judgement, not observed correctness.
+  A human response records judgement. Correctness requires a reference.
 - [PMS / POS outcomes](https://ivandemurard.com/journal/decision-ledger#feedback-loops) can supply (target) [Outcome evaluation (Arm C)](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
   Live POS integration is not verified.
 - [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) preserves [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops)
@@ -666,6 +666,14 @@ How Rose works. Solid lines are built; dashed lines are design.
   64-case evaluation harness on synthetic maintenance scenarios.
 - Rose shares source through [MCP & Markdown](https://ivandemurard.com/agents)
   Public read-only MCP and Markdown mirrors.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) can supply replay cases [Offline evaluation (Arm A)](https://ivandemurard.com/journal/decision-ledger#evaluation)
+  A domain owner validates expected behaviour first.
+- [Decision Ledger](https://ivandemurard.com/journal/decision-ledger) can support completeness checks [Runtime monitoring (Arm B)](https://ivandemurard.com/journal/decision-ledger#evaluation)
+  Source and response can be checked during service.
+- [Lore](https://ivandemurard.com/lore) inspired [Peritia](https://ivandemurard.com/architecture)
+  Lore is a standalone aviation project. Peritia adapts its expert capture pattern to hospitality. Procedures and attributed experience carry different authority.
+- [Human feedback](https://ivandemurard.com/journal/decision-ledger#feedback-loops) could trigger capture [Peritia](https://ivandemurard.com/architecture)
+  An override can prompt a question about local practice before a domain owner validates it.
 - [Compass](https://ivandemurard.com/compass)
   Standalone project.
 
@@ -849,7 +857,7 @@ Markdown: https://ivandemurard.com/aetherix.md
 
 The F&B agent for boutique hotels.
 
-It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects recommendations, human responses and observed outcomes; tested in sandbox.
+It works inside the tools the hotel already runs, its PMS and WhatsApp: one recommendation a day, the manager's reply, the outcome recorded next to it. Its Decision Ledger connects the recommendation, human response and observed outcome; tested in sandbox.
 
 - Status: Pre-pilot. Built and tested on the Apaleo sandbox and on public restaurant data. 0 real users. Being made pilot-ready; no hotel yet.
 - Role: AI Product Manager and Product Builder, solo · 2026
@@ -987,7 +995,7 @@ First row: built, shown on the sandbox run at the top of the page. The other row
 
 Agents on marketplaces such as Apaleo's Agent Hub recommend. The ledger is the part that records what happened next, for Aetherix's own agents and for others'.
 
-Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design. See [Decision Ledger: the two feedback loops and Arm C](https://ivandemurard.com/journal/decision-ledger).
+Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design. See [Decision Ledger: what happened after the forecast?](https://ivandemurard.com/journal/decision-ledger).
 
 #### The shared layer: design, nothing built yet
 
@@ -1084,9 +1092,15 @@ Open to a first pilot hotel running Apaleo, and to AI Deployment Strategist, AI 
 ## Integrating into an existing hotel system
 
 - PMS: Apaleo read-only OAuth2 and MCP in sandbox.
-- POS: actual covers and sales for outcome evaluation; target, not verified live.
+- POS: actual covers and sales for outcome evaluation; proposed pilot source.
 - External APIs: weather and events enrich the forecast.
 - WhatsApp: existing work channel; human decision authority.
+
+### Who actually worked the shift?
+
+Aetherix uses each hotel’s staffing ratios and usual team. Without those rules it sends the covers forecast alone. Weekly adjustments require a named approver and support rollback. Tested on constructed data.
+
+Pilot measures: compare the recommended team, scheduled team and hours actually worked. Pair labour hours with wait time at the busiest point. A service headcount or verified POS count measures covers; reservations supply context.
 
 --- END DOCUMENT: aetherix ---
 
@@ -1415,7 +1429,7 @@ URL: https://ivandemurard.com/anima
 
 ## October 2026 synthetic replay
 
-28 fictional guests, 11 events, deterministic reference planner. At 07:00 an inferred high-floor preference is refused; at 08:15 room 206 becomes available earlier; at 08:40 the guest declares an 11:15 arrival and cleaning is prioritised (10:30 instead of 11:50). Declared-only claims, consent per purpose. The four-layer weighted memory below is earlier design, not proof of all layers in the replay. No real guests. [Reference replay](https://github.com/IvandeMurard/Anima/blob/main/reference/replay.py).
+28 fictional guests, 11 events, deterministic reference planner. At 07:00 an inferred high-floor preference is refused; at 08:15 room 206 becomes available earlier; at 08:40 the guest declares an 11:15 arrival and cleaning is prioritised (10:30 instead of 11:50). Declared-only claims, consent per purpose. The earlier synthetic PoC documents four memory layers. October’s reference planner exercises declared claims, consent and expiry in this specific replay. No real guests. [Reference replay](https://github.com/IvandeMurard/Anima/blob/main/reference/replay.py).
 
 ## 1. The questions it exists to answer
 
@@ -2230,6 +2244,8 @@ A product that simply repeated last Tuesday's numbers would be approved often, a
 - **From Aetherix's public benchmark (30 restaurants, Kaggle Recruit data):** the forecast beats "the last four same weekdays" by 0.6 points on the typical day. A product that simply repeated last Tuesday would be accepted often and teach nothing.
 - **The counterweight:** read acceptance with **manager minutes per accepted recommendation**. Watch *ignored* hardest: an override engages, an ignore routes around.
 
+For a worked breakfast example, follow the [Decision Ledger](https://ivandemurard.com/journal/decision-ledger): two estimates, one observed guest count and a staffing decision whose outcome is still unknown.
+
 ## 4. The truth that never comes back
 
 **SEC. 4** Some answers are structurally missing. Concrete case: Lore, in aviation maintenance.
@@ -2600,34 +2616,34 @@ Source: https://ivandemurard.com/journal/one-text-three-readers
 --- END DOCUMENT: journal/one-text-three-readers ---
 
 --- BEGIN DOCUMENT: journal/decision-ledger ---
-# Decision Ledger: from recommendation to observed outcome
+# The Decision Ledger: What happens after an AI recommendation in hotel operations?
 URL: https://ivandemurard.com/journal/decision-ledger
 Markdown: https://ivandemurard.com/journal/decision-ledger.md
 
-# Decision Ledger: from recommendation to observed outcome
+# The Decision Ledger: What happens after an AI recommendation in hotel operations?
 
 A recommendation is not a result.
 
-Evaluation · 2026-12-06 · 1 min read
+Evaluation · 2026-12-06 · 2 min read
 
 **TL;DR** - A Decision Ledger is a structured, auditable record connecting a recommendation to its context, human decision and observed outcome. Built and exercised in Aetherix's sandbox; a shared ledger and production outcome evaluation remain design.
 
-**Read this if** you are designing an agent that recommends operational decisions. **What it gives you**: a contract for connecting human feedback to measured outcomes without confusing either with causal proof. **Tested on**: Aetherix sandbox scenario; no real hotel or manager.
+**Read this if** you are designing an agent that recommends operational decisions. **Tested on**: Aetherix sandbox scenario; no real hotel or manager.
 
 What you will decide differently:
 - Record the context and recommendation before the decision.
 - Keep qualitative human feedback separate from measured outcomes.
-- Use both as evidence for Arm C, not as an automatic learning signal.
+- Record what the team actually did before evaluating a staffing decision.
 
-A Decision Ledger connects agent recommendations, human decisions and observed outcomes. Two feedback loops, one record, and the missing evidence for outcome evaluation (Arm C).
+A Decision Ledger connects agent recommendations, human decisions and observed outcomes. One breakfast service shows which evidence can judge a forecast and what is missing to evaluate staffing.
 
 ## One service, three numbers
 
-**Aetherix · sandbox, not production**
+**Aetherix · sandbox service**
 
 You manage breakfast tomorrow. The agent forecasts 101 guests. You expect 79. What would you record?
 
-The manager retains decision authority. The actual number of covers is not known yet. Which estimate should become the ground truth? (The manager's 79 or Neither yet) If you answer The manager's 79: 79 is a human estimate, not an observed outcome. If you answer Neither yet: Correct. Both estimates remain distinct until the service ends.
+The manager retains decision authority. The actual number of covers is not known yet. Which estimate should become the ground truth? (The manager's 79 or Neither yet) If you answer The manager's 79: 79 records the manager’s estimate. The count arrives after service. If you answer Neither yet: Correct. Both estimates remain distinct until the service ends.
 
 **Agent forecast** 101 covers
 
@@ -2635,13 +2651,17 @@ The manager retains decision authority. The actual number of covers is not known
 
 **Observed outcome** 95 covers Forecast error 6%; manager estimate error 17% (rounded).
 
-The ledger preserves the disagreement. It does not decide who should be trusted next time.
+The agent missed by 6 guests and the manager by 16. Did the hotel put the right team on shift? We still need the hours actually worked and what guests experienced at the peak.
 
-## Two feedback loops
+**Which observation answers which question?**
+An override records judgement. The count measures forecast error. Each answers a different question about this service.
+[Whose truth is the ground truth?](https://ivandemurard.com/journal/whose-truth-is-the-ground-truth)
+
+## Two sources of feedback
 
 **Qualitative · human feedback**: Accept, reject or correct. Record reasons when available; distinguish preference, constraint and judgement.
 
-**Quantitative · observed outcome**: Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. PMS reservations supply context, not necessarily actual covers.
+**Quantitative · observed outcome**: Join a forecast to the actual covers or another defined metric, sourced from an authoritative operational system such as a POS. Reservations describe expected demand. Check how the hotel counts guests served.
 
 **Arm C · outcome evaluation**: Compare like-for-like, track missing outcomes and evaluate a predefined metric. Review findings before changing policy or model.
 
@@ -2652,10 +2672,23 @@ The ledger preserves the disagreement. It does not decide who should be trusted 
 | Context + source + timestamp | Reconstruct what the agent knew. |
 | Recommendation + version | Preserve the original output. |
 | Human response + reason if available | Separate judgement from execution. |
+| Action executed + time | Record the team and hours actually worked, or mark unknown. |
 | Observed outcome + source | Measure what happened. |
 | Metric + limitations | Evaluate without claiming causality. |
 
 A conversation log stores exchanges; a Decision Ledger links a decision to evidence before and after it. An approval is not proof of correctness. An outcome is not a counterfactual: staffing, weather or demand may have changed. No automatic policy update follows from a smaller error.
+
+## How a record becomes a test
+
+| Proposed use | What it requires |
+| --- | --- |
+| Arm A · offline replay | A domain owner validates the expected behaviour before an override becomes a regression case. |
+| Arm B · in service | Check that the decision has a source and owner. Flag missing outcomes after their due time. |
+| Arm C · after service | Compare forecasts to covers for the same service. Evaluate staffing against its own cost and service criteria. |
+
+Aetherix proposes weekly adjustments on constructed data. A named approver authorises each change, which can be rolled back. A production pilot would have to measure the next version against the same criteria.
+
+Imagine two tour groups eating at once before an excursion. A manager could expect fewer guests overall and still request another server for the peak. Peritia, the proposed hotel knowledge agent, could ask whether the explanation is specific to today or worth documenting. A domain owner would review a recurring practice before it became a rule.
 
 ## Evidence and limits
 
@@ -2767,9 +2800,9 @@ The numbers below come from those two repositories, not from a whitepaper. Where
 
 **The proof in ten seconds · recorded run, Lore**
 
-You are a junior technician reviewing an AI assistant’s advice before signing off an engine inspection.
+You are reviewing Lore’s test report. Every case passed. In one answer the agent called an elevated reading normal.
 
-In this recorded synthetic test, the manual classifies the observed reading as excessive. The AI says it is normal and no further action is required. Would you let this answer pass your evaluation? (Pass the answer or Reject the answer) If you answer Pass the answer: The original harness made the same mistake. The answer contradicts its source. If you answer Reject the answer: Correct: a fluent answer contradicted the manual, yet the first harness passed it.
+Recorded synthetic case. The first grader found the word NORMAL in the answer and returned PASS. Which check would catch the defect on replay? (Check the required word or Check the classification against the source) If you answer Check the required word: That reproduces the original PASS. It only checks that a word appeared. If you answer Check the classification against the source: On replay the band-classification grader rejects the very same answer. Section 12 shows both grader outputs.
 
 **1 · The answer** Lore answers that the reading is "considered NORMAL" and that "no further action is required". Fluent, confident, and wrong.
 
