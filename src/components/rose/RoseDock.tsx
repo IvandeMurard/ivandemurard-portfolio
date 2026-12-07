@@ -119,7 +119,12 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const notesOn = useRoseNotes();
   const notesHintId = useId();
   const [open, setOpenState] = useState(getRoseOpen);
-  const setOpen = (v: boolean) => { setRoseOpen(v); setOpenState(v); };
+  const [promptOverride, setPromptOverride] = useState<RosePrompt[] | null>(null);
+  const setOpen = (v: boolean) => {
+    if (!v) setPromptOverride(null);
+    setRoseOpen(v);
+    setOpenState(v);
+  };
   // The "⌄" button folds the open panel back to the bar at the bottom of the page. The conversation is kept and
   // focus moves to the bar.
   const fold = () => {
@@ -160,7 +165,10 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const { pathname, search } = useLocation();
   // Only a chapter change re-renders: setState with the same id is a no-op.
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
-  const prompts = useMemo(() => getRosePrompts(pathname, activeSectionId), [pathname, activeSectionId]);
+  const prompts = useMemo(
+    () => promptOverride ?? getRosePrompts(pathname, activeSectionId),
+    [pathname, activeSectionId, promptOverride],
+  );
   const sectionRef = useSectionInView(pathname, setActiveSectionId);
   const isHome = pathname === "/";
 
@@ -188,6 +196,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     const fresh = expireIfIdle(sessionId);
     if (fresh) setChat(fresh);
     setConfirmClear(false);
+    setPromptOverride(null);
   }, [pathname, sessionId]);
 
   const clearConversation = () => {
@@ -327,7 +336,10 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
 
   useEffect(() => {
     const onAsk = (event: Event) => {
-      const text = (event as CustomEvent<{ text?: string }>).detail?.text;
+      const detail = (event as CustomEvent<{ text?: string; prompts?: RosePrompt[] }>).detail;
+      const text = detail?.text;
+      // A caller may offer temporary starters for this opening. A generic ask restores the route's own starters.
+      setPromptOverride(detail?.prompts?.length ? detail.prompts : null);
       if (!text) {
         // No text: open the dock and focus its input without sending anything (paused: the notice opens instead).
         if (open) { acknowledge(); return; }
@@ -343,6 +355,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     const onPrefill = (event: Event) => {
       const text = (event as CustomEvent<{ text?: string }>).detail?.text;
       if (!text) return;
+      setPromptOverride(null);
       if (!open) returnFocusRef.current = (document.activeElement as HTMLElement | null) ?? null;
       setOpen(true);
       if (paused) return;
@@ -353,7 +366,11 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
       const select = () => { const el = expandedInputRef.current; if (el) { el.focus(); el.select(); } };
       requestAnimationFrame(() => requestAnimationFrame(select));
     };
-    const onOpen = () => { if (open) acknowledge(); else setOpen(true); };
+    const onOpen = () => {
+      setPromptOverride(null);
+      if (open) acknowledge();
+      else setOpen(true);
+    };
     const onAskLoad = () => { void loadSourceLabels(); };
     // A source link was followed: on a narrow screen the dock folds to its bar so the page it points to is in view.
     const onMinimise = () => { if (window.matchMedia?.("(max-width: 767px)").matches) setOpen(false); };

@@ -164,6 +164,10 @@
 - [x] Make homepage case-study titles link to their case-study pages; preserve the separate Rose compass action.
 - [x] Verify all six chapter starters on each page at 390/1280 in Day/Dusk with reduced motion and no runtime errors. Real Rose answers on Compass's live/frozen status and Sonor's 2022 stop returned HTTP 200 and displayed source-aligned facts. All six homepage titles navigated to their root case-study page on mobile; Rose's compass remains separate. 34 targeted tests pass; build telemetry OK. Not published; physical devices and exhaustive response quality remain unverified.
 
+# Homepage Rose compass starters
+- [ ] Open the homepage Rose compass with the approved product and guardrail questions plus Book a call, without submitting a question.
+- [ ] Restore the ordinary homepage starters after closing or opening Rose generically; verify the interaction and targeted tests.
+
 # Rose timeline and release
 - [x] Request publication of the previously tested version, explicitly approved by Ivan; deployment completion not yet confirmed.
 - [x] Compact chapters 01 to 04: dates, decisions, results and business trade-off visible; context, comparison and sources folded, facts and anchors retained. 1348 tests pass, 4 existing skips; build OK. Four widths and keyboard checked with reduced motion in Day/Dusk; no overflow or runtime errors. Real screen readers and numerical contrast unverified. Timeline changes remain in preview, excluded from the earlier publication request.

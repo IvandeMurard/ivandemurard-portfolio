@@ -9,6 +9,7 @@ import { SignalLamp } from "@/components/journal/SignalLamp";
 import { AetherixHomepageLoop } from "@/components/atherix/AetherixHomepageLoop";
 import { PROJECTS, SOCIAL_LINKS } from "@/content/site";
 import { ROSE_HOME_PREFILL } from "@/content/roseWelcome";
+import { HOME_ROSE_COMPASS_PROMPTS } from "@/content/rosePrompts";
 import { ContactBlock } from "@/components/case/ContactBlock";
 import { INDEX_HERO, INDEX_COPY, notesInOrder } from "@/content/journalIndex";
 import { HeroGlow } from "@/components/home/HeroGlow";
@@ -194,7 +195,7 @@ const Index = () => {
                     <span className="inline-flex items-center gap-3">
                       <Link to={href ?? `/${p.slug}`} onClick={() => track({ label: p.name, href: href ?? `/${p.slug}`, kind: "project" })} className="rounded-sm decoration-1 underline-offset-[0.15em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"><RoseMark kind="underline" cue="home-rose" skipWhenReduced tip>{p.name}</RoseMark></Link>
                       <button type="button" aria-label="Open Rose, the same compass as the dock below"
-                        onClick={() => window.dispatchEvent(new CustomEvent("rose:ask"))}
+                        onClick={() => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { prompts: HOME_ROSE_COMPASS_PROMPTS } }))}
                         onMouseEnter={() => window.dispatchEvent(new CustomEvent("rose:echo", { detail: true }))}
                         onMouseLeave={() => window.dispatchEvent(new CustomEvent("rose:echo", { detail: false }))}
                         onFocus={() => window.dispatchEvent(new CustomEvent("rose:echo", { detail: true }))}

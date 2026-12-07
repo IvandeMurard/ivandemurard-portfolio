@@ -25,6 +25,22 @@ const HOME = [
   p("Show me what's shipped", "Show me what's shipped across these projects.", "technical"),
   p("What's real, what's sandbox?", "Across these projects, what's real and what's still sandbox?", "technical"),
 ];
+
+/** The homepage Rose card: a temporary product-and-recruiting invitation, not new route defaults. */
+export const HOME_ROSE_COMPASS_PROMPTS: RosePrompt[] = [
+  p(
+    "Why build an assistant into a portfolio?",
+    "Why did Ivan build an assistant directly into his portfolio?",
+    "product",
+  ),
+  p(
+    "What do you refuse to answer?",
+    "What are your guardrails, and what do you refuse to answer?",
+    "exploring",
+  ),
+  BOOK_CALL,
+];
+
 const PROFILE = [
   p("Summarise the PM experience", "Summarise the product management experience in a few lines.", "product"),
   p("Is this a fit for my AI PM role?", "Is this profile a fit for my AI product manager role? Ask me what you need to know.", "product"),
