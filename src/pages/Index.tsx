@@ -203,7 +203,7 @@ const Index = () => {
                         <CompassMark className="h-7 w-7 shrink-0 transition-transform duration-700 ease-out group-hover/compass:rotate-45 group-focus-visible/compass:rotate-45 motion-reduce:transition-none" />
                       </button>
                     </span>
-                  ) : <Link to={href ?? `/${p.slug}`} onClick={() => track({ label: p.name, href: href ?? `/${p.slug}`, kind: "project" })} className="rounded-sm decoration-1 underline-offset-[0.15em] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{p.name}</Link>}
+                  ) : <Link to={`/${p.slug}`} onClick={() => track({ label: p.name, href: `/${p.slug}`, kind: "project" })} className="rounded-sm decoration-1 underline-offset-[0.15em] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">{p.name}</Link>}
                 </h3>
                 <SignalLamp state={p.status.signal} label={p.status.word} />
               </div>

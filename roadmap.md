@@ -157,7 +157,12 @@
 # Rose surface standard: page narrates, dock investigates
 - [x] Lock the portfolio standard: Rose's questions never appear as chips inside the page body; the dock carries the investigation and its starters follow the chapter in view. Aetherix's three inline chapter chips removed, the Field Note harness link reworded without a colon, AGENTS.md rule rewritten. 1347 tests pass, 4 existing skips; build OK; inline chips verified absent and dock starters verified at chapter 04; prerendered bodies hold no residual chips.
 - [x] Extend chapter-aware dock starters to /rose; the hover contrast fix and both pages' contextual starters were verified at 390/800/1280/1440 in Day/Dusk.
-- [x] Extend chapter-aware dock starters to Sonor, Tacet, Anima, Compass and Lore in a separate request. (Compass and Sonor done; Tacet, Anima, Lore pending)
+- [x] Extend chapter-aware dock starters to Compass and Sonor.
+- [ ] Extend chapter-aware dock starters to Tacet, Anima and Lore in a separate request.
+
+# Homepage title links and Rose checks
+- [x] Make homepage case-study titles link to their case-study pages; preserve the separate Rose compass action.
+- [x] Verify all six chapter starters on each page at 390/1280 in Day/Dusk with reduced motion and no runtime errors. Real Rose answers on Compass's live/frozen status and Sonor's 2022 stop returned HTTP 200 and displayed source-aligned facts. All six homepage titles navigated to their root case-study page on mobile; Rose's compass remains separate. 34 targeted tests pass; build telemetry OK. Not published; physical devices and exhaustive response quality remain unverified.
 
 # Rose timeline and release
 - [x] Request publication of the previously tested version, explicitly approved by Ivan; deployment completion not yet confirmed.
