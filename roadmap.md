@@ -165,8 +165,8 @@
 - [x] Verify all six chapter starters on each page at 390/1280 in Day/Dusk with reduced motion and no runtime errors. Real Rose answers on Compass's live/frozen status and Sonor's 2022 stop returned HTTP 200 and displayed source-aligned facts. All six homepage titles navigated to their root case-study page on mobile; Rose's compass remains separate. 34 targeted tests pass; build telemetry OK. Not published; physical devices and exhaustive response quality remain unverified.
 
 # Homepage Rose compass starters
-- [ ] Open the homepage Rose compass with the approved product and guardrail questions plus Book a call, without submitting a question.
-- [ ] Restore the ordinary homepage starters after closing or opening Rose generically; verify the interaction and targeted tests.
+- [x] Open the homepage Rose compass with the approved product and guardrail questions plus Book a call, without submitting a question.
+- [x] Restore the ordinary homepage starters after closing or opening Rose generically. Exact wording and submission behavior covered by four tests; full suite: 1369 passed, 5 skipped. Real homepage checked at 390/800/1280/1440 in Day/Dusk with reduced motion, Escape focus restoration, no overflow, runtime errors or rose-chat request on opening. Build telemetry OK. Not published; physical devices, real screen readers, numerical contrast and live answer quality unverified.
 
 # Rose timeline and release
 - [x] Request publication of the previously tested version, explicitly approved by Ivan; deployment completion not yet confirmed.
