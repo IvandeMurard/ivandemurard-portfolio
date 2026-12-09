@@ -219,7 +219,7 @@ const Tacet = () => (
       {/* 1. Overview */}
       <section id="overview" className="px-6 md:px-12 max-w-screen-2xl mx-auto py-8 md:py-12 mb-12 md:mb-16 grid md:grid-cols-12 gap-12 scroll-mt-24">
         <div className="md:col-start-2 md:col-span-4 self-start">
-          <h2 className="font-headline text-3xl md:text-4xl italic text-heading mb-8 leading-snug">
+          <h2 id="overview-heading" className="font-headline text-3xl md:text-4xl italic text-heading mb-8 leading-snug">
             From dashboard <br />
             to anticipation
           </h2>
@@ -241,7 +241,7 @@ const Tacet = () => (
       {/* 2. The Problem */}
       <section id="problem" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-8 md:mb-10 scroll-mt-24">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-headline text-3xl md:text-5xl italic text-heading mb-8 leading-snug">
+          <h2 id="problem-heading" className="font-headline text-3xl md:text-5xl italic text-heading mb-8 leading-snug">
             RMS and PMS run on history.
           </h2>
           <p className="text-lg text-on-surface-variant leading-relaxed max-w-2xl mx-auto">
@@ -278,7 +278,7 @@ const Tacet = () => (
       {/* 3. Solution, three steps */}
       <Reveal as="section" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16">
         <div className="text-center mb-16 md:mb-24">
-          <h2 data-reveal-child className="headline-ink font-headline text-4xl md:text-5xl italic text-heading mb-6">
+          <h2 id="solution-heading" data-reveal-child className="headline-ink font-headline text-4xl md:text-5xl italic text-heading mb-6">
             An environmental twin, exposed via MCP
           </h2>
           <p data-reveal-child style={{ ["--reveal-delay" as string]: "200ms" }} className="text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
@@ -319,7 +319,7 @@ const Tacet = () => (
       {/* The Intelligence Pipeline diagram */}
       <Reveal as="section" id="architecture" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-16 md:mb-24 scroll-mt-24">
         <div className="text-center mb-12 md:mb-16">
-          <h2 data-reveal-child className="headline-ink font-headline text-4xl md:text-5xl italic text-heading mb-4">
+          <h2 id="architecture-heading" data-reveal-child className="headline-ink font-headline text-4xl md:text-5xl italic text-heading mb-4">
             The intelligence pipeline
           </h2>
           <p data-reveal-child style={{ ["--reveal-delay" as string]: "200ms" }} className="text-on-surface-variant max-w-xl mx-auto">
@@ -336,7 +336,7 @@ const Tacet = () => (
       {/* 5. Architectural Pillars */}
       <Reveal as="section" id="pillars" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-16 md:mb-24 scroll-mt-24">
         <div className="text-center mb-16">
-          <h2 data-reveal-child className="font-headline text-4xl md:text-5xl italic text-heading mb-6">
+          <h2 id="pillars-heading" data-reveal-child className="font-headline text-4xl md:text-5xl italic text-heading mb-6">
             Four pillars give Tacet its edge
           </h2>
           <p data-reveal-child style={{ ["--reveal-delay" as string]: "200ms" }} className="text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
@@ -369,7 +369,7 @@ const Tacet = () => (
       {/* 6. Impact & ESG */}
       <section id="impact" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-16 md:mb-24 scroll-mt-24">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-4xl md:text-5xl italic text-heading mb-6">
+          <h2 id="impact-heading" className="font-headline text-4xl md:text-5xl italic text-heading mb-6">
             Impact, beyond yield
           </h2>
           <p className="text-on-surface-variant max-w-2xl mx-auto leading-relaxed">

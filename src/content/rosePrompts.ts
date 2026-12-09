@@ -249,3 +249,100 @@ export const getRosePrompts = (pathname: string, sectionId?: string | null): Ros
 };
 
 export const DEFAULT_PROMPTS = [...HOME, BOOK_CALL];
+
+/** Tacet, Anima and Lore: starters screened for jargon and for questions that leak their answer. */
+const TC = (label: string, message: string): RosePrompt => p(label, `On Tacet: ${message}`, "product");
+SECTION_PROMPTS["/tacet"] = {
+  "overview-heading": [
+    TC("Why a headless twin, not a dashboard?", "why build a headless engine instead of another dashboard?"),
+    TC("What does Tacet anticipate?", "what street conditions does Tacet anticipate?"),
+  ],
+  "problem-heading": [
+    TC("What does environmental blindness cost a hotel?", "what does environmental blindness cost a hotel?"),
+    TC("Why is past booking data blind to the street?", "why can't past booking data see what happens in the street?"),
+  ],
+  "solution-heading": [
+    TC("Why publish rules instead of a screen?", "why publish rules instead of building another screen?"),
+    TC("How does Tacet explain its reasoning?", "how does Tacet explain its reasoning to the people using it?"),
+  ],
+  "architecture-heading": [
+    TC("How do street signals get in?", "how do street, weather and crowd signals enter Tacet?"),
+    TC("Why expose it through MCP?", "why expose Tacet through MCP?"),
+  ],
+  "pillars-heading": [
+    TC("Which signals matter most?", "which physical signals matter most, and how were they chosen?"),
+    TC("How is city noise modelled?", "how does Tacet model city noise around a property?"),
+  ],
+  "impact-heading": [
+    TC("What did Tacet show?", "what impact did Tacet show, and how was it measured?"),
+    TC("Why was Tacet stopped?", "why was Tacet stopped?"),
+  ],
+};
+
+const AN = (label: string, message: string): RosePrompt => p(label, `On Anima: ${message}`, "product");
+SECTION_PROMPTS["/anima"] = {
+  "the-questions": [
+    AN("Why do hotels have amnesia?", "why do hotels have operational amnesia, and what does it cost guest loyalty?"),
+    AN("Can memory exist without surveillance?", "how does Anima remember what a guest said without building an invasive profiling file?"),
+  ],
+  lineage: [
+    AN("Why a memory node, not a CRM?", "why build a guest memory node instead of another CRM?"),
+    AN("Where does Anima come from?", "what ideas and earlier work does Anima build on?"),
+  ],
+  "memory-layers": [
+    AN("What does Anima refuse to keep?", "what does Anima refuse to store?"),
+    AN("How is a memory structured?", "how is what a guest said turned into a memory?"),
+  ],
+  confidence: [
+    AN("Why do memories fade?", "why do memories lose confidence over time?"),
+    AN("What if two memories disagree?", "what happens when two memories about a guest disagree?"),
+  ],
+  remembering: [
+    AN("Can Anima guess a preference?", "how does Anima treat preferences a guest never stated?"),
+    AN("Who decides what stays?", "who decides what stays in a guest's memory?"),
+  ],
+  "scope-gated": [
+    AN("Who can see a memory?", "who can see a memory, and for what purpose?"),
+    AN("Why keep hotels apart?", "why are memories kept apart between properties?"),
+  ],
+  "in-the-architecture": [
+    AN("How does it fit existing hotel systems?", "how does Anima connect to existing hotel systems?"),
+    AN("What is still synthetic?", "what remains synthetic in Anima today?"),
+  ],
+};
+
+const LO = (label: string, message: string): RosePrompt => p(label, `On Lore: ${message}`, "product");
+SECTION_PROMPTS["/lore"] = {
+  "loss-heading": [
+    LO("What leaves when senior techs retire?", "what knowledge leaves when senior technicians retire?"),
+    LO("Why can't manuals hold it?", "why can't manuals capture what technicians know?"),
+  ],
+  "modes-heading": [
+    LO("Why voice first?", "why is Lore voice first?"),
+    LO("What are the three modes?", "what do capture, query and log each do?"),
+  ],
+  "hangar-heading": [
+    LO("What happens at 23:00?", "what happens in the hangar scene at 23:00?"),
+    LO("What if two technicians disagree?", "what does Lore do when two technicians disagree?"),
+  ],
+  "thesis-heading": [
+    LO("Why move from hotels to hangars?", "why apply the same thesis to aircraft maintenance?"),
+    LO("What does a wrong answer cost here?", "what does a wrong answer cost in aircraft maintenance?"),
+  ],
+  "hazard-heading": [
+    LO("Why is a confident guess dangerous?", "why is a confident guess dangerous in a hangar?"),
+    LO("When does Lore refuse to answer?", "when does Lore refuse to answer?"),
+  ],
+  "admissible-heading": [
+    LO("How does Lore avoid false consensus?", "why will Lore refuse to say technicians agree unless two sources confirm it?"),
+    LO("Who stands behind an answer?", "how is each answer traced back to the people who gave it?"),
+  ],
+  "evaluation-heading": [
+    LO("How do you know it holds?", "how is Lore tested, and what do the tests check?"),
+    LO("Why automatic graders?", "why grade answers with automatic checks instead of opinions?"),
+  ],
+  "honesty-heading": [
+    LO("Where does Lore stand?", "where does Lore stand today?"),
+    LO("What was actually built?", "what part of Lore was built, and what remains exploration?"),
+  ],
+};

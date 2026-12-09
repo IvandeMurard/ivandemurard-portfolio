@@ -158,7 +158,7 @@
 - [x] Lock the portfolio standard: Rose's questions never appear as chips inside the page body; the dock carries the investigation and its starters follow the chapter in view. Aetherix's three inline chapter chips removed, the Field Note harness link reworded without a colon, AGENTS.md rule rewritten. 1347 tests pass, 4 existing skips; build OK; inline chips verified absent and dock starters verified at chapter 04; prerendered bodies hold no residual chips.
 - [x] Extend chapter-aware dock starters to /rose; the hover contrast fix and both pages' contextual starters were verified at 390/800/1280/1440 in Day/Dusk.
 - [x] Extend chapter-aware dock starters to Compass and Sonor.
-- [ ] Extend chapter-aware dock starters to Tacet, Anima and Lore in a separate request.
+- [x] Dock starters for Tacet, Anima and Lore (done)
 
 # Homepage title links and Rose checks
 - [x] Make homepage case-study titles link to their case-study pages; preserve the separate Rose compass action.

@@ -167,7 +167,7 @@ const Lore = () => (
           <span data-reveal-child className="font-label uppercase tracking-[0.25em] text-kicker text-secondary">
             Why it exists
           </span>
-          <h2
+          <h2 id="loss-heading"
             data-reveal-child
             style={{ ["--reveal-delay" as string]: "120ms" }}
             className="font-headline italic text-3xl md:text-5xl text-heading mt-4 leading-tight"
@@ -207,7 +207,7 @@ const Lore = () => (
       <Reveal as="section" id="modes" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-screen-2xl mx-auto">
           <div className="max-w-2xl mb-10">
-            <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
+            <h2 id="modes-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
               Capture, query, log. All by voice.
             </h2>
           </div>
@@ -220,7 +220,7 @@ const Lore = () => (
       {/* HANGAR DIALOGUE */}
       <Reveal as="section" id="hangar" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <h2
+          <h2 id="hangar-heading"
             data-reveal-child
             className="font-headline italic text-3xl md:text-5xl text-heading leading-tight"
           >
@@ -260,7 +260,7 @@ const Lore = () => (
             <span data-reveal-child className="font-label uppercase tracking-[0.25em] text-kicker text-secondary">
               The thread
             </span>
-            <h2
+            <h2 id="thesis-heading"
               data-reveal-child
               style={{ ["--reveal-delay" as string]: "120ms" }}
               className="font-headline italic text-3xl md:text-5xl text-heading mt-4 leading-tight"
@@ -287,7 +287,7 @@ const Lore = () => (
       {/* HAZARD */}
       <Reveal as="section" id="hazard" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
+          <h2 id="hazard-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
             The hazard nobody else has.
           </h2>
           <div
@@ -332,7 +332,7 @@ const Lore = () => (
       {/* ADMISSIBLE */}
       <Reveal as="section" id="admissible" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-3xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
+          <h2 id="admissible-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
             What makes an answer admissible.
           </h2>
           <p
@@ -386,7 +386,7 @@ const Lore = () => (
       {/* EVALUATION */}
       <Reveal as="section" id="evaluation" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
+          <h2 id="evaluation-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
             How we know it holds.
           </h2>
           <div
@@ -467,7 +467,7 @@ const Lore = () => (
       {/* HONESTY */}
       <Reveal as="section" id="honesty" className="px-6 md:px-12 mb-12 md:mb-16 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight mb-10">
+          <h2 id="honesty-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight mb-10">
             Where it stands.
           </h2>
           <LoreHonestyBlock />

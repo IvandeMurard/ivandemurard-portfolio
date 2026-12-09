@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useMoodOptional } from "@/components/MoodProvider";
 import { roseLightCommand } from "./roseLightCommand";
 import { cn } from "@/lib/utils";
-import { getRosePrompts, type RosePrompt } from "@/content/rosePrompts";
+import { getRosePrompts, type RosePrompt, SECTION_PROMPTS } from "@/content/rosePrompts";
 import { Link, useLocation } from "react-router-dom";
 import { RoseBookingCard } from "./RoseBookingCard";
 import { RoseBookingLine } from "./RoseBookingLine";
@@ -56,6 +56,13 @@ const findTool = (m: UIMessage, name: string): ToolPart | undefined =>
 
 type Section = { id: string; heading: string } | null;
 
+/** Heading text without its anchor link. */
+const headingText = (h: HTMLElement): string => {
+  const c = h.cloneNode(true) as HTMLElement;
+  c.querySelectorAll("a, button").forEach((n) => n.remove());
+  return (c.textContent ?? "").replace(/\s+/g, " ").trim();
+};
+
 /** The h2[id] closest above the upper third of the viewport. */
 const useSectionInView = (pathname: string, onChange?: (id: string | null) => void): React.MutableRefObject<Section> => {
   const ref = useRef<Section>(null);
@@ -74,7 +81,7 @@ const useSectionInView = (pathname: string, onChange?: (id: string | null) => vo
         if (h.getBoundingClientRect().top <= line) current = h;
       }
       ref.current = current
-        ? { id: current.id, heading: (current.textContent ?? "").trim().slice(0, 120) }
+        ? { id: current.id, heading: headingText(current).slice(0, 120) }
         : null;
       cb.current?.(ref.current?.id ?? null);
     };
@@ -171,6 +178,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   );
   const sectionRef = useSectionInView(pathname, setActiveSectionId);
   const isHome = pathname === "/";
+  const restingHeading = activeSectionId && SECTION_PROMPTS[pathname]?.[activeSectionId] ? sectionRef.current?.heading : null;
+  const restingPlaceholder = restingHeading ? `Ask Rose about ${restingHeading.replace(/[.\s]+$/, "")}` : "Ask Rose anything";
 
   // Listen: the page summary (pilot: the Harness note) and Rose's factual answers. The written answer stays shown.
   const summary = useMemo(() => listenSummaryFor(pathname), [pathname]);
@@ -484,7 +493,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           className={cn(
             "flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest",
             playerView && "hidden",
-            open ? "max-h-[min(600px,80vh)] shadow-xl shadow-primary/10" : "shadow-md shadow-primary/5",
+            open ? "max-h-[65vh] md:max-h-[min(600px,80vh)] shadow-xl shadow-primary/10" : "shadow-md shadow-primary/5",
             "transition-[border-color,box-shadow] duration-500 motion-reduce:transition-none",
             pulse && "duration-[150ms]",
             echo && !open && "border-secondary shadow-lg shadow-secondary/20",
@@ -776,9 +785,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) setOpen(true);
                 }}
-                placeholder="Ask Rose anything"
+                placeholder={restingPlaceholder}
                 aria-label="Message Rose"
-                className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+                className="min-w-0 flex-1 text-ellipsis bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
                 tabIndex={hidden ? -1 : 0}
               />
             )}
