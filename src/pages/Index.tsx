@@ -142,7 +142,8 @@ const Index = () => {
               From field problems to better services.
             </h1>
             <p className="mt-6 text-[17px] md:text-[19px] lg:text-[17px] leading-[1.6] text-on-surface max-w-[600px]">
-              I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor.
+              I quickly understand an environment, identify the bottleneck, and build with AI the suitable solution to improve daily operations.
+              <br />Before that, I worked 5 years in SaaS, from customer success to product management and co-founded Sonor.
             </p>
             <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] text-on-surface-variant max-w-[600px]">
               Each project says what runs, what was tested and what is not proven yet.
