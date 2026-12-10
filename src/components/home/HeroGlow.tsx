@@ -34,10 +34,12 @@ export const HeroGlow = () => {
   useEffect(() => { arrived = true; }, []);
   return (
     <div aria-hidden="true" className="hero-glow" style={style} data-hero-glow={active} data-sun-phase={light.phase} data-twilight={light.palette} {...(arrive ? { "data-arrive": "" } : {})}>
+      <div className="hero-breath">
       {LIGHTS.map((l) => (
         <div key={l} className="hero-glow-layer" data-light={l} {...(l === active ? { "data-active": "" } : {})} />
       ))}
       <div className="hero-glow-layer hero-twilight" />
+      </div>
       <div className="hero-grain" />
     </div>
   );

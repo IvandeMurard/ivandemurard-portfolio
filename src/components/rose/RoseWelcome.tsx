@@ -116,6 +116,16 @@ export const useRoseWelcome = ({ dockOpen, dockRef }: Args) => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [candidate, dockRef]);
 
+  // The welcome belongs to the hero: once the visitor has scrolled past it (or arrives below it), it ends.
+  useEffect(() => {
+    if (!candidate) return;
+    const past = () => window.scrollY > window.innerHeight * 0.9;
+    if (past()) { setDismissed(true); return; }
+    const onScroll = () => { if (past()) { setDismissed(true); window.removeEventListener("scroll", onScroll); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [candidate]);
+
   const dismiss = useCallback(() => { setDismissed(true); markSeen(); }, []);
 
   const isDusk = mood?.mood === "dusk";

@@ -54,8 +54,8 @@
        a dark room that re-scopes --primary must re-scope --heading too, as .section-inverse and .aetherix-dark do. */
     --heading: 215 100% 11%;
     /* Hero light, one gradient per period of the sun over Paris (HSL channels, alpha applied where used). */
-    --glow-morning: 39 88% 90%;
-    --glow-midday: 42 67% 94%;
+    --glow-morning: 38 90% 84%;
+    --glow-midday: 41 85% 84%;
     --glow-late-hi: 36 81% 77%;
     --glow-late-lo: 36 80% 85%;
     --glow-dusk-hi: 39 80% 70%;
@@ -1221,6 +1221,9 @@
   color-mix(in oklab, hsl(var(--blend-to)) 78%, hsl(var(--blend-from))) 66%,
   color-mix(in oklab, hsl(var(--blend-to)) 94%, hsl(var(--blend-from))) 82%,
   hsl(var(--blend-to)) 100%); }
+.hero-breath { position: absolute; inset: 0; animation: hero-breath 14s ease-in-out infinite; }
+@keyframes hero-breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.94; } }
+@media (prefers-reduced-motion: reduce) { .hero-breath { animation: none; } }
 .hero-glow[data-arrive] { animation: hero-glow-arrive 1200ms ease-out both; }
 .hero-glow-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 2400ms cubic-bezier(0.22, 1, 0.36, 1); }
 .hero-glow-layer[data-active] { opacity: 1; }
@@ -1238,7 +1241,7 @@
 }
 .hero-glow-layer[data-light="dusk"] {
   opacity: var(--light-lamp, 0);
-  background: radial-gradient(45% 75% at 92% 8%, hsl(var(--glow-dusk-hi) / 0.3), hsl(var(--glow-dusk-lo) / 0.1) 45%, hsl(var(--glow-dusk-lo) / 0) 72%);
+  background: radial-gradient(90% 110% at 62% 18%, hsl(var(--glow-dusk-hi) / 0.26), hsl(var(--glow-dusk-lo) / 0.1) 50%, hsl(var(--glow-dusk-lo) / 0) 85%);
 }
 .hero-twilight {
   --sky-first: var(--sky-dawn-lilac);
