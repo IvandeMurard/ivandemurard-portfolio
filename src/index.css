@@ -1317,3 +1317,5 @@ main .reading-prose,
 @media (prefers-reduced-motion: reduce) {
   .rose-well, .rose-bar { transition: none; }
 }
+.rose-interim { color: hsl(var(--outline)); }
+[data-mood="dusk"] .rose-interim { color: hsl(var(--on-surface-variant) / 0.85); }

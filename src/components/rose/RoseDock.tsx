@@ -24,6 +24,8 @@ import { finishRoseRequest, startRoseRequest } from "./roseMeasurement";
 import { CompassMark } from "./CompassMark";
 import { expireIfIdle, getRoseChat, getRoseOpen, getSessionId, resetRoseChat, saveMessages, setRoseOpen } from "./roseSession";
 import { ROSE_DATA_SHORT } from "@/content/roseDataContract";
+import { useIsTouch } from "@/hooks/useIsTouch";
+import { useDictation } from "@/components/rose/useDictation";
 import { ROSE_EMPTY_ANSWER, ROSE_PAUSED, ROSE_STATUS, type RoseStatus } from "@/content/roseStatus";
 import { isRoseUnavailableError } from "../../../supabase/functions/_shared/rose-provider";
 import { ROSE_BOOKING_LINE_PART } from "../../../supabase/functions/_shared/rose-booking-line";
@@ -129,6 +131,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const paused = roseStatus === "paused";
   const moodControl = useMoodOptional();
   const ambience = useAmbienceOptional();
+  const isTouch = useIsTouch();
   const foldGesture = useRef<{ x: number; y: number; id: number } | null>(null);
   const notesOn = useRoseNotes();
   const notesHintId = useId();
@@ -167,6 +170,35 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     el.style.height = `${Math.min(full, ROSE_FIELD_MAX_PX)}px`;
     el.style.overflowY = full > ROSE_FIELD_MAX_PX ? "auto" : "hidden";
   }, [inputValue, open]);
+  // Dictation on a computer, on-device only (useDictation). Phones keep their keyboard's microphone. The recognised text
+  // joins what is already in the field; nothing is sent until the visitor sends it.
+  const dictation = useDictation({
+    enabled: open && !isTouch,
+    onDone: (text) => {
+      setInputValue((v) => (v.trim() ? `${v.trimEnd()} ${text}` : text));
+      requestAnimationFrame(() => expandedInputRef.current?.focus());
+    },
+  });
+  const listening = dictation.status === "listening";
+  const { stop: stopDictation } = dictation;
+  useEffect(() => { if (!open) stopDictation(); }, [open, stopDictation]);
+  useEffect(() => {
+    if (!listening) return;
+    // Escape stops dictation only: it must not also fold or close the dock.
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); stopDictation(); } };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [listening, stopDictation]);
+  // The microphone hears the header record: lower it while dictating, then put it back.
+  const ambienceRef = useRef(ambience);
+  ambienceRef.current = ambience;
+  useEffect(() => {
+    const a = ambienceRef.current;
+    if (!listening || !a || a.muted) return;
+    const before = a.volume;
+    a.setVolume(Math.min(before, 0.15));
+    return () => { ambienceRef.current?.setVolume(before); };
+  }, [listening]);
   // A visible acknowledgement when Rose is asked to open while the dock is already open: a short pulse (400 ms).
   const [pulse, setPulse] = useState(false);
   const pulseTimer = useRef<number | undefined>(undefined);
@@ -777,7 +809,18 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 {hasConversation ? "Resume" : null}
               </button>
             ) : null}
-            {open ? (
+            {open && listening ? (
+              // While listening: what is already typed and the final words in ink, the words still being recognised
+              // faded, in real time (no typewriter). Screen readers hear the final words only.
+              <div className="rose-field min-w-0 flex-1 whitespace-pre-wrap break-words px-2 py-1.5 text-base md:text-sm text-on-surface" data-rose-dictation>
+                <span aria-hidden="true">
+                  {[inputValue.trim(), dictation.live.final].filter(Boolean).join(" ")}
+                  {dictation.live.interim ? <span className="rose-interim"> {dictation.live.interim}</span> : null}
+                  {!inputValue.trim() && !dictation.live.final && !dictation.live.interim ? <span className="rose-interim">Listening…</span> : null}
+                </span>
+                <span className="sr-only" aria-live="polite">{dictation.live.final}</span>
+              </div>
+            ) : open ? (
               <textarea
                 ref={expandedInputRef}
                 value={inputValue}
@@ -789,7 +832,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                     onFree();
                   }
                 }}
-                placeholder="Ask Rose anything"
+                placeholder={isTouch ? "Ask, or use your keyboard's mic" : "Ask Rose anything"}
                 rows={1}
                 aria-label="Message Rose"
                 className="rose-field min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface focus:outline-none"
@@ -833,9 +876,36 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 tabIndex={hidden ? -1 : 0}
               />
             )}
+            {open && !paused && (dictation.status === "ready" || dictation.status === "preparing" || listening) ? (
+              <>
+                <button
+                  type="button"
+                  onClick={dictation.switchLang}
+                  disabled={listening}
+                  aria-label={dictation.lang === "fr-FR" ? "Dictation in French. Switch to English" : "Dictation in English. Switch to French"}
+                  className="h-9 shrink-0 rounded-full px-1.5 font-label text-meta text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60"
+                >
+                  {dictation.lang === "fr-FR" ? "FR" : "EN"}
+                </button>
+                <button
+                  type="button"
+                  onClick={dictation.toggle}
+                  disabled={dictation.status === "preparing" || isLoading}
+                  aria-pressed={listening}
+                  aria-label={listening ? "Stop dictation" : dictation.status === "preparing" ? "Preparing dictation" : "Dictate your question"}
+                  className={cn(
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary motion-reduce:transition-none",
+                    listening ? "bg-secondary/15 text-secondary" : "text-on-surface-variant hover:text-on-surface",
+                    dictation.status === "preparing" && "opacity-60",
+                  )}
+                >
+                  <Icon name={listening ? "stop" : "mic"} className="text-xl" />
+                </button>
+              </>
+            ) : null}
             {paused ? null : <button
               type="submit"
-              disabled={isLoading || !inputValue.trim()}
+              disabled={isLoading || listening || !inputValue.trim()}
               aria-label="Send message to Rose"
               tabIndex={hidden ? -1 : 0}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-on-secondary transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-40"
@@ -849,6 +919,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             ) : null}
           </form>
           )}
+          {open && dictation.message ? (
+            <p role="status" className="rose-legal px-4 pb-1 text-meta md:px-5">{dictation.message}</p>
+          ) : null}
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
           <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : open ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">

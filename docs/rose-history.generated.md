@@ -1,4 +1,4 @@
-<!-- Generated. Private review artifact, excluded from public content. v1 sha256:321c898bae6c8dfd6e34f6dfcc42351b6e926a3e3506c80926e2ab88891e072f -->
+<!-- Generated. Private review artifact, excluded from public content. v1 sha256:b1c4dea284054c663a5f3a6765919b714fb9081c37a471ced5e9af1d36d56e95 -->
 
 Rose historical reference, v1. Repository evidence, not verified deployment parity. No measured visitor-value claim is established. Source paths and commit IDs are provenance, not public reading URLs. Do not invent a public Rose history page or link to the private reference.
 
@@ -11,6 +11,7 @@ Current repository capabilities:
 - Link to the relevant pages of the site and suggest follow-up questions.
 - Show a booking card that opens Ivan's calendar, without sending the conversation.
 - Keep the conversation across pages within one tab, and let the visitor clear it.
+- Let the visitor dictate a question on a computer, where the browser recognises speech on the device (Chrome 139 and later): a microphone in the dock, French or English, nothing sent until the visitor sends it. On a phone, the keyboard's own microphone.
 - Carry out short, explicit site commands typed in the chat, in English or French, without a model call: the lights (Day or Dusk mode) and the header record (play, pause, next record, volume).
 - Offer a recorded summary, written by Ivan and validated on 21 Nov 2026, on three pages: the Field Notes /journal/harnesses-graders-closed-loops and /journal/one-text-three-readers, and the Rose case study /rose. On those pages the dock proposes "Listen to a summary of this page", and the page carries a "Listen summary" block with the full text. Rose reads page summaries aloud; reading her own answers aloud is paused for now.
 
