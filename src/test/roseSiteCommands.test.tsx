@@ -38,6 +38,16 @@ describe("Rose site commands: what is recognised", () => {
     ["Dusk mode", { kind: "mood", mood: "dusk" }],
     ["Passe en mode crépuscule", { kind: "mood", mood: "dusk" }],
     ["Mode jour", { kind: "mood", mood: "day" }],
+    ["peux tu activer le mode jour ?", { kind: "mood", mood: "day", lang: "fr" }],
+    ["Active le mode sombre", { kind: "mood", mood: "dusk", lang: "fr" }],
+    ["Pouvez-vous passer au mode nuit ?", { kind: "mood", mood: "dusk", lang: "fr" }],
+    ["Bascule sur le mode clair", { kind: "mood", mood: "day", lang: "fr" }],
+    ["Allumez la lumière", { kind: "mood", mood: "day", lang: "fr" }],
+    ["Éteins la lumière", { kind: "mood", mood: "dusk", lang: "fr" }],
+    ["Le mode crépuscule", { kind: "mood", mood: "dusk", lang: "fr" }],
+    ["Enable dark mode", { kind: "mood", mood: "dusk", lang: "en" }],
+    ["Could you turn on day mode?", { kind: "mood", mood: "day", lang: "en" }],
+    ["Switch to dusk", { kind: "mood", mood: "dusk", lang: "en" }],
     ["Play the record", { kind: "music", action: { kind: "play" } }],
     ["Put on some music please", { kind: "music", action: { kind: "play" } }],
     ["Mets la musique", { kind: "music", action: { kind: "play" } }],
@@ -65,6 +75,11 @@ describe("Rose site commands: what is recognised", () => {
     "Record",
     "Volume 150",
     "Do not play the music",
+    "Jour",
+    "Le jour",
+    "Pourquoi le mode jour ?",
+    "Is there a dark mode?",
+    "Explique le mode crépuscule",
   ])("leaves a question or an ambiguous text to Rose: %s", (text) => expect(roseSiteCommand(text)).toBeNull());
 });
 

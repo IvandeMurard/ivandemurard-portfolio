@@ -11,14 +11,19 @@ export type SiteCommand = { kind: "mood"; mood: Mood; lang: Lang } | { kind: "mu
 
 const normalize = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
   .replace(/[’'-]/g, " ").replace(/[.,!?]/g, "").replace(/\s+/g, " ").trim()
-  .replace(/^(?:rose[, ]+|peux tu |pourrais tu |tu peux |can you |could you |please )+/g, "")
+  .replace(/^(?:rose[, ]+|est ce que (?:tu peux|vous pouvez) |peux tu |pourrais tu |tu peux |tu pourrais |pouvez vous |pourriez vous |vous pouvez |je voudrais (?:que tu )?|j aimerais (?:que tu )?|can you |could you |would you |will you |please )+/g, "")
   .replace(/(?: s il te plait| s il vous plait| svp| please)$/, "").trim();
 
-// Lights, French then English.
-const FR_DAY = /^(?:allume(?:r)? (?:la lumiere|les lumieres)|(?:mets|mettre|passe(?:r)?)(?: en)? (?:mode )?(?:jour|clair)|mode (?:jour|clair))$/;
-const FR_DUSK = /^(?:(?:eteins|eteindre) (?:la lumiere|les lumieres)|(?:tamise(?:r)?|baisse(?:r)?) (?:la lumiere|les lumieres)|(?:mets|mettre|passe(?:r)?)(?: en)? (?:mode )?(?:dusk|crepuscule|nuit|sombre)|mode (?:dusk|crepuscule|nuit|sombre))$/;
-const EN_DAY = /^(?:turn (?:on|up) (?:the )?lights?|turn (?:the )?lights? (?:on|up)|(?:set|switch|go|change) (?:to )?(?:the )?(?:day|light)(?: mode)?|(?:day|light) mode)$/;
-const EN_DUSK = /^(?:turn off (?:the )?lights?|turn (?:the )?lights? off|dim (?:the )?lights?|(?:set|switch|go|change) (?:to )?(?:the )?(?:dusk|dark|night)(?: mode)?|(?:dusk|dark|night) mode)$/;
+// Lights, French then English. A mode needs a verb ("active le mode jour", "switch to dark mode") or the word "mode"
+// ("mode nuit"): a bare "Day" or "Light" stays a question for Rose.
+const FR_MODE_VERB = "(?:mets|mettez|mettre|remets|remettez|remettre|passe|passez|passer|active|activez|activer|bascule|basculez|basculer|choisis|choisissez|choisir|utilise|utilisez|utiliser|enclenche|enclenchez|enclencher|lance|lancez|lancer)";
+const FR_MODE_LEAD = `(?:${FR_MODE_VERB}(?: (?:en|au|sur|a))?(?: (?:le|la|l))? (?:(?:mode|ambiance|theme) )?|(?:le )?(?:mode|ambiance|theme) )`;
+const FR_LIGHTS = "(?:la lumiere|les lumieres|la lampe)";
+const FR_DAY = new RegExp(`^(?:(?:allume|allumez|allumer|rallume|rallumez|rallumer) ${FR_LIGHTS}|${FR_MODE_LEAD}(?:jour|clair|lumineux|day|light))$`);
+const FR_DUSK = new RegExp(`^(?:(?:eteins|eteignez|eteindre|tamise|tamisez|tamiser|baisse|baissez|baisser) ${FR_LIGHTS}|${FR_MODE_LEAD}(?:dusk|crepuscule|nuit|sombre|soir|tamise))$`);
+const EN_MODE_LEAD = "(?:(?:set|switch|go|change|turn|enable|activate|use|put)(?: it| the site)?(?: (?:to|into|on|in))?(?: the)? |(?:the )?)";
+const EN_DAY = new RegExp(`^(?:turn (?:on|up) (?:the )?lights?|turn (?:the )?lights? (?:on|up)|${EN_MODE_LEAD}(?:day|light|bright)(?: (?:mode|theme))|(?:set|switch|go|change) (?:to )?(?:the )?(?:day|light))$`);
+const EN_DUSK = new RegExp(`^(?:turn off (?:the )?lights?|turn (?:the )?lights? off|dim (?:the )?lights?|${EN_MODE_LEAD}(?:dusk|dark|night)(?: (?:mode|theme))|(?:set|switch|go|change) (?:to )?(?:the )?(?:dusk|dark|night))$`);
 
 // The record, French then English. "Record" here is always the header's music record.
 const FR_THING = "(?:la musique|le disque|le vinyle|de la musique|un disque|la platine)";
