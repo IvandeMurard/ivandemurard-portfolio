@@ -147,7 +147,7 @@ A row with `chars > 0` and `cached = false` means ElevenLabs was called. No row 
 
 Ivan's three criteria, 11 Dec 2026. `LISTEN_ANSWERS_ENABLED` goes back to `true` only when all three hold.
 
-1. **The right voice.** Always Rose's voice. No fallback to the device's voice for answers: if Rose's voice is not available, the button withdraws with a discreet line.
+1. **The right voice.** Always Rose's voice. No fallback to the device's voice for answers: if Rose's voice is not available, the button withdraws with a discreet line. Ivan's rule (11 Dec 2026): for answers, no voice at all is better than the system voice. The page summaries keep their browser-voice fallback for now; this rule does not change them.
 2. **The right impression.** A compact reading inside the answer's bubble, without taking the conversation's place, in the design of board R.
 3. **A fast start.** Sound starts less than one second after the click (audio prepared as soon as the answer ends, by streaming or with a fast model). Otherwise, no button.
 
