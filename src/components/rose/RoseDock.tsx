@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { setRoseNotes, useRoseNotes } from "@/lib/roseNotes";
 import { useChat } from "@ai-sdk/react";
 import type { UIMessage } from "ai";
@@ -120,6 +121,9 @@ const RosePausedNotice = () => (
   </>
 );
 
+/** Tallest the open dock's field grows before it scrolls: about six lines. */
+export const ROSE_FIELD_MAX_PX = 144;
+
 export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus }) => {
   // Paused: no request to rose-chat or rose-event, no input, no starters.
   const paused = roseStatus === "paused";
@@ -154,6 +158,15 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // Echo from the homepage Rose card: the same compass, answering from the dock.
   const [echo, setEcho] = useState(false);
   const expandedInputRef = useRef<HTMLTextAreaElement>(null);
+  // The open field grows with what is typed or dictated (a long dictated sentence), up to ROSE_FIELD_MAX_PX, then scrolls.
+  useLayoutEffect(() => {
+    const el = expandedInputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    const full = el.scrollHeight;
+    el.style.height = `${Math.min(full, ROSE_FIELD_MAX_PX)}px`;
+    el.style.overflowY = full > ROSE_FIELD_MAX_PX ? "auto" : "hidden";
+  }, [inputValue, open]);
   // A visible acknowledgement when Rose is asked to open while the dock is already open: a short pulse (400 ms).
   const [pulse, setPulse] = useState(false);
   const pulseTimer = useRef<number | undefined>(undefined);
@@ -805,6 +818,13 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                     e.preventDefault();
                     onFree();
                   }
+                }}
+                onClick={() => {
+                  // On a touch screen, a tap on the bar opens the full dock and moves the caret to its field, which grows
+                  // with a long dictated question. Synchronous, inside the tap, so the keyboard stays up on iOS.
+                  if (!window.matchMedia?.("(pointer: coarse)").matches) return;
+                  flushSync(() => setOpen(true));
+                  expandedInputRef.current?.focus();
                 }}
                 placeholder={restingPlaceholder}
                 aria-label="Message Rose"
