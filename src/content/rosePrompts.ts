@@ -277,10 +277,22 @@ SECTION_PROMPTS["/tacet"] = {
     TC("What did Tacet show?", "what impact did Tacet show, and how was it measured?"),
     TC("Why was Tacet stopped?", "why was Tacet stopped?"),
   ],
+  "synergy-heading": [
+    TC("How do Tacet and Aetherix work together?", "how do Tacet and Aetherix work together?"),
+    TC("Why talk to Aetherix directly?", "why does Tacet talk to Aetherix directly instead of through the orchestrator?"),
+  ],
+  "horizon-heading": [
+    TC("Which signals would come next?", "which new signals would Tacet add next?"),
+    TC("Does Tacet track people?", "does Tacet track individual people?"),
+  ],
 };
 
 const AN = (label: string, message: string): RosePrompt => p(label, `On Anima: ${message}`, "product");
 SECTION_PROMPTS["/anima"] = {
+  "replay-heading": [
+    AN("What does the replay show?", "what happens in the October synthetic replay?"),
+    AN("Is any of this real guest data?", "does the replay use any real guest data?"),
+  ],
   "the-questions": [
     AN("Why do hotels have amnesia?", "why do hotels have operational amnesia, and what does it cost guest loyalty?"),
     AN("Can memory exist without surveillance?", "how does Anima remember what a guest said without building an invasive profiling file?"),
@@ -344,5 +356,13 @@ SECTION_PROMPTS["/lore"] = {
   "honesty-heading": [
     LO("Where does Lore stand?", "where does Lore stand today?"),
     LO("What was actually built?", "what part of Lore was built, and what remains exploration?"),
+  ],
+  "purpose-heading": [
+    LO("What is accompanied autonomy?", "what does accompanied autonomy mean for a junior technician?"),
+    LO("Why keep reasoning per aircraft?", "what does keeping the reasoning per aircraft add to the maintenance log?"),
+  ],
+  "role-heading": [
+    LO("What was built at the hackathon?", "what was built during the hackathon, and what came after?"),
+    LO("Is the hackathon build still what runs?", "is the hackathon build what runs today?"),
   ],
 };

@@ -21,3 +21,19 @@ describe("Tacet, Anima and Lore dock starters", () => {
     expect(JSON.stringify(SECTION_PROMPTS["/anima"]).toLowerCase()).not.toContain("digital twin");
   });
 });
+
+// The dock follows the h2[id] above the reading line: an h2 without an id is invisible to it, and the previous
+// section's starters stay on screen while the reader is in another section. Every chapter heading carries an id.
+describe("case-page chapter headings are visible to the dock", () => {
+  // The Lore project-info label sits above the first chapter, where the dock shows the page's own starters.
+  const allowed = new Set(["Project Info"]);
+  for (const file of ["Tacet", "Sonor", "Lore", "Anima", "Compass"]) {
+    it(`${file}: every h2 has an id`, () => {
+      const src = readFileSync(`src/pages/${file}.tsx`, "utf8");
+      for (const m of src.matchAll(/<h2\b[^>]*>\s*([^<{]*)/g)) {
+        if (allowed.has(m[1].trim())) continue;
+        expect(m[0], `${file}: "${m[1].trim()}"`).toContain("id=");
+      }
+    });
+  }
+});
