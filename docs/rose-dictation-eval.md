@@ -70,6 +70,14 @@ From `src/components/rose/RoseDock.tsx`, before step 1:
 
 - **Enter while dictating:** both fields ignore Enter during IME composition (`isComposing`), since PR #93. To be confirmed on each device: some dictation tools do not use composition events.
 - **The open dock's field does not grow.** The textarea has `rows={1}` and no height adjustment: a long dictated sentence scrolls inside one line. This is the first thing step 1 changes.
+- **The first question is dictated into the resting bar, not the dock.** Checked in Chromium at iPhone 13 size: tapping the bar shows the chips but keeps the field a one-line `<input>` (36px); a long sentence scrolls sideways out of view. Only "Open Rose" or a first send switches to the textarea. Step 1 has to decide what the resting bar does with a long dictation (see the open questions).
 - **No attribute blocks native dictation.** No `autoCorrect`, `autoCapitalize` or `spellCheck` is set, so the browser defaults apply (on in most mobile browsers).
 - **The record is not lowered** when Rose's field has focus.
 - **Placeholder:** "Ask Rose anything" in the open dock; "Ask Rose about …" on the resting bar, depending on the page.
+
+## 6. Open questions for Ivan
+
+1. **The 10 questions:** keep, change or replace any of them.
+2. **The resting bar:** on mobile it stays a one-line field while the visitor dictates the first question. Options: (a) open the full dock as soon as the bar gets focus on touch devices, so dictation lands in the growing field; (b) turn the bar itself into a field that grows upwards; (c) leave it, since the text is still all there. Recommendation: (a), the smallest change and the same field everywhere; it needs a check on board R that the dock opening on focus does not feel abrupt.
+3. **The record during dictation:** lower it while Rose's field has focus (step 1, item 3), or test first with the record playing (protocol step 4) and decide on the results. Recommendation: test first.
+4. **Placeholder "or dictate":** wording for board R and `docs/style.md`.
