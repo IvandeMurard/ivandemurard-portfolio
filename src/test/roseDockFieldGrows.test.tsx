@@ -43,3 +43,27 @@ describe("Rose dock: the open field grows with a long dictated sentence", () => 
     expect(field().style.height).toBe(`${lineHeight}px`);
   });
 });
+
+describe("Rose dock: a tap on the resting bar opens the full dock on a touch screen", () => {
+  const mountBar = (coarse: boolean) => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: coarse && q === "(pointer: coarse)", media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    setRoseOpen(false);
+    render(<MemoryRouter initialEntries={["/cv"]}><MoodProvider><RoseDock roseStatus="live" /></MoodProvider></MemoryRouter>);
+  };
+
+  it("swaps the bar for the growing field, focused, and keeps what was typed", () => {
+    mountBar(true);
+    fireEvent.change(field(), { target: { value: "Lore et Anima" } });
+    expect(field().tagName).toBe("INPUT");
+    fireEvent.click(field());
+    expect(field().tagName).toBe("TEXTAREA");
+    expect(document.activeElement).toBe(field());
+    expect(field().value).toBe("Lore et Anima");
+  });
+
+  it("leaves the bar as it is with a mouse", () => {
+    mountBar(false);
+    fireEvent.click(field());
+    expect(field().tagName).toBe("INPUT");
+  });
+});

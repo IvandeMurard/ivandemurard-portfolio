@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { setRoseNotes, useRoseNotes } from "@/lib/roseNotes";
 import { useChat } from "@ai-sdk/react";
 import type { UIMessage } from "ai";
@@ -817,6 +818,13 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                     e.preventDefault();
                     onFree();
                   }
+                }}
+                onClick={() => {
+                  // On a touch screen, a tap on the bar opens the full dock and moves the caret to its field, which grows
+                  // with a long dictated question. Synchronous, inside the tap, so the keyboard stays up on iOS.
+                  if (!window.matchMedia?.("(pointer: coarse)").matches) return;
+                  flushSync(() => setOpen(true));
+                  expandedInputRef.current?.focus();
                 }}
                 placeholder={restingPlaceholder}
                 aria-label="Message Rose"
