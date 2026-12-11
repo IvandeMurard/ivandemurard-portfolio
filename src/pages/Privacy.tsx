@@ -68,6 +68,14 @@ const Privacy = () => (
         reloading or clearing the chat does not delete records already saved.
       </P>
 
+      <H2 id="feedback">Feedback form</H2>
+      <P>
+        The feedback form in the footer sends your message, your name and email if you give them, the page, the
+        language, the theme, your browser, and these signals to Formspree: whether the browser reports automation,
+        how long the form was open before sending, whether you typed or moved the pointer in it, the referring site's
+        domain, and the site version. Formspree keeps submissions under its own rules.
+      </P>
+
       <H2 id="booking">Booking a call</H2>
       <P>
         Clicking a booking link, whether the Book a call suggestion or a card Rose proposes, opens Cal.com directly.
