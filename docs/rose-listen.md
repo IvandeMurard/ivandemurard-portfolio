@@ -65,7 +65,7 @@ Without `ELEVENLABS_API_KEY`, answers fall back to the browser voice (503). The 
 
 ## 6. Data and privacy
 
-- The contract sentence (case study chapter 08 and `/privacy`): "Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files."
+- The contract sentence (case study chapter 08 and the first paragraph of Listen on `/privacy`), since 11 Dec 2026: "For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files." Before the pause it was: "Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files." `/privacy` keeps that sentence in its second paragraph, introduced by "When answers are read aloud".
 - `/privacy` also says: only the answer text is sent; the masked text and its audio are kept about 90 days, then deleted, in a private store of the site; events record only that a reading started or ended and its source; the browser voice belongs to the browser.
 - Events in `rose_events`: `listen` and `listen_complete`, with `listen_source` = `summary` or `answer`, plus page and session. No content (`rose-event` rejects any content on these kinds).
 - Table `rose_listen_usage`: session id, time, characters, cached or not. No text. Service role only (RLS on, no policy). Purged after 7 days by pg_cron.
@@ -151,7 +151,7 @@ Ivan's three criteria, 11 Dec 2026. `LISTEN_ANSWERS_ENABLED` goes back to `true`
 2. **The right impression.** A compact reading inside the answer's bubble, without taking the conversation's place, in the design of board R.
 3. **A fast start.** Sound starts less than one second after the click (audio prepared as soon as the answer ends, by streaming or with a fast model). Otherwise, no button.
 
-Before switching back on: one successful reading end to end on the live site (section 9, a `rose_listen_usage` row with `chars > 0` and `cached = false`), and `LISTEN_PINNED_PLAN` pinned in `listen-core.ts` to the plan that worked. Then update the texts this pause changed: the status note in `statuses.ts`, the case study (Today, the FAQ "What can Rose do today?", decision 06), `docs/rose-case-study-copy-v2.md`, `/privacy`, `roseHistory.ts`, the "Recorded summaries" line in `rose-context.ts`, and regenerate the mirrors and the Rose history.
+Before switching back on: one successful reading end to end on the live site (section 9, a `rose_listen_usage` row with `chars > 0` and `cached = false`), and `LISTEN_PINNED_PLAN` pinned in `listen-core.ts` to the plan that worked. Then update the texts this pause changed: the status note in `statuses.ts`, the case study (Today, the FAQ "What can Rose do today?", decision 06 with its trade-off, the Data contract), `docs/rose-case-study-copy-v2.md`, `/privacy`, `roseHistory.ts`, the "Recorded summaries" line in `rose-context.ts`, and regenerate the mirrors and the Rose history.
 
 ## 11. Tests that guard it
 

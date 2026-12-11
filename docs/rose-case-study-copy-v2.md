@@ -120,7 +120,7 @@ The sixth decision, 21 Nov 2026, in the format of decisions 01 to 05. Proposed t
 | Tension | A voice on a public site is an open door: anyone could use it as free speech synthesis on my account. And a dry line that works in writing can sound wrong once a synthetic voice says it. |
 | Decision | Rose reads three page summaries I wrote and validated, recorded once. Reading answers aloud is paused while I rework it. |
 | Note | He gave me a voice, then told me when to keep it to myself. |
-| Trade-off | A summary costs once and plays for free. Each new answer read aloud costs a little, within a daily cap; past it, your device's voice takes over. Light answers stay silent. |
+| Trade-off | A summary costs once and plays for free. Each answer read aloud would cost a little, within a daily cap, so answers come back only in Rose's own voice, never the device's. |
 | Vignette | What a reader gets |
 | Before, meta: text only | Text only. |
 | After, meta: Listen, in pilot | Listen to a summary of this page. Reading answers aloud is paused while I rework it. |
@@ -180,7 +180,7 @@ The two contracts keep their validated wording. The intro's chiasmus and the max
 | Intro | One contract covers data: what is kept and what is sent. The other covers knowledge: what Rose may assert or infer. I keep them apart so that a privacy promise is never read as proof of accuracy. |
 | Data, title | What is kept and sent |
 | Data, items | Unchanged and validated: the conversation sentence, the storage and masking sentences, and "Booking opens the calendar and nothing else. No transcript travels with it." |
-| Data, item 4 (Built) | Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files. (Added 21 Nov 2026, wording by Ivan. The case study status became "Live, voice in pilot" on 21 Nov 2026; the same sentence is on /privacy.) |
+| Data, item 4 (Built) | For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files. (Added 21 Nov 2026, wording by Ivan; changed on 11 Dec 2026, when answers read aloud were paused. Before: "Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files." The case study status became "Live, voice in pilot" on 21 Nov 2026; the same sentence is on /privacy.) |
 | Data, sources | Retention and masking: mask-pii.ts and the purge migration (links as built) |
 | Knowledge, title | What Rose may assert or infer |
 | Knowledge, item 1 (Built) | Rose answers from the same Markdown pages the MCP server reads, with one or two links to them. A link follows: What is agent experience (AX)? (to /journal/one-text-three-readers) |

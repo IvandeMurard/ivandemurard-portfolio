@@ -156,7 +156,7 @@ export const MILESTONES: Record<string, Milestone> = {
     brief: "Let readers listen to the work, on the move or away from the screen.",
     tension: "A voice on a public site is an open door: anyone could use it as free speech synthesis on my account. And a dry line that works in writing can sound wrong once a synthetic voice says it.",
     decision: "Rose reads three page summaries I wrote and validated, recorded once. Reading answers aloud is paused while I rework it.",
-    tradeoff: "A summary costs once and plays for free. Each new answer read aloud costs a little, within a daily cap; past it, your device's voice takes over. Light answers stay silent.",
+    tradeoff: "A summary costs once and plays for free. Each answer read aloud would cost a little, within a daily cap, so answers come back only in Rose's own voice, never the device's.",
     source: VOICE_SOURCE,
     note: "He gave me a voice, then told me when to keep it to myself.",
     link: { before: "The summary and the page come from the same text. Why that matters for every reader of a site: ", text: "What is agent experience (AX)?", to: "/journal/one-text-three-readers" },
@@ -348,8 +348,8 @@ export const TRUST = {
         { mark: "Built", parts: ["Your conversation stays in this tab for 60 minutes, or until you reload the page."] },
         { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage."] },
         { mark: "Built", parts: ["Booking opens the calendar and nothing else. No transcript travels with it."] },
-        // Listen (voice). Wording given by Ivan on 21 Nov 2026; keep it identical on /privacy and in docs/rose-case-study-copy-v2.md.
-        { mark: "Built", parts: ["Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files."] },
+        // Listen (voice). Wording given by Ivan on 21 Nov 2026, changed on 11 Dec 2026 when answers read aloud were paused; keep it identical on /privacy (first paragraph of Listen) and in docs/rose-case-study-copy-v2.md.
+        { mark: "Built", parts: ["For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files."] },
       ] as TrustItem[],
       sourcesLead: "Retention and masking: ",
       sources: [
