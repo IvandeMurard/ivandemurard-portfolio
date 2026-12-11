@@ -290,7 +290,7 @@ const Sonor = () => {
       <section id="platform" className="py-16 md:py-28 bg-surface-container-low scroll-mt-24">
         <div className="px-6 md:px-12 max-w-screen-2xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-4xl md:text-5xl font-headline italic text-heading">Explore the Platform</h2>
+            <h2 id="platform-heading" className="text-4xl md:text-5xl font-headline italic text-heading">Explore the Platform</h2>
           </div>
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
@@ -319,7 +319,7 @@ const Sonor = () => {
       <Blend from="surface-container-low" to="surface" />
       <section className="py-16 md:py-28 bg-surface">
         <div className="px-6 md:px-12 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-headline italic text-heading mb-12">Acknowledgments</h2>
+          <h2 id="acknowledgments-heading" className="text-4xl md:text-5xl font-headline italic text-heading mb-12">Acknowledgments</h2>
           <p className="text-xl md:text-2xl font-headline text-on-surface-variant leading-relaxed mb-12 md:mb-20 max-w-3xl mx-auto">
             This project would not have been possible without the support of Banque des Territoires and Matrice
             association, and the collaboration of my three co-founders: Émilie, Majda and Benjamin.
@@ -355,7 +355,7 @@ const Sonor = () => {
             <p className="font-label uppercase tracking-[0.3em] text-kicker text-secondary mb-4">
               Further Reading
             </p>
-            <h2 className="text-4xl md:text-5xl font-headline italic text-heading">Go Further</h2>
+            <h2 id="go-further-heading" className="text-4xl md:text-5xl font-headline italic text-heading">Go Further</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-20">
             {GO_FURTHER.map((item) => (

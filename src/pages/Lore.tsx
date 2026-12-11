@@ -451,6 +451,7 @@ const Lore = () => (
               The vision
             </span>
             <h2
+              id="purpose-heading"
               data-reveal-child
               style={{ ["--reveal-delay" as string]: "120ms" }}
               className="font-headline italic text-3xl md:text-5xl text-heading mt-4 leading-tight"
@@ -479,7 +480,7 @@ const Lore = () => (
       {/* ROLE & TEAM */}
       <Reveal as="section" className="px-6 md:px-12 mb-12 md:mb-16">
         <div className="max-w-3xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
+          <h2 id="role-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight">
             Role and team.
           </h2>
           <div
@@ -530,7 +531,7 @@ const Lore = () => (
       {/* STACK & LINKS */}
       <Reveal as="section" id="contact" className="px-6 md:px-12 mb-24 md:mb-32 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <h2 data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight mb-10">
+          <h2 id="stack-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight mb-10">
             Stack and links.
           </h2>
           <div

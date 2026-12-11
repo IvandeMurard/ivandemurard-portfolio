@@ -394,7 +394,7 @@ const Tacet = () => (
       {/* 7. Synergy with Aetherix */}
       <section id="synergy" className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-16 md:mb-24 scroll-mt-24">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-4xl md:text-5xl italic text-heading mb-6">Tacet and Aetherix</h2>
+          <h2 id="synergy-heading" className="font-headline text-4xl md:text-5xl italic text-heading mb-6">Tacet and Aetherix</h2>
           <p className="text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
             Tacet exposes its rules and reasoning through <Term id="mcp">MCP</Term>.{" "}
             <Link to="/aetherix" className="text-secondary border-b border-secondary hover:border-secondary transition-colors">
@@ -440,7 +440,7 @@ const Tacet = () => (
       {/* 8. Horizon */}
       <section id="horizon" className="px-6 md:px-12 max-w-screen-2xl mx-auto py-8 md:py-12 mb-8 md:mb-10 scroll-mt-24">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-headline text-3xl md:text-5xl italic text-heading mb-8 leading-snug">
+          <h2 id="horizon-heading" className="font-headline text-3xl md:text-5xl italic text-heading mb-8 leading-snug">
             Where Tacet is going
           </h2>
           <p className="text-lg text-on-surface-variant leading-relaxed">
@@ -465,7 +465,7 @@ const Tacet = () => (
       {/* CTA / Explore */}
       <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16">
         <div className="bg-surface-container-low rounded-3xl p-12 md:p-24 flex flex-col items-center text-center relative overflow-hidden">
-          <h2 className="font-headline text-3xl md:text-4xl italic text-heading mb-6 relative z-10">
+          <h2 id="pilot-heading" className="font-headline text-3xl md:text-4xl italic text-heading mb-6 relative z-10">
             Pilot Tacet with your hotel
           </h2>
           <p className="text-on-surface-variant mb-12 max-w-xl relative z-10">
