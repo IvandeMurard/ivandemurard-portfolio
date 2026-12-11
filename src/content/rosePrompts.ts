@@ -283,7 +283,7 @@ SECTION_PROMPTS["/tacet"] = {
   ],
   "horizon-heading": [
     TC("Which signals would come next?", "which new signals would Tacet add next?"),
-    TC("Does Tacet track people?", "does Tacet track individual people?"),
+    TC("Why watch the routes into a hotel?", "why would Tacet read signals on the rail lines, stations and airports around a property?"),
   ],
 };
 
