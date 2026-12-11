@@ -41,7 +41,7 @@ TL;DR, four short rows under the hero:
 |---|---|
 | The problem | A case study shows the work, but it cannot answer a visitor's own question. |
 | Six decisions | Between July and November 2026, I made Rose qualify visitors, then listen to the page, know the section in view, live in one dock, earn trust and read aloud. |
-| Today | Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book. |
+| Today | Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book. |
 | Still open | Whether an answer that stays faithful to the sources helps each reader understand the work from their own angle. |
 
 Chapter 04 changes title from "One quiet dock" to "One dock", because "quiet" is on the banned mood-word list.
@@ -118,12 +118,12 @@ The sixth decision, 21 Nov 2026, in the format of decisions 01 to 05. Proposed t
 | Heading | Read aloud |
 | Brief | Let readers listen to the work, on the move or away from the screen. |
 | Tension | A voice on a public site is an open door: anyone could use it as free speech synthesis on my account. And a dry line that works in writing can sound wrong once a synthetic voice says it. |
-| Decision | Rose reads three page summaries I wrote and validated, recorded once, and her own factual answers. The server reads only an answer Rose really gave in this conversation, in the last hour. The written answer stays on screen, and each word lights up as she says it. |
+| Decision | Rose reads three page summaries I wrote and validated, recorded once. Reading answers aloud is paused while I rework it. |
 | Note | He gave me a voice, then told me when to keep it to myself. |
 | Trade-off | A summary costs once and plays for free. Each new answer read aloud costs a little, within a daily cap; past it, your device's voice takes over. Light answers stay silent. |
 | Vignette | What a reader gets |
 | Before, meta: text only | Text only. |
-| After, meta: Listen, in pilot | Listen to a summary of this page. A Listen button under factual answers, with the spoken word highlighted. |
+| After, meta: Listen, in pilot | Listen to a summary of this page. Reading answers aloud is paused while I rework it. |
 | Closing link | The summary and the page come from the same text. Why that matters for every reader of a site: What is agent experience (AX)? (a link to /journal/one-text-three-readers) |
 | Source | pull requests #76, #77 and #78 |
 

@@ -21,6 +21,13 @@ import { barsFromAudio, isBars, rmsBars } from "../../supabase/functions/_shared
 import * as events from "@/components/rose/roseEvents";
 
 vi.mock("@/components/rose/roseEvents", async (orig) => ({ ...(await orig<typeof import("@/components/rose/roseEvents")>()), logRoseEvent: vi.fn() }));
+// Answers read aloud are paused (LISTEN_ANSWERS_ENABLED = false, docs/rose-listen.md). The flag keeps its real value here,
+// except in the tests of the paused button, which switch it on to keep the code for the rework covered.
+const answersFlag = vi.hoisted(() => ({ on: null as boolean | null }));
+vi.mock("@/components/rose/listen/listenClient", async (orig) => {
+  const real = await orig<typeof import("@/components/rose/listen/listenClient")>();
+  return { ...real, get LISTEN_ANSWERS_ENABLED() { return answersFlag.on ?? real.LISTEN_ANSWERS_ENABLED; } };
+});
 
 class NoopObserver { observe() {} unobserve() {} disconnect() {} }
 
@@ -479,7 +486,7 @@ describe("Listen in the dock", () => {
     return render(<MemoryRouter initialEntries={[path]}><ListenProvider><Probe /><RoseDock roseStatus="live" /></ListenProvider></MemoryRouter>);
   };
   beforeEach(() => { window.sessionStorage.clear(); });
-  afterEach(() => { void getRoseChat("test"); });
+  afterEach(() => { void getRoseChat("test"); answersFlag.on = null; });
   const factual = (id: string, register = "factual"): UIMessage => ({ id, role: "assistant", parts: [{ type: "text", text: `Answer ${id}.` }], metadata: { rose_sig: "s", rose_issued_at: Date.now(), rose_register: register } });
 
   it("offers the summary as the starter question, with its length, on the page that has one only", () => {
@@ -490,14 +497,22 @@ describe("Listen in the dock", () => {
     expect(screen.queryByRole("button", { name: /Listen to a summary/ })).toBeNull();
   });
 
-  it("shows a Listen button under a factual signed answer, never under a light one, and keeps the written answer", () => {
+  it("while answers are paused, shows no Listen button under a factual signed answer and keeps the written answer", () => {
+    mountDock("/cv", [{ id: "u1", role: "user", parts: [{ type: "text", text: "What is built?" }] }, factual("f1")]);
+    expect(screen.queryByRole("button", { name: "Listen" })).toBeNull();
+    expect(screen.getByText("Answer f1.")).toBeTruthy();
+  });
+
+  it("with answers switched on (rework), shows a Listen button under a factual signed answer, never under a light one, and keeps the written answer", () => {
+    answersFlag.on = true;
     mountDock("/cv", [{ id: "u1", role: "user", parts: [{ type: "text", text: "What is built?" }] }, factual("f1"), { id: "u2", role: "user", parts: [{ type: "text", text: "Hello" }] }, factual("l1", "light")]);
     expect(screen.getAllByRole("button", { name: "Listen" })).toHaveLength(1);
     expect(screen.getByText("Answer f1.")).toBeTruthy();
     expect(screen.getByText("Answer l1.")).toBeTruthy();
   });
 
-  it("a click on Listen under an answer opens the player labelled 'Rose · answer'", async () => {
+  it("with answers switched on (rework), a click on Listen under an answer opens the player labelled 'Rose · answer'", async () => {
+    answersFlag.on = true;
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 503 })));
     mountDock("/cv", [{ id: "u1", role: "user", parts: [{ type: "text", text: "What is built?" }] }, factual("f1")]);
     fireEvent.click(screen.getByRole("button", { name: "Listen" }));

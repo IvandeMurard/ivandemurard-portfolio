@@ -337,7 +337,7 @@ Case study · Rose
 
 Status: Live, voice in pilot
 
-Last updated 2026-12-06.
+Last updated 2026-12-11.
 
 Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.
 
@@ -353,7 +353,7 @@ Milestones come from [the repository](https://github.com/IvandeMurard/ivandemura
 
 - The problem: A case study shows the work, but it cannot answer a visitor's own question.
 - Six decisions: Between July and November 2026, I made Rose qualify visitors, then listen to the page, know the section in view, live in one dock, earn trust and read aloud.
-- Today: Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book.
+- Today: Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book.
 - Still open: Whether an answer that stays faithful to the sources helps each reader understand the work from their own angle.
 
 Scripted demo with three built exchanges, in a loop: "Say it more simply.", "Is Aetherix in production?", "What has Ivan built?".
@@ -567,7 +567,7 @@ A voice on a public site is an open door: anyone could use it as free speech syn
 
 **What I decided**
 
-Rose reads three page summaries I wrote and validated, recorded once, and her own factual answers. The server reads only an answer Rose really gave in this conversation, in the last hour. The written answer stays on screen, and each word lights up as she says it.
+Rose reads three page summaries I wrote and validated, recorded once. Reading answers aloud is paused while I rework it.
 
 **The trade-off**
 
@@ -582,7 +582,7 @@ Before: text only
 After: Listen, in pilot
 
 - Listen to a summary of this page
-- A Listen button under factual answers, with the spoken word highlighted.
+- Reading answers aloud is paused while I rework it.
 
 The summary and the page come from the same text. Why that matters for every reader of a site: [What is agent experience (AX)?](https://ivandemurard.com/journal/one-text-three-readers)
 
@@ -806,7 +806,7 @@ Rose answers from the same Markdown pages the MCP server reads, with one or two 
 
 ### What can Rose do today?
 
-Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book.
+Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book.
 
 ### Is my conversation kept?
 
