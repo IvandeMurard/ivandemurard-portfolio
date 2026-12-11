@@ -61,3 +61,33 @@ test("composer: when the field grows, the send button stays on the last line", a
   expect(f!.height).toBeGreaterThan(s!.height);
   expect(Math.abs(f!.y + f!.height - (s!.y + s!.height))).toBeLessThanOrEqual(8);
 });
+
+// On a computer the resting dock is the composer (section 8): the field in its well with the page's starters, and the page
+// still ends clear of it. "–" minimises it to the bar for the tab. Phones keep the bar.
+test("composer at rest: the well and two starters on a computer, the bar on a phone; the page ends clear of it", async ({ page }, info) => {
+  await page.addInitScript(() => sessionStorage.setItem("rose_welcome", "seen"));
+  await page.goto("/cv");
+  const dock = page.locator("[data-rose-dock]");
+  if (info.project.name.startsWith("phone")) {
+    await expect(dock.locator(".rose-well")).toHaveCount(0);
+    await expect(dock.locator(".rose-bar")).toHaveCount(1);
+    return;
+  }
+  await expect(dock.locator("form.rose-well")).toHaveCount(1);
+  await expect(dock.locator("button", { hasText: "→" })).toHaveCount(2);
+  // The end of the page sits above the composer, not under it.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  const last = page.locator("footer a").last();
+  const [l, d] = await Promise.all([last.boundingBox(), dock.boundingBox()]);
+  expect(l!.y + l!.height).toBeLessThanOrEqual(d!.y);
+
+  await page.getByRole("button", { name: "Minimise Rose to the bar" }).click();
+  await expect(dock.locator(".rose-bar")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Show Rose's suggestions" })).toBeFocused();
+  await page.reload();
+  await expect(dock.locator(".rose-bar")).toHaveCount(1);
+  await page.getByRole("button", { name: "Show Rose's suggestions" }).click();
+  await expect(dock.locator("form.rose-well")).toHaveCount(1);
+  await expect(dockInput(page)).toBeFocused();
+});
