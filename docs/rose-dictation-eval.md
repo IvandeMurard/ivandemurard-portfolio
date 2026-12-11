@@ -1,6 +1,6 @@
 # Rose dictation: step 0, the evaluation
 
-Status: draft written on 11 Dec 2026. The criteria come from `docs/rose-dictation.md`. **The 10 questions wait for Ivan's validation**; nothing is measured yet. No new data collection: every measure below is taken by hand, on real devices, and stays out of Rose's events.
+Status: written on 11 Dec 2026. The criteria come from `docs/rose-dictation.md`. **The 10 questions were validated by Ivan on 11 Dec 2026**; nothing is measured yet. No new data collection: every measure below is taken by hand, on real devices, and stays out of Rose's events.
 
 ## 1. Criteria and how each is measured
 
@@ -15,7 +15,7 @@ Proper nouns checked: Aetherix, Sonor, DomusVi, Rose, MCP, Lore, Anima, Compass,
 
 Words other than proper nouns are noted (number of words corrected by hand) but do not decide go or no-go: system dictation is outside the site's control, and that count serves only to compare devices.
 
-## 2. The 10 questions (draft, to validate)
+## 2. The 10 questions (validated by Ivan, 11 Dec 2026)
 
 Read exactly as written, at a normal pace, in a quiet room. Punctuation is not dictated.
 
@@ -77,7 +77,7 @@ From `src/components/rose/RoseDock.tsx`, before step 1:
 
 ## 6. Open questions for Ivan
 
-1. **The 10 questions:** keep, change or replace any of them.
-2. **The resting bar:** on mobile it stays a one-line field while the visitor dictates the first question. Options: (a) open the full dock as soon as the bar gets focus on touch devices, so dictation lands in the growing field; (b) turn the bar itself into a field that grows upwards; (c) leave it, since the text is still all there. Recommendation: (a), the smallest change and the same field everywhere; it needs a check on board R that the dock opening on focus does not feel abrupt.
+1. **The 10 questions:** validated as written (11 Dec 2026).
+2. **The resting bar:** on mobile it stays a one-line field while the visitor dictates the first question. Options: (a) open the full dock as soon as the bar gets focus on touch devices, so dictation lands in the growing field; (b) turn the bar itself into a field that grows upwards; (c) leave it, since the text is still all there. Decided: (a), 11 Dec 2026. Built on `feat/rose-dictation-field`: on a touch screen a tap on the bar opens the dock and focuses its growing field. Still to check on a real iPhone that the keyboard stays up, and on board R that the opening does not feel abrupt.
 3. **The record during dictation:** lower it while Rose's field has focus (step 1, item 3), or test first with the record playing (protocol step 4) and decide on the results. Recommendation: test first.
 4. **Placeholder "or dictate":** wording for board R and `docs/style.md`.
