@@ -5,7 +5,9 @@ import type { UIMessage } from "ai";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
 import { useMoodOptional } from "@/components/MoodProvider";
-import { roseLightCommand } from "./roseLightCommand";
+import { moodAnswer, roseSiteCommand, runMusicCommand } from "./roseLightCommand";
+import { useAmbienceOptional } from "@/components/AmbienceProvider";
+import { TRACKS, nextTrackIndex } from "@/content/tracks";
 import { cn } from "@/lib/utils";
 import { getRosePrompts, type RosePrompt, SECTION_PROMPTS } from "@/content/rosePrompts";
 import { Link, useLocation } from "react-router-dom";
@@ -122,6 +124,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // Paused: no request to rose-chat or rose-event, no input, no starters.
   const paused = roseStatus === "paused";
   const moodControl = useMoodOptional();
+  const ambience = useAmbienceOptional();
   const foldGesture = useRef<{ x: number; y: number; id: number } | null>(null);
   const notesOn = useRoseNotes();
   const notesHintId = useId();
@@ -289,13 +292,24 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     setInputValue("");
     const section = sectionRef.current;
     const activeChat = fresh ?? chat;
-    const light = roseLightCommand(trimmed);
-    if (light && moodControl) {
+    // Lights and the record: handled here, in the visitor's gesture, with no model call and out of model history.
+    const command = roseSiteCommand(trimmed);
+    let localAnswer: string | null = null;
+    if (command?.kind === "mood" && moodControl) {
       moodControl.setPreview(null);
-      moodControl.setMood(light.mood);
+      moodControl.setMood(command.mood);
+      localAnswer = moodAnswer(command.mood, command.lang);
+    } else if (command?.kind === "music") {
+      localAnswer = runMusicCommand(command.action, command.lang, ambience ? {
+        available: ambience.available, muted: ambience.muted, volume: ambience.volume,
+        toggleMute: ambience.toggleMute, setVolume: ambience.setVolume, nextTrack: ambience.nextTrack,
+        nextTitle: TRACKS[nextTrackIndex(ambience.track)]?.title.replace(" · ", ", ") ?? "",
+      } : null);
+    }
+    if (localAnswer !== null) {
       activeChat.messages = [...activeChat.messages,
         { id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text: trimmed }], metadata: { rose_local_control: true } },
-        { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: light.answer }], metadata: { rose_local_control: true } },
+        { id: crypto.randomUUID(), role: "assistant", parts: [{ type: "text", text: localAnswer }], metadata: { rose_local_control: true } },
       ];
       saveMessages(activeChat.messages);
       return;
@@ -755,7 +769,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  // Enter sends, Shift+Enter adds a line. Never while an IME is composing: there Enter confirms the word.
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     onFree();
                   }
@@ -784,7 +799,12 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && inputValue.trim()) setOpen(true);
+                  // Enter sends from the resting bar too (submit opens the dock). Calling it here, not through the form:
+                  // opening the dock swaps this input for the textarea before the browser's implicit submit would run.
+                  if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    onFree();
+                  }
                 }}
                 placeholder={restingPlaceholder}
                 aria-label="Message Rose"
