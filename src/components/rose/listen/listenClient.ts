@@ -6,6 +6,12 @@ import type { ListenWord } from "./listenAlign";
 /** `bars`: the 72-bar waveform of the real take. Absent, the player draws a progress line. */
 export type ListenData = { text: string; words: ListenWord[]; audioUrl: string; durationMs: number; bars?: number[] };
 
+/**
+ * Rose's answers read aloud: paused since 11 Dec 2026 (no successful ElevenLabs call, LISTEN_PINNED_PLAN never pinned).
+ * The page summaries are not affected. The code stays for the rework; see docs/rose-listen.md before switching it back on.
+ */
+export const LISTEN_ANSWERS_ENABLED = false;
+
 /** No audio for this reading (file missing, cap reached, provider down): the browser reads it with its own voice. */
 export class ListenUnavailable extends Error {
   constructor(public status: number) { super(`Listen unavailable (${status})`); }

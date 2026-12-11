@@ -34,15 +34,17 @@ const Privacy = () => (
 
       <H2 id="listen">Listen</H2>
       <P>
-        Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard
-        retention. Page summaries are recorded once and served as files.
+        For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer
+        to ElevenLabs. Page summaries are recorded once and served as files.
       </P>
       <P>
-        Only the text of the answer is sent: not your question, your session number or your IP address. To pay once for
-        the same answer, the masked text and its audio are also kept for about 90 days, then deleted, in a private store of this site. The site records
-        that a reading started or finished, and whether it was a page summary or an answer, never the text. When Listen
-        is unavailable, your browser reads the answer with its own voice; that voice belongs to your browser or
-        device, and its own terms apply.
+        When answers are read aloud, Listen sends Rose's answer, with contact details masked, to ElevenLabs, which
+        keeps it under its standard retention. Only the text of the answer is sent: not your question, your session
+        number or your IP address. To pay once for the same answer, the masked text and its audio are also kept for
+        about 90 days, then deleted, in a private store of this site. The site records that a reading started
+        or finished, and whether it was a page summary or an answer, never the text. When a recording is
+        unavailable, your browser reads the summary with its own voice; that voice belongs to your browser or device,
+        and its own terms apply.
       </P>
 
       <H2 id="events">Interaction records</H2>

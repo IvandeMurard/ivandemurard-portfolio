@@ -30,7 +30,7 @@ import { ListenPlayer } from "./listen/ListenPlayer";
 import { ListenMini } from "./listen/ListenMini";
 import { useListenOptional } from "@/components/listen/ListenProvider";
 import { summaryRequest } from "@/components/listen/summaryRequest";
-import { canListen, requestAnswerAudio } from "./listen/listenClient";
+import { canListen, LISTEN_ANSWERS_ENABLED, requestAnswerAudio } from "./listen/listenClient";
 import { formatListenDuration, listenSummaryFor } from "@/content/listenSummaries";
 import { textToSend } from "../../../supabase/functions/_shared/listen-core";
 
@@ -623,8 +623,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                         return shown ? <RoseMarkdown text={shown} streaming={streaming}
                           onReferenceClick={(target_path) => logRoseEvent({ session_id: sessionId, path: pathname, kind: "rose_link_clicked", target_path })} /> : null;
                       })()}
-                      {/* Listen: only on a finished, signed, factual answer. A booking answer is an action, not a text to read. */}
-                      {!paused && L && !booking && text.trim() && !(isLoading && m.id === lastAssistantId) && canListen(m) ? (() => {
+                      {/* Listen: only on a finished, signed, factual answer. A booking answer is an action, not a text to read.
+                          Paused behind LISTEN_ANSWERS_ENABLED (docs/rose-listen.md); the page summaries stay. */}
+                      {LISTEN_ANSWERS_ENABLED && !paused && L && !booking && text.trim() && !(isLoading && m.id === lastAssistantId) && canListen(m) ? (() => {
                         const id = `answer:${m.id}`;
                         const mine = L.current?.id === id && L.phase !== "idle";
                         return (
