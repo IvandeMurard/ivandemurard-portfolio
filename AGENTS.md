@@ -5,7 +5,7 @@
 - Aetherix chapter 06 keeps its agent demonstration in the reading flow and its architecture in an anchor-aware disclosure, so technical detail remains reachable without repeating the main story.
 - The MCP Aetherix listing reads its headline, problem summary and lead from the asset-free case-study content, so agents receive the same maintained framing as human readers.
 - The AX note's dated MCP scope note uses `axCounterText` for both the page and Markdown, so an unpublished count cannot become a visual traffic claim.
-- Explicit standalone light commands are handled locally in the Rose dock and excluded from model history, so changing the mood needs no model request or signed answer.
+- Explicit standalone site commands (lights, and the header record: play, pause, next record, volume) are handled locally in the Rose dock by roseSiteCommand and excluded from model history, so changing the mood or the music needs no model request or signed answer, and starting the record stays inside the visitor's gesture.
 - Music uses gesture-unlocked Web Audio gain nodes with replaceable fades, so software volume works on mobile Safari and old fades cannot overwrite live adjustments.
 - Rose Answer formats uses visitor-controlled tabs for authored examples, with the static relations graph inside Connect and accessible reasons from the shared graph source; no live prompt or automatic cycling, so design evidence cannot be mistaken for a delivered capability.
 - Running prose uses the shared global reading treatment; labels, captions, figures and controls retain interface typography so editorial changes do not restyle tools.
