@@ -759,7 +759,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               e.preventDefault();
               onFree();
             }}
-            className={cn("flex items-center gap-2 px-3", open ? "border-t border-outline-variant py-3" : "h-[52px] md:h-[48px] py-0")}
+            // Open: the field sits in its own well (docs/rose-composer-ux.md, R1 to R5). At rest the bar itself is the field.
+            className={cn("flex gap-2", open ? "rose-well mx-3 mb-2 mt-3 items-end py-1.5 pl-2 pr-1.5" : "rose-bar h-[52px] items-center px-3 py-0 md:h-[48px]")}
           >
             {!open ? (
               <button
@@ -791,7 +792,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 placeholder="Ask Rose anything"
                 rows={1}
                 aria-label="Message Rose"
-                className="min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+                className="rose-field min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface focus:outline-none"
                 disabled={isLoading}
               />
             ) : paused ? (
@@ -828,7 +829,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 }}
                 placeholder={restingPlaceholder}
                 aria-label="Message Rose"
-                className="min-w-0 flex-1 text-ellipsis bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+                className="rose-field min-w-0 flex-1 text-ellipsis bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface focus:outline-none"
                 tabIndex={hidden ? -1 : 0}
               />
             )}
@@ -849,7 +850,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           </form>
           )}
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
-          <div className={cn("whitespace-normal px-5 text-meta text-on-surface-variant md:whitespace-nowrap", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : open ? "-mt-1 pb-2.5" : "pb-2")}>
+          <div className={cn("rose-legal whitespace-normal px-5 text-meta md:whitespace-nowrap", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : open ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">
               {ROSE_DATA_SHORT.text} ·{" "}
               <Link
