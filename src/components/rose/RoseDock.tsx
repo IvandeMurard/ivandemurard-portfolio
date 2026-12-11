@@ -850,7 +850,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           </form>
           )}
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
-          <div className={cn("rose-legal whitespace-normal px-5 text-meta md:whitespace-nowrap", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : open ? "pb-2.5" : "pb-2")}>
+          <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : open ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">
               {ROSE_DATA_SHORT.text} ·{" "}
               <Link
@@ -871,7 +871,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               onClick={() => setRoseNotes(!notesOn)}
               className="underline underline-offset-2 hover:text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm"
             >
-              Page notes: {notesOn ? "on" : "off"}
+              {/* Phones show "Notes: on" so the line fits on one line (docs/rose-composer-ux.md, section 6); "Page" stays for
+                  screen readers, and the full label is unchanged from md up. */}
+              <span className="max-md:sr-only">Page </span><span className="max-md:capitalize">notes:</span> {notesOn ? "on" : "off"}
             </button>
             <span id={notesHintId} className="sr-only">Ivan writes the notes on the pages in Rose's voice. Her answers here are live.</span>
           </div>

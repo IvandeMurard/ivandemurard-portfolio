@@ -52,12 +52,8 @@ Kept as is: the resting bar's shape (it is already a field), the chips, the head
 3. R6, the desktop microphone (step 2b), after R1: fake `SpeechRecognition` in tests, hidden where unsupported, never sends by itself, `/privacy` updated if audio leaves the device.
 4. Real-device tests with the 10 validated questions (`docs/rose-dictation-eval.md`).
 
-## 6. Open: the legal line on one line, on phones
+## 6. The legal line on one line, on phones
 
-Measured at 13 px in Chromium: "Questions are stored for 90 days · Privacy · Page notes: on" needs 353 px. The line has 246 px at 320 px wide, 301 px at 375, 316 px at 390 (iPhone 13), 356 px at 430. It fits on desktop and on the largest phones only. The text before "Privacy" is the official short form (`src/content/roseDataContract.ts`) and is never retyped, and 13 px is the floor, so one of these has to give:
+Measured at 13 px in Chromium: "Questions are stored for 90 days · Privacy · Page notes: on" needs 353 px; the line had 246 px at 320 px wide, 301 px at 375, 316 px at 390 (iPhone 13). The text before "Privacy" is the official short form (`src/content/roseDataContract.ts`) and 13 px is the floor.
 
-1. **Move "Page notes: on" out of the line on phones**, into the dock's header next to the fold button. The line then needs 249 px: it fits from 375 px wide, and at 320 px with 16 px side padding instead of 20.
-2. **A shorter label on phones**, "Notes: on": the line needs about 323 px; it fits from 390 px wide only.
-3. **Keep two lines on phones.**
-
-Recommendation: 1. It is the only option that fits on every common phone without touching the data wording.
+Decided by Ivan, 11 Dec 2026: a shorter label on phones. Below `md`, the button reads "Notes: on"; "Page" stays for screen readers, so the accessible name is "Page notes: on" everywhere and contains the visible label. The side padding goes from 20 to 16 px on phones. Result, measured: one line from 390 px wide (iPhone 13 and up); two lines at 375 and 320 px. From `md` up, unchanged.
