@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useMoodOptional } from "@/components/MoodProvider";
-import cover from "@/assets/atcq-low-end-theory.png.asset.json";
+import { TRACKS } from "@/content/tracks";
 
 /**
  * VinylDeck: an SVG turntable platter + tonearm (board L, option 1: no rims, no outlines).
@@ -19,7 +19,9 @@ export const VinylRecord = ({
   pitch = 1,
   label = true,
   sleeve = false,
+  cover = TRACKS[0].cover,
 }: {
+  cover?: string;
   size: number;
   playing: boolean;
   pitch?: number;
@@ -80,7 +82,7 @@ export const VinylRecord = ({
         {label && <circle cx="50" cy="50" r={labelR} fill={sleeve ? "hsl(var(--sleeve-red))" : "hsl(var(--paper-label))"} />}
         {label && sleeve && (
           <image
-            href={cover.url}
+            href={cover}
             x={50 - labelR}
             y={50 - labelR}
             width={labelR * 2}
@@ -97,7 +99,7 @@ export const VinylRecord = ({
 };
 
 /** Full deck: plinth, record, tonearm. */
-export const VinylDeck = ({ playing, pitch }: { playing: boolean; pitch: number }) => {
+export const VinylDeck = ({ playing, pitch, cover }: { playing: boolean; pitch: number; cover?: string }) => {
   const id = useId().replace(/:/g, "");
   return (
     <div
@@ -110,7 +112,7 @@ export const VinylDeck = ({ playing, pitch }: { playing: boolean; pitch: number 
     >
       {/* The record sits straight on the plinth: no platter rim */}
       <div className="absolute left-[13px] top-[13px] h-[146px] w-[146px] rounded-full shadow-[0_6px_14px_-6px_hsl(var(--vinyl)/0.9)]">
-        <VinylRecord size={146} playing={playing} pitch={pitch} sleeve />
+        <VinylRecord size={146} playing={playing} pitch={pitch} sleeve cover={cover} />
       </div>
 
       {/* Tonearm: pivots from top-right; rests off the record when stopped */}

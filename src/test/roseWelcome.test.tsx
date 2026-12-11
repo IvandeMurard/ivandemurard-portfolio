@@ -154,7 +154,7 @@ describe("What the buttons do", () => {
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
     expect(shown()).toBe(true);
     expect(within(welcome()!).getByText(ROSE_WELCOME.playing)).toBeTruthy();
-    expect(ROSE_WELCOME.playing).toBe("Now playing: Odetta, ATCQ Tribute.");
+    expect(ROSE_WELCOME.playing).toBe("Now playing: Dinner Party, If It Ain't Broke (Love Wins).");
     fireEvent.click(within(welcome()!).getByRole("button", { name: "Stop the record" }));
     await flush();
     expect(window.localStorage.getItem("ambience-muted")).toBe("true");

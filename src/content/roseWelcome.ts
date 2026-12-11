@@ -7,7 +7,7 @@ export const ROSE_WELCOME = {
   up: "Turn the lights up",
   record: "Put on a record",
   stop: "Stop the record",
-  playing: "Now playing: Odetta, ATCQ Tribute.",
+  playing: "Now playing: Dinner Party, If It Ain't Broke (Love Wins).",
   decline: "No thanks",
 } as const;
 

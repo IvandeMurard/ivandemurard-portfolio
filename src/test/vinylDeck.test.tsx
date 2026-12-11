@@ -122,7 +122,7 @@ describe("The record", () => {
     const { container } = render(<VinylRecord size={146} playing={false} sleeve />);
     const img = container.querySelector("image")!;
     expect(img).not.toBeNull();
-    expect(img.getAttribute("href")).toContain("atcq-low-end-theory.png");
+    expect(img.getAttribute("href")).toContain("whatchu-bringing-sleeve.png");
     expect(img.getAttribute("clip-path")).toMatch(/^url\(#l-/);
     const clip = container.querySelector("clipPath circle")!;
     // About 60 px across on the 146 px disc: a radius of 20.5 of 100, i.e. 59.9 px.
@@ -214,9 +214,9 @@ describe("The header record and the popover", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open turntable controls" }));
     await act(async () => { await Promise.resolve(); });
     const body = document.body.textContent!;
-    expect(body).toContain("Odetta · ATCQ Tribute");
-    expect(body).toContain("Sleeve: The Low End Theory, 1991");
-    const texts = [...document.querySelectorAll("p")].filter((p) => p.textContent === "Odetta · ATCQ Tribute");
+    expect(body).toContain("Dinner Party · If It Ain't Broke");
+    expect(body).toContain("Sleeve: Whatchu Bringing?, feat. Phoelix");
+    const texts = [...document.querySelectorAll("p")].filter((p) => p.textContent === "Dinner Party · If It Ain't Broke");
     expect(texts).toHaveLength(1);
     expect(document.querySelectorAll("svg text")).toHaveLength(0);
     expect(document.querySelectorAll("svg image")).toHaveLength(1);

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useMood } from "./MoodProvider";
 import { MusicOutput } from "@/lib/musicOutput";
-import soundtrack from "@/assets/dusk.mp3.asset.json";
+import { TRACKS, nextTrackIndex } from "@/content/tracks";
 
 /**
  * AmbienceProvider
@@ -33,6 +33,10 @@ type AmbienceContextValue = {
   setPitch: (p: number) => void;
   volume: number;
   setVolume: (v: number) => void;
+  /** Index in TRACKS of the record on the platter. */
+  track: number;
+  /** Change the record (plays it when the music is on). */
+  nextTrack: () => void;
 };
 
 const AmbienceContext = createContext<AmbienceContextValue | undefined>(undefined);
@@ -41,10 +45,18 @@ const STORAGE_KEY = "ambience-muted";
 const FADE_MS = 800;
 const TARGET_VOLUME = 0.55;
 export const PITCH_RANGE = 0.08;
-// Day mode uses the same track as dusk (single soundtrack).
-export const AMBIENCE_SRC = soundtrack.url;
-const DAY_SRC = AMBIENCE_SRC;
-const DUSK_SRC = AMBIENCE_SRC;
+const VOLUME_KEY = "ambience-volume";
+export const AMBIENCE_SRC = TRACKS[0].src;
+
+const readInitialVolume = (): number => {
+  try {
+    const v = Number(window.localStorage.getItem(VOLUME_KEY));
+    if (window.localStorage.getItem(VOLUME_KEY) !== null && Number.isFinite(v)) return Math.max(0, Math.min(1, v));
+  } catch {
+    // ignore
+  }
+  return TARGET_VOLUME;
+};
 
 const readInitialMuted = (): boolean => {
   if (typeof window === "undefined") return true;
@@ -73,100 +85,83 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
   const [available, setAvailable] = useState<boolean>(false);
   const [suspended, setSuspended] = useState(false);
   const [pitch, setPitchState] = useState(1);
-  const [volume, setVolumeState] = useState(TARGET_VOLUME);
-  const volumeRef = useRef(TARGET_VOLUME);
+  const [volume, setVolumeState] = useState(() => (typeof window === "undefined" ? TARGET_VOLUME : readInitialVolume()));
+  const volumeRef = useRef(volume);
   const outputRef = useRef<MusicOutput | null>(null);
   const [unlocked, setUnlocked] = useState(false);
+  const [track, setTrack] = useState(0);
+  const trackRef = useRef(0);
+  trackRef.current = track;
+  const elementsRef = useRef<HTMLAudioElement[]>([]);
 
-  const dayRef = useRef<HTMLAudioElement | null>(null);
-  const duskRef = useRef<HTMLAudioElement | null>(null);
+  const ctxClass = () => window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
-  // Create audio elements once and probe availability.
+  // One audio element per record, nothing downloads until the first play (preload none).
   useEffect(() => {
     if (typeof window === "undefined") return;
     let cancelled = false;
-
-    const day = new Audio();
-    day.src = DAY_SRC;
-    day.loop = true;
-    day.preload = "none";
-    day.volume = 0;
-    dayRef.current = day;
-
-    const dusk = new Audio();
-    dusk.src = DUSK_SRC;
-    dusk.loop = true;
-    dusk.preload = "none";
-    dusk.volume = 0;
-    duskRef.current = dusk;
-
-    // Connect once; resume and first play are still unlocked synchronously by the reader's tap.
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const elements = TRACKS.map((t, i) => {
+      const el = new Audio();
+      el.src = t.src;
+      el.preload = "none";
+      el.volume = 0;
+      // At the end of a side, the next record drops in.
+      el.onended = () => { if (trackRef.current === i) setTrack(nextTrackIndex(i)); };
+      return el;
+    });
+    elementsRef.current = elements;
     try {
-      outputRef.current = new MusicOutput(Ctx ? new Ctx() : null, [day, dusk]);
+      const Ctx = ctxClass();
+      outputRef.current = new MusicOutput(Ctx ? new Ctx() : null, elements);
       setUnlocked(true);
     } catch {
       setMuted(true);
     }
-
-    Promise.all([checkAvailable(DAY_SRC), checkAvailable(DUSK_SRC)]).then(([d, k]) => {
-      if (cancelled) return;
-      setAvailable(d && k);
+    Promise.all(TRACKS.map((t) => checkAvailable(t.src))).then((ok) => {
+      if (!cancelled) setAvailable(ok.every(Boolean));
     });
-
     return () => {
       cancelled = true;
-      day.pause();
-      dusk.pause();
+      elements.forEach((el) => el.pause());
       outputRef.current?.close();
       outputRef.current = null;
-      dayRef.current = null;
-      duskRef.current = null;
+      elementsRef.current = [];
     };
   }, []);
 
-  // Persist mute state.
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, muted ? "true" : "false");
-    } catch {
-      // ignore
-    }
+    try { window.localStorage.setItem(STORAGE_KEY, muted ? "true" : "false"); } catch { /* ignore */ }
   }, [muted]);
 
-  // React to mood + mute changes: pick which track plays, crossfade, fade to mute.
+  // Play the current record, silence the others, fade to mute.
   useEffect(() => {
     if (!available || !unlocked) return;
-    const day = dayRef.current;
-    const dusk = duskRef.current;
-    if (!day || !dusk) return;
-
     const output = outputRef.current;
-    if (!output) return;
+    const elements = elementsRef.current;
+    const current = elements[track];
+    if (!output || !current) return;
     let cancelled = false;
-    output.level(0, 0);
-    day.pause();
+    elements.forEach((el, i) => { if (i !== track) { output.level(i, 0, 0); el.pause(); } });
     if (muted || suspended) {
-      output.level(1, 0, FADE_MS / 1000);
-      const timer = window.setTimeout(() => dusk.pause(), FADE_MS);
+      output.level(track, 0, FADE_MS / 1000);
+      const timer = window.setTimeout(() => current.pause(), FADE_MS);
       return () => window.clearTimeout(timer);
     }
-    void output.resume().then(() => dusk.play()).then(() => {
-      if (!cancelled) output.level(1, volumeRef.current, FADE_MS / 1000);
+    void output.resume().then(() => current.play()).then(() => {
+      if (!cancelled) output.level(track, volumeRef.current, FADE_MS / 1000);
     }).catch(() => { if (!cancelled) setMuted(true); });
     return () => { cancelled = true; };
-  }, [mood, muted, suspended, available, unlocked]);
+  }, [mood, muted, suspended, available, unlocked, track]);
 
-  // Live volume while playing.
   useEffect(() => {
     volumeRef.current = volume;
-    if (!muted && !suspended) outputRef.current?.level(1, volume, 0.03);
+    try { window.localStorage.setItem(VOLUME_KEY, String(volume)); } catch { /* ignore */ }
+    if (!muted && !suspended) outputRef.current?.level(trackRef.current, volume, 0.03);
   }, [volume, muted, suspended]);
 
   // Analog pitch: speed and key move together, like a real platter.
   useEffect(() => {
-    [dayRef.current, duskRef.current].forEach((el) => {
-      if (!el) return;
+    elementsRef.current.forEach((el) => {
       const a = el as HTMLAudioElement & { mozPreservesPitch?: boolean; webkitPreservesPitch?: boolean };
       a.preservesPitch = false;
       a.mozPreservesPitch = false;
@@ -176,15 +171,18 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
   }, [pitch, available]);
 
   const toggleMute = useCallback(() => {
-    const day = dayRef.current;
-    const dusk = duskRef.current;
-    if (!day || !dusk) return;
+    const elements = elementsRef.current;
+    const current = elements[trackRef.current];
+    if (!current) return;
     try {
-      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      outputRef.current ??= new MusicOutput(Ctx ? new Ctx() : null, [day, dusk]);
+      const Ctx = ctxClass();
+      outputRef.current ??= new MusicOutput(Ctx ? new Ctx() : null, elements);
       // Both calls happen during the tap, before React effects or promises, for iOS gesture policy.
       void outputRef.current.resume().catch(() => setMuted(true));
-      if (muted && !suspended) void dusk.play().catch(() => setMuted(true));
+      if (muted && !suspended) {
+        outputRef.current.needleDrop(volumeRef.current);
+        void current.play().catch(() => setMuted(true));
+      }
       setUnlocked(true);
     } catch {
       setMuted(true);
@@ -193,13 +191,25 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
     setMuted((m) => !m);
   }, [muted, suspended]);
 
+  const nextTrack = useCallback(() => {
+    const next = nextTrackIndex(trackRef.current);
+    const el = elementsRef.current[next];
+    if (el) el.currentTime = 0;
+    if (!muted && !suspended && el) {
+      // Inside the tap, for iOS.
+      outputRef.current?.needleDrop(volumeRef.current);
+      void el.play().catch(() => {});
+    }
+    setTrack(next);
+  }, [muted, suspended]);
+
   const setPitch = useCallback((p: number) => {
     setPitchState(Math.max(1 - PITCH_RANGE, Math.min(1 + PITCH_RANGE, p)));
   }, []);
   const setVolume = useCallback((v: number) => setVolumeState(Math.max(0, Math.min(1, v))), []);
 
   return (
-    <AmbienceContext.Provider value={{ muted, suspended, setSuspended, available, toggleMute, pitch, setPitch, volume, setVolume }}>
+    <AmbienceContext.Provider value={{ muted, suspended, setSuspended, available, toggleMute, pitch, setPitch, volume, setVolume, track, nextTrack }}>
       {children}
     </AmbienceContext.Provider>
   );

@@ -7,6 +7,7 @@ import { VinylDeck, VinylRecord } from "./VinylDeck";
 import { SteelFader } from "./SteelFader";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { TRACKS } from "@/content/tracks";
 
 /**
  * AmbienceControl: a mini record in the header.
@@ -14,7 +15,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
  * (platter, tonearm, pitch fader with quartz lock, volume).
  */
 export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
-  const { muted, suspended, available, toggleMute, pitch, setPitch, volume, setVolume } = useAmbience();
+  const { muted, suspended, available, toggleMute, pitch, setPitch, volume, setVolume, track, nextTrack } = useAmbience();
+  const record = TRACKS[track] ?? TRACKS[0];
   const haptic = useHaptic();
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -36,11 +38,19 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
 
   const panel = isMobile ? null : (
         <>
-          <div className="mb-3 flex items-baseline justify-between">
+          <div className="mb-3 flex items-baseline justify-between gap-3">
             <div>
-              <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">Odetta · ATCQ Tribute</p>
-              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? "Sleeve: The Low End Theory, 1991"}</p>
+              <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">{record.title}</p>
+              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? record.caption}</p>
             </div>
+            <button
+              type="button"
+              onClick={() => { haptic("tap"); nextTrack(); }}
+              aria-label="Change the record"
+              className="shrink-0 rounded-sm border border-outline-variant px-1.5 py-0.5 font-mono text-kicker uppercase tracking-[0.1em] text-on-surface-variant hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60"
+            >
+              Flip
+            </button>
           </div>
 
           <div className="flex gap-3">
@@ -50,7 +60,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
               aria-label={playing ? "Lift the needle" : "Drop the needle"}
               className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60"
             >
-              <VinylDeck playing={playing} pitch={pitch} />
+              <VinylDeck playing={playing} pitch={pitch} cover={record.cover} />
             </button>
 
             {/* Pitch fader, vertical, + at top like a Technics */}
@@ -104,6 +114,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
             <span className="font-mono text-meta tabular-nums text-on-surface w-8 text-right">{Math.round(volume * 100)}</span>
           </label>
 
+          {record.liner && <p className="mt-3 font-serif text-meta text-on-surface-variant" data-liner-note>{record.liner}</p>}
           <p className="mt-3 font-mono text-kicker uppercase tracking-[0.14em] text-on-surface-variant">
             33⅓ rpm · analog pitch, speed and key move together
           </p>
@@ -145,11 +156,19 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
           </DrawerTrigger>
           <DrawerContent className="border-outline-variant bg-surface-container px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">
           <DrawerTitle className="sr-only">Turntable controls</DrawerTitle>
-          <div className="mb-3 flex items-baseline justify-between">
+          <div className="mb-3 flex items-baseline justify-between gap-3">
             <div>
-              <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">Odetta · ATCQ Tribute</p>
-              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? "Sleeve: The Low End Theory, 1991"}</p>
+              <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">{record.title}</p>
+              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? record.caption}</p>
             </div>
+            <button
+              type="button"
+              onClick={() => { haptic("tap"); nextTrack(); }}
+              aria-label="Change the record"
+              className="shrink-0 rounded-sm border border-outline-variant px-1.5 py-0.5 font-mono text-kicker uppercase tracking-[0.1em] text-on-surface-variant hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60"
+            >
+              Flip
+            </button>
           </div>
           <div className="flex items-center gap-4">
             <button
@@ -158,7 +177,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
               aria-label={playing ? "Lift the needle" : "Drop the needle"}
               className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60"
             >
-              <VinylRecord size={88} playing={playing} pitch={pitch} sleeve />
+              <VinylRecord size={88} playing={playing} pitch={pitch} sleeve cover={record.cover} />
             </button>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <div className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-3">
@@ -209,6 +228,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
               </div>
             </div>
           </div>
+          {record.liner && <p className="mt-3 font-serif text-meta text-on-surface-variant" data-liner-note>{record.liner}</p>}
           </DrawerContent>
         </Drawer>
       ) : (
