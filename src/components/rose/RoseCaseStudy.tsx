@@ -64,7 +64,7 @@ export const HERO_LEAD = "Rose answers visitors' questions from the site's own p
 export const TLDR = [
   ["The problem", "A case study shows the work, but it cannot answer a visitor's own question."],
   ["Six decisions", "Between July and November 2026, I made Rose qualify visitors, then listen to the page, know the section in view, live in one dock, earn trust and read aloud."],
-  ["Today", "Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book."],
+  ["Today", "Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book."],
   ["Still open", "Whether an answer that stays faithful to the sources helps each reader understand the work from their own angle."],
 ] as const;
 
@@ -155,8 +155,8 @@ export const MILESTONES: Record<string, Milestone> = {
   "ch-voice": {
     brief: "Let readers listen to the work, on the move or away from the screen.",
     tension: "A voice on a public site is an open door: anyone could use it as free speech synthesis on my account. And a dry line that works in writing can sound wrong once a synthetic voice says it.",
-    decision: "Rose reads three page summaries I wrote and validated, recorded once, and her own factual answers. The server reads only an answer Rose really gave in this conversation, in the last hour. The written answer stays on screen, and each word lights up as she says it.",
-    tradeoff: "A summary costs once and plays for free. Each new answer read aloud costs a little, within a daily cap; past it, your device's voice takes over. Light answers stay silent.",
+    decision: "Rose reads three page summaries I wrote and validated, recorded once. Reading answers aloud is paused while I rework it.",
+    tradeoff: "A summary costs once and plays for free. Each answer read aloud would cost a little, within a daily cap, so answers come back only in Rose's own voice, never the device's.",
     source: VOICE_SOURCE,
     note: "He gave me a voice, then told me when to keep it to myself.",
     link: { before: "The summary and the page come from the same text. Why that matters for every reader of a site: ", text: "What is agent experience (AX)?", to: "/journal/one-text-three-readers" },
@@ -165,7 +165,7 @@ export const MILESTONES: Record<string, Milestone> = {
       before: [{ t: "note", text: "Text only." }],
       after: [
         { t: "chips", chips: ["Listen to a summary of this page"] },
-        { t: "note", text: "A Listen button under factual answers, with the spoken word highlighted." },
+        { t: "note", text: "Reading answers aloud is paused while I rework it." },
       ],
     },
   },
@@ -348,8 +348,8 @@ export const TRUST = {
         { mark: "Built", parts: ["Your conversation stays in this tab for 60 minutes, or until you reload the page."] },
         { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage."] },
         { mark: "Built", parts: ["Booking opens the calendar and nothing else. No transcript travels with it."] },
-        // Listen (voice). Wording given by Ivan on 21 Nov 2026; keep it identical on /privacy and in docs/rose-case-study-copy-v2.md.
-        { mark: "Built", parts: ["Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files."] },
+        // Listen (voice). Wording given by Ivan on 21 Nov 2026, changed on 11 Dec 2026 when answers read aloud were paused; keep it identical on /privacy (first paragraph of Listen) and in docs/rose-case-study-copy-v2.md.
+        { mark: "Built", parts: ["For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files."] },
       ] as TrustItem[],
       sourcesLead: "Retention and masking: ",
       sources: [
@@ -658,7 +658,7 @@ const NextBody = () => (
 /* §6.8 FAQ. Every answer reuses a fact already published on this page (TL;DR, Trust); nothing new is claimed. */
 export const FAQ = [
   { q: "What does Rose answer from?", a: "Rose answers from the same Markdown pages the MCP server reads, with one or two links to them." },
-  { q: "What can Rose do today?", a: "Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book." },
+  { q: "What can Rose do today?", a: "Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book." },
   { q: "Is my conversation kept?", a: "Your conversation stays in this tab for 60 minutes, or until you reload the page. Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage." },
   { q: "What happens when I book a call?", a: "Booking opens the calendar and nothing else. No transcript travels with it." },
   { q: "Can Rose overstate a project?", a: "Rose keeps each project's delivery status: she never turns planned into done, or sandbox into production." },

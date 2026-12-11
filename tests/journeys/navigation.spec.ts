@@ -56,11 +56,12 @@ test("harness note: answering the trap reveals the three boxes", async ({ page }
   const peak = page.locator("[data-peak]");
   await peak.scrollIntoViewIfNeeded();
   await expect(peak.getByText("1 · The answer")).toHaveCount(0);
-  await peak.getByRole("button", { name: "Too high" }).click();
+  // The question since 6 Dec 2026 (028219e): which check would catch the defect on replay. The right answer is the second.
+  await peak.getByRole("button", { name: "Check the classification against the source" }).click();
   for (const label of ["1 · The answer", "2 · The graders", "3 · The code"]) {
     await expect(peak.getByText(label)).toBeVisible();
   }
-  await expect(peak.getByRole("status")).toContainText("Too high is correct. Lore said normal");
+  await expect(peak.getByRole("status")).toContainText("On replay the band-classification grader rejects the very same answer.");
   await expectNoHorizontalScroll(page);
 });
 

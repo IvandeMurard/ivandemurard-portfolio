@@ -11,7 +11,8 @@ import { scanSource } from "../../scripts/style-check";
 
 // Homepage v2 (5 Nov): the new hero, and Rose as the first of the selected projects.
 const HEADLINE = "From field problems to better services.";
-const INTRO = "I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor.";
+// Ivan's wording of 10 Dec 2026 (610425d). The page breaks the line between the two sentences.
+const INTRO = "I quickly understand an environment, identify the bottleneck, and build with AI the suitable solution to improve daily operations. Before that, I worked 5 years in SaaS, from customer success to product management and co-founded Sonor.";
 const SUBLINE = "Each project says what runs, what was tested and what is not proven yet.";
 const FRAGMENT = "Contextual assistant · knows the page you are reading · answers from the site's own text · voice in pilot";
 const LINE = "Rose answers questions about the page you are reading, from the site's own text. Next, she will locate passages, rephrase them and connect pages across the site. The case study shows how I built her and the decisions I made. Agents can read the same site through a public MCP endpoint and native Markdown.";
@@ -49,7 +50,7 @@ describe("Homepage hero", () => {
 
   it("says the new subline and keeps the kicker and the buttons", () => {
     page();
-    expect(screen.getByText(INTRO)).toBeTruthy();
+    expect(screen.getByText((_, el) => el?.tagName === "P" && el.innerHTML.replace(/<br\s*\/?>/g, " ").replace(/\s+/g, " ").trim() === INTRO)).toBeTruthy();
     expect(screen.getByText(SUBLINE)).toBeTruthy();
     expect(screen.queryByText(/Since 2025, I design, build and evaluate/)).toBeNull();
     expect(screen.getByText("AI Deployment, Product & Customer Success · Paris")).toBeTruthy();
@@ -117,7 +118,7 @@ describe("Status and project entries", () => {
   it("adds a rose status: signal go, word 'Live, voice in pilot'", () => {
     expect(STATUSES.rose.signal).toBe("go");
     expect(STATUSES.rose.word).toBe("Live, voice in pilot");
-    expect(STATUSES.rose.note).toContain("Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book.");
+    expect(STATUSES.rose.note).toContain("Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book.");
   });
 
   it("adds PROJECTS.rose with the slug of the case study and the same status", () => {

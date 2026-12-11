@@ -2,16 +2,18 @@
 
 Status of this document: written on 21 Nov 2026, the day Listen was merged and published (PRs #76, #77, #78). It states what was verified and what was not. Product wording lives in `docs/rose-case-study-copy-v2.md`; this file is the operating manual. Every figure and rule below is read from the code, not from memory; where a fact is unverified it says so.
 
+**Answers read aloud: paused since 11 Dec 2026.** The Listen / Pause / Replay button under Rose's answers is hidden behind `LISTEN_ANSWERS_ENABLED = false` in `src/components/rose/listen/listenClient.ts`, read by `src/components/rose/RoseDock.tsx`. The code stays for the rework. Why: no answer was ever read through ElevenLabs (`rose_listen_usage` is empty, so the function never called it), the player opened full size over the conversation, and the visitor ended up hearing the device's robotic voice. `LISTEN_PINNED_PLAN` was never pinned (section 4). The page summaries, the starter question "Listen to a summary of this page", the `public/listen/` files and the `rose-listen` function are untouched. Before switching answers back on, see section 10.
+
 ## 1. What it is
 
 Rose reads aloud, in pilot:
 
 1. **Page summaries**: three recordings Ivan wrote and validated, served as static files (the Harness note, the AX note, the Rose case study).
-2. **Her own factual answers**, on demand, through the `rose-listen` function.
+2. **Her own factual answers**, on demand, through the `rose-listen` function. **Paused since 11 Dec 2026** (see the note above): no button is shown under answers.
 
 The written answer or the written summary is always on screen. The dock shows an audiogram: the spoken word in dark ink, the rest faded, a waveform that is also the progress bar, play / pause / back to the start, and a Read / Listen switch that keeps the position.
 
-Public status (`src/content/statuses.ts`): **"Live, voice in pilot"**, note "Rose is live. She answers in text and, in pilot, reads three page summaries and her factual answers aloud. She sends nothing when you book."
+Public status (`src/content/statuses.ts`): **"Live, voice in pilot"**, note "Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book." (since 11 Dec 2026; before, it also named her factual answers)
 
 ## 2. Where everything is
 
@@ -21,7 +23,7 @@ Public status (`src/content/statuses.ts`): **"Live, voice in pilot"**, note "Ros
 | Recordings and word timings | `public/listen/<slug>.mp3` and `.json` |
 | "Listen summary" block on a page | `src/components/listen/ListenSummaryBlock.tsx` |
 | The audiogram, the player hook, the browser-voice fallback | `src/components/rose/listen/` |
-| The dock (starter question, Listen button under answers, `rose:listen` event) | `src/components/rose/RoseDock.tsx` |
+| The dock (starter question, Listen button under answers, hidden while `LISTEN_ANSWERS_ENABLED` is false, `rose:listen` event) | `src/components/rose/RoseDock.tsx` |
 | The server function | `supabase/functions/rose-listen/index.ts` (wiring) and `supabase/functions/_shared/listen-handler.ts` (rules) |
 | ElevenLabs calls, model strategy, masking, cache key, purge | `supabase/functions/_shared/listen-core.ts` |
 | Measurement events | `supabase/functions/rose-event/index.ts`, `src/components/rose/roseEvents.ts` |
@@ -63,7 +65,7 @@ Without `ELEVENLABS_API_KEY`, answers fall back to the browser voice (503). The 
 
 ## 6. Data and privacy
 
-- The contract sentence (case study chapter 08 and `/privacy`): "Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files."
+- The contract sentence (case study chapter 08 and the first paragraph of Listen on `/privacy`), since 11 Dec 2026: "For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files." Before the pause it was: "Listen sends Rose's answer, with contact details masked, to ElevenLabs, which keeps it under its standard retention. Page summaries are recorded once and served as files." `/privacy` keeps that sentence in its second paragraph, introduced by "When answers are read aloud".
 - `/privacy` also says: only the answer text is sent; the masked text and its audio are kept about 90 days, then deleted, in a private store of the site; events record only that a reading started or ended and its source; the browser voice belongs to the browser.
 - Events in `rose_events`: `listen` and `listen_complete`, with `listen_source` = `summary` or `answer`, plus page and session. No content (`rose-event` rejects any content on these kinds).
 - Table `rose_listen_usage`: session id, time, characters, cached or not. No text. Service role only (RLS on, no policy). Purged after 7 days by pg_cron.
@@ -101,7 +103,7 @@ Why Lovable does the deploy: functions, migrations and the MCP bundle go through
 ## 8. Known limits
 
 - **The register is not signed.** `rose_register` sits beside the signature but is not covered by it, so a visitor can relabel a light answer as factual and have it read. No extra cost (the answer is genuine, same session, under an hour), but "factual only" is not tamper-proof. Fixing it means signing the register, which invalidates conversations in progress.
-- **The status is a claim about the pilot.** "Voice in pilot" is true for the summaries now. For answers, the key is in place (see section 5) but no answer has been read through the function yet, so that half is built and deployed, not yet seen working.
+- **The status is a claim about the pilot.** "Voice in pilot" is true for the summaries. Answers read aloud are paused since 11 Dec 2026: no answer was ever read through the function (`rose_listen_usage` empty), so that half is built and deployed, never seen working, and now hidden.
 - **The rule "no style exception" is not met today.** `docs/style-allowlist.json` holds two entries, both for the word "quietly" (a mood word in the style linter) in the validated AX summary: one for `src/content/listenSummaries.ts`, one for `public/one-text-three-readers.md`, which prints the same text. The recorded AX take says that word, so the text cannot change without a new recording. The first was chosen by Ivan in the PR #77 session, the second in the PR #78 session, each as a stop-gap. They are exceptions to Ivan's rule, not a settled state: they go, and the sentence becomes "Agents asking for the list of projects were handed the homepage instead.", as soon as the new AX take is dropped (`public/listen/one-text-three-readers.mp3` and `.json`). Until then the style baseline holds at 581 only because of them.
 - The browser voice (fallback) is the browser's: on some browsers it may use a cloud voice under that vendor's terms.
 - Chapter anchors: the case study shows 07 to 11 for chapters whose ids stay `#ch-06` to `#ch-10`; the sixth decision is `#ch-voice`.
@@ -135,12 +137,23 @@ A row with `chars > 0` and `cached = false` means ElevenLabs was called. No row 
 
 ### Switching it off
 
+- **Hide the button under answers, keep summaries** (in place since 11 Dec 2026): `LISTEN_ANSWERS_ENABLED = false` in `src/components/rose/listen/listenClient.ts`. Nothing calls `rose-listen` from the dock while it is false.
 - **Stop spending, keep summaries**: delete the secret `LISTEN_DAILY_CHAR_CAP` (or set it to 0): new answers get 429 and the browser voice.
 - **Stop all voice from answers**: delete `ELEVENLABS_API_KEY`.
 - **Pause Rose entirely**: `ROSE_STATUS` in `src/content/roseStatus.ts` (the paused notice replaces the dock, and Listen with it).
 - **Remove Listen from the site**: revert the merge commits `62a546d` (#78), `941a9d2` (#77) and the merge of #76 (`36f0cac`), ask Lovable to regenerate the MCP bundle and redeploy `rose-chat`, `rose-event` and `rose-listen`, then publish. The database objects can stay: they are inert without the function.
 
-## 10. Tests that guard it
+## 10. Before switching answers back on
+
+Ivan's three criteria, 11 Dec 2026. `LISTEN_ANSWERS_ENABLED` goes back to `true` only when all three hold. The button stays hidden as long as Rose's ElevenLabs voice is not configured to read every factual answer with the quality these criteria describe; whether `ELEVENLABS_API_KEY` is set is not checked by the dock, so the flag is the only switch.
+
+1. **The right voice.** Always Rose's voice. No fallback to the device's voice for answers: if Rose's voice is not available, the button withdraws with a discreet line. Ivan's rule (11 Dec 2026): for answers, no voice at all is better than the system voice. The page summaries keep their browser-voice fallback for now; this rule does not change them.
+2. **The right impression.** A compact reading inside the answer's bubble, without taking the conversation's place, in the design of board R.
+3. **A fast start.** Sound starts less than one second after the click (audio prepared as soon as the answer ends, by streaming or with a fast model). Otherwise, no button.
+
+Before switching back on: one successful reading end to end on the live site (section 9, a `rose_listen_usage` row with `chars > 0` and `cached = false`), and `LISTEN_PINNED_PLAN` pinned in `listen-core.ts` to the plan that worked. Then update the texts this pause changed: the status note in `statuses.ts`, the case study (Today, the FAQ "What can Rose do today?", decision 06 with its trade-off, the Data contract), `docs/rose-case-study-copy-v2.md`, `/privacy`, `roseHistory.ts`, the "Recorded summaries" line in `rose-context.ts`, and regenerate the mirrors and the Rose history.
+
+## 11. Tests that guard it
 
 `src/test/roseListenCore.test.ts` (text, masking, timings, cache key, model strategy), `roseListenHandler.test.ts` (403, caps, cache, masking, background purge), `roseListenPlayer.test.tsx` (audiogram, reduced motion, keyboard, Read / Listen, browser voice, dock), `roseListenContrast.test.ts` (Day and Dusk), `roseListenMeasurement.test.ts` (events, migrations, no key in files), `listenSummarySurfaces.test.tsx` (every summary word for word on its page, mirror, `llms-full.txt` and MCP; tags never shown; Rose knows the pages), and the existing `roseHistorySignature.test.ts` (no signature key in any tracked file).
 

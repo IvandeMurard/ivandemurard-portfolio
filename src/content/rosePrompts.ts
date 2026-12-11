@@ -254,7 +254,7 @@ export const DEFAULT_PROMPTS = [...HOME, BOOK_CALL];
 const TC = (label: string, message: string): RosePrompt => p(label, `On Tacet: ${message}`, "product");
 SECTION_PROMPTS["/tacet"] = {
   "overview-heading": [
-    TC("Why a headless twin, not a dashboard?", "why build a headless engine instead of another dashboard?"),
+    TC("Why a headless twin instead of a dashboard?", "why build a headless engine instead of another dashboard?"),
     TC("What does Tacet anticipate?", "what street conditions does Tacet anticipate?"),
   ],
   "problem-heading": [
@@ -286,7 +286,7 @@ SECTION_PROMPTS["/anima"] = {
     AN("Can memory exist without surveillance?", "how does Anima remember what a guest said without building an invasive profiling file?"),
   ],
   lineage: [
-    AN("Why a memory node, not a CRM?", "why build a guest memory node instead of another CRM?"),
+    AN("Why a memory node instead of a CRM?", "why build a guest memory node instead of another CRM?"),
     AN("Where does Anima come from?", "what ideas and earlier work does Anima build on?"),
   ],
   "memory-layers": [
