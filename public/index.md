@@ -4,7 +4,7 @@ AI Deployment, Product & Customer Success · Paris
 
 ## From field problems to better services.
 
-I design and test AI services to improve how operations really work. Before that, I worked in IT projects, SaaS and customer success, and co-founded Sonor.
+I quickly understand an environment, identify the bottleneck, and build with AI the suitable solution to improve daily operations. Before that, I worked 5 years in SaaS, from customer success to product management and co-founded Sonor.
 
 Each project says what runs, what was tested and what is not proven yet.
 

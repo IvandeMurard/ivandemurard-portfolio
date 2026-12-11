@@ -1,4 +1,5 @@
 import { dockInput, expect, moodToggle, record, test } from "./helpers";
+import { ROSE_WELCOME } from "../../src/content/roseWelcome";
 
 // Rose's welcome (scripted, once per session) and the header record.
 
@@ -17,7 +18,8 @@ test("Rose's welcome: dim, then record, then stop, all from the welcome, which s
   await expect(w).toBeVisible();
   await w.getByRole("button", { name: "Put on a record" }).click();
   await expect(record(page)).toHaveAttribute("aria-checked", "true");
-  await expect(w).toContainText("Now playing: Odetta, ATCQ Tribute.");
+  // The first record since 11 Dec 2026 (8ffe0fc); read from the welcome copy, as src/test/roseWelcome.test.tsx does.
+  await expect(w).toContainText(ROSE_WELCOME.playing);
   await w.getByRole("button", { name: "Stop the record" }).click();
   await expect(record(page)).toHaveAttribute("aria-checked", "false");
   await expect(w).toBeVisible();
