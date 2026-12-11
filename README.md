@@ -12,3 +12,7 @@ Portfolio of Ivan de Murard. Human pages, Markdown mirrors, llms files and a pub
 ## Agent entry point
 
 `/agents` (and `/agents.md`) documents the MCP endpoint, its tools, the files and the guarantees.
+
+## Feedback form
+
+The footer's feedback form sends to Formspree from ivandemurard.com only; elsewhere the send is simulated. Behaviour, payload and the two Formspree settings to make: `docs/feedback-form.md`.

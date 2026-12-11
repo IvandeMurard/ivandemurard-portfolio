@@ -83,6 +83,8 @@ async def capture():
         # A snapshot is the version without JavaScript: a question that waits for an answer (the harness note's peak) is
         # captured as text with its answers visible.
         await context.add_init_script("window.__prerender = true;")
+        # The capture never posts the feedback form; a request to Formspree would be aborted, never sent.
+        await context.route(re.compile(r"^https?://([^/]*\.)?formspree\.io/"), lambda route: route.abort())
         page = await context.new_page()
         for path in paths:
             url = f"http://127.0.0.1:{PORT}{path}"

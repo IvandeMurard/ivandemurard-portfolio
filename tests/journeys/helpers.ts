@@ -3,17 +3,56 @@ import { test as base, expect, type Locator, type Page } from "@playwright/test"
 /** Requests to the backend (Rose's chat and event log): the journeys never call a model or log an event. */
 const BACKEND = /supabase\.co|\/functions\/v1\//;
 
-export const test = base.extend<{ backendCalls: string[] }>({
+/** Formspree, where the footer's feedback form posts. No journey may ever reach it: a test once sent a real message. */
+export const FORMSPREE = /(^|\.)formspree\.io$/;
+const isFormspree = (url: string) => {
+  try {
+    return FORMSPREE.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+
+/** A request to Formspree that the journeys intercepted: its URL and its parsed JSON body. It never left the machine. */
+export type FormspreeCall = { url: string; method: string; body: unknown };
+
+export const test = base.extend<{ backendCalls: string[]; formspreeCalls: FormspreeCall[] }>({
   backendCalls: async ({}, use) => {
     await use([]);
   },
-  // Every test starts on a page with the backend blocked; the calls that were attempted are listed in backendCalls.
-  page: async ({ page, backendCalls }, use) => {
-    await page.route(BACKEND, (route) => {
+  formspreeCalls: async ({}, use) => {
+    await use([]);
+  },
+  // Service workers could fetch around page.route: the journeys block them.
+  serviceWorkers: "block",
+  // Every test starts with the backend and Formspree intercepted at the context level (every page and popup).
+  // Backend calls are listed in backendCalls; Formspree requests are answered locally and listed with their payload in
+  // formspreeCalls. After the test, any Formspree request the browser started that the route did not catch fails it.
+  page: async ({ page, backendCalls, formspreeCalls }, use) => {
+    const context = page.context();
+    const seen: string[] = [];
+    context.on("request", (req) => {
+      if (isFormspree(req.url())) seen.push(req.url());
+    });
+    await context.route(BACKEND, (route) => {
       backendCalls.push(route.request().url());
       return route.fulfill({ status: 204, body: "" });
     });
+    await context.route((url) => isFormspree(url.href), (route) => {
+      const req = route.request();
+      let body: unknown = req.postData();
+      try {
+        body = req.postDataJSON();
+      } catch {
+        // not JSON: keep the raw text
+      }
+      formspreeCalls.push({ url: req.url(), method: req.method(), body });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+    });
     await use(page);
+    expect(seen.length, `Formspree requests seen by the browser but not intercepted: ${seen.join(", ")}`).toBe(
+      formspreeCalls.length,
+    );
   },
 });
 export { expect };
@@ -45,3 +84,28 @@ export const expectNoHorizontalScroll = async (page: Page) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
 };
+
+/** Opens the feedback dialog from the footer's link. */
+export const openFeedback = async (page: Page) => {
+  const link = page.getByRole("button", { name: "Help improve the portfolio, leave a feedback" });
+  await scrollClearOfDock(link);
+  await link.click();
+  await expect(page.getByRole("dialog", { name: "Help improve the portfolio" })).toBeVisible();
+};
+
+/** Payloads the form logged instead of sending (the simulated send off production). */
+export const simulatedPayloads = (page: Page): Record<string, unknown>[] => {
+  const found: Record<string, unknown>[] = [];
+  page.on("console", async (msg) => {
+    if (!msg.text().includes("[feedback] simulated send")) return;
+    const args = msg.args();
+    if (args.length > 1) found.push((await args[1].jsonValue()) as Record<string, unknown>);
+  });
+  return found;
+};
+
+/** Everything the form adds to a message, with the names of the fields it keeps from before. */
+export const FEEDBACK_FIELDS = [
+  "message", "page", "lang", "theme", "ua", "_human_check",
+  "env", "site_version", "webdriver", "time_to_submit_ms", "interacted", "referrer_host", "client_kind",
+];

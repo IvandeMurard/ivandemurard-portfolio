@@ -5,6 +5,7 @@ import { SOCIAL_LINKS } from "@/content/site";
 import { useTrackClick } from "@/hooks/useTrackClick";
 import { PressMark } from "./PressMark";
 import { externalName } from "@/components/ui/ExternalMark";
+import { FeedbackLink } from "@/components/feedback/FeedbackDialog";
 
 
 const ICON_LINKS = [
@@ -57,6 +58,7 @@ export const Footer = () => {
                 Privacy
               </Link>
             </p>
+            <FeedbackLink className="font-body text-meta text-on-surface-variant underline decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary" />
           </div>
           <div className="flex items-center gap-8">
             {ICON_LINKS.map(({ label, href, Icon, external, kind }) => (
