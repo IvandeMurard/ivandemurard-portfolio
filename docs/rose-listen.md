@@ -145,7 +145,7 @@ A row with `chars > 0` and `cached = false` means ElevenLabs was called. No row 
 
 ## 10. Before switching answers back on
 
-Ivan's three criteria, 11 Dec 2026. `LISTEN_ANSWERS_ENABLED` goes back to `true` only when all three hold.
+Ivan's three criteria, 11 Dec 2026. `LISTEN_ANSWERS_ENABLED` goes back to `true` only when all three hold. The button stays hidden as long as Rose's ElevenLabs voice is not configured to read every factual answer with the quality these criteria describe; whether `ELEVENLABS_API_KEY` is set is not checked by the dock, so the flag is the only switch.
 
 1. **The right voice.** Always Rose's voice. No fallback to the device's voice for answers: if Rose's voice is not available, the button withdraws with a discreet line. Ivan's rule (11 Dec 2026): for answers, no voice at all is better than the system voice. The page summaries keep their browser-voice fallback for now; this rule does not change them.
 2. **The right impression.** A compact reading inside the answer's bubble, without taking the conversation's place, in the design of board R.
