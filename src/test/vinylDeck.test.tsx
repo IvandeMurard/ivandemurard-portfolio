@@ -208,14 +208,17 @@ describe("The header record and the popover", () => {
     expect(phone.className).toContain("w-11");
   });
 
-  it("the header button renders no image; the popover names the track and the sleeve as text, and the deck shows the sleeve", async () => {
+  it("the header button renders no image; the popover names the track with 33⅓ rpm and shows the sleeve on the deck", async () => {
     await mount();
     expect(screen.getByRole("switch").querySelector("image")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Open turntable controls" }));
     await act(async () => { await Promise.resolve(); });
     const body = document.body.textContent!;
     expect(body).toContain("Dinner Party · If It Ain't Broke");
-    expect(body).toContain("Sleeve: Whatchu Bringing?, feat. Phoelix");
+    expect(body).toContain("33⅓ rpm");
+    expect(body).not.toContain("Sleeve:");
+    expect(body).not.toContain("analog pitch");
+    expect(body).not.toContain("Four heavyweights");
     const texts = [...document.querySelectorAll("p")].filter((p) => p.textContent === "Dinner Party · If It Ain't Broke");
     expect(texts).toHaveLength(1);
     expect(document.querySelectorAll("svg text")).toHaveLength(0);

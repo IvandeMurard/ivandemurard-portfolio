@@ -41,7 +41,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
           <div className="mb-3 flex items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">{record.title}</p>
-              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? record.caption}</p>
+              {heldCaption && <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption}</p>}
             </div>
             <button
               type="button"
@@ -114,9 +114,8 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
             <span className="font-mono text-meta tabular-nums text-on-surface w-8 text-right">{Math.round(volume * 100)}</span>
           </label>
 
-          {record.liner && <p className="mt-3 font-serif text-meta text-on-surface-variant" data-liner-note>{record.liner}</p>}
-          <p className="mt-3 font-mono text-kicker uppercase tracking-[0.14em] text-on-surface-variant">
-            33⅓ rpm · analog pitch, speed and key move together
+          <p className="mt-3 text-center font-mono text-kicker uppercase tracking-[0.18em] text-on-surface-variant">
+            33⅓ rpm
           </p>
         </>
   );
@@ -159,7 +158,7 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
           <div className="mb-3 flex items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-kicker uppercase tracking-[0.14em] text-on-surface">{record.title}</p>
-              <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption ?? record.caption}</p>
+              {heldCaption && <p className="font-mono text-meta text-on-surface-variant" data-ambience-caption>{heldCaption}</p>}
             </div>
             <button
               type="button"
@@ -228,7 +227,9 @@ export const AmbienceControl = ({ size = "md" }: { size?: "sm" | "md" }) => {
               </div>
             </div>
           </div>
-          {record.liner && <p className="mt-3 font-serif text-meta text-on-surface-variant" data-liner-note>{record.liner}</p>}
+          <p className="mt-3 text-center font-mono text-kicker uppercase tracking-[0.18em] text-on-surface-variant">
+            33⅓ rpm
+          </p>
           </DrawerContent>
         </Drawer>
       ) : (
