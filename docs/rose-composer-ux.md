@@ -57,3 +57,21 @@ Kept as is: the resting bar's shape (it is already a field), the chips, the head
 Measured at 13 px in Chromium: "Questions are stored for 90 days · Privacy · Page notes: on" needs 353 px; the line had 246 px at 320 px wide, 301 px at 375, 316 px at 390 (iPhone 13). The text before "Privacy" is the official short form (`src/content/roseDataContract.ts`) and 13 px is the floor.
 
 Decided by Ivan, 11 Dec 2026: a shorter label on phones. Below `md`, the button reads "Notes: on"; "Page" stays for screen readers, so the accessible name is "Page notes: on" everywhere and contains the visible label. The side padding goes from 20 to 16 px on phones. Result, measured: one line from 390 px wide (iPhone 13 and up); two lines at 375 and 320 px. From `md` up, unchanged.
+
+## 7. R6 and R7, built (11 Dec 2026)
+
+- **R7, mobile:** on a touch screen the open field's placeholder reads "Ask, or use your keyboard's mic". No microphone button on phones.
+- **R6, computer:** a microphone and a FR / EN switch in the well, left of send, in `src/components/rose/useDictation.ts`. **On-device only** (`processLocally`): the button shows only where the browser offers on-device recognition (Chrome 139 and later); there is no cloud fallback, so the site never sends or receives audio. Safari and Firefox show no button. Whether the language is available is asked on the first click, not on every opening: in this session's headless Chromium that check crashed the tab, so a visitor who never dictates never runs it. While listening: final words in ink, words still being recognised faded, real time; screen readers hear final words only; Escape or a second click stops; the record is lowered, then restored; send is disabled; nothing is sent by itself.
+- `/privacy` has a Dictation section; `ROSE_CAPABILITIES` and Rose's context say what dictation does. The new context reaches the live Rose only with a `rose-chat` redeploy.
+- Not verified: real recognition on a real Chrome or Edge (CI and this session cannot run it). That is the first thing the device tests check.
+
+## 8. On a computer, the resting dock is the composer (12 Dec 2026)
+
+Ivan's observation after #96: the well showed on phones but not on a computer, because the resting bar stayed a one-line bar and the well only appeared once the dock was open. His reference: userose.ai, where the resting dock already is the composer, with suggestions that follow the section being read. Taken from it: the composer at rest, the chapter's starters, an arrow on each, a "–" to minimise. Not taken: the sparkle, the blue, dropping the legal line.
+
+- **Where:** a computer only (`min-width: 768px`, `hover: hover`, `pointer: fine`). Phones keep the one-line bar and the tap that opens the full dock (#95).
+- **What:** the two starters of the chapter being read (or of the page), each ending with →; the field in its well, with the compass (opens the dock), the microphone and send; the legal line. "Book a call" and the Listen starter stay in the open dock, so the composer keeps to one row of starters on most pages. The FR / EN switch and the Ctrl+K hint also stay with the open dock and the minimised bar.
+- **Minimise:** "–" folds it to the one-line bar for this tab (sessionStorage `rose_minimised`); focus goes to the restore button ("Show Rose's suggestions", ⌃). Minimised, the bar does not show starters on focus. Restore brings the composer back with focus in the field.
+- **Continuity:** opening the dock (Ctrl+K, the compass, a starter, Enter) keeps the same field, its text and its focus; folding the dock returns to the composer.
+- **Height, measured at 1440 px:** 144 px with one row of starters, 184 px with two (long starters), against 78 px for the bar. The page reserves the measured height under its last line, as before.
+- **Not done here:** starters for the Field Notes, /architecture and /cv chapters (steps 3 and 4), and the case tints on the dock (step 5).

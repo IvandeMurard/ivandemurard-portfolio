@@ -47,6 +47,14 @@ const Privacy = () => (
         and its own terms apply.
       </P>
 
+      <H2 id="dictation">Dictation</H2>
+      <P>
+        On a computer, Rose shows a microphone only where your browser can recognise speech on your device, and asks it
+        to do so there. The site never receives your voice: it receives only the text you choose to send, which is
+        then handled like a typed question. Your browser asks for microphone access the first time, and may download
+        its speech model once. On a phone, dictation is your keyboard's own, and its terms apply.
+      </P>
+
       <H2 id="events">Interaction records</H2>
       <P>
         The site records interaction events: that Rose was opened, which suggestion was chosen, the questions you
