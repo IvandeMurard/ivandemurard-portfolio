@@ -71,7 +71,13 @@ const headingText = (h: HTMLElement): string => {
   return (c.textContent ?? "").replace(/\s+/g, " ").trim();
 };
 
-/** The h2[id] closest above the upper third of the viewport. */
+/**
+ * The section closest above the upper third of the viewport: an h2[id], or a step inside one that a figure marks
+ * with data-rose-section (its id) and data-rose-heading (its name). A data-rose-section-end marker, after the
+ * figure, hands the section back to the h2 it sits in. Read on every pick: a figure may swap its markup after load.
+ */
+const SECTION_SELECTOR = "main h2[id], main [data-rose-section], main [data-rose-section-end]";
+
 const useSectionInView = (pathname: string, onChange?: (id: string | null) => void): React.MutableRefObject<Section> => {
   const ref = useRef<Section>(null);
   const cb = useRef(onChange);
@@ -81,22 +87,23 @@ const useSectionInView = (pathname: string, onChange?: (id: string | null) => vo
     cb.current?.(null);
     const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>("main h2[id]"));
     if (!headings.length) return;
-    const visible = new Map<Element, boolean>();
     const pick = () => {
       const line = window.innerHeight / 3;
-      let current: HTMLHeadingElement | null = null;
-      for (const h of headings) {
-        if (h.getBoundingClientRect().top <= line) current = h;
+      let current: Section = null;
+      let h2: Section = null;
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>(SECTION_SELECTOR))) {
+        const isH2 = el.tagName === "H2";
+        const step = !isH2 && el.dataset.roseSection ? el : null;
+        if (isH2) h2 = { id: el.id, heading: headingText(el).slice(0, 120) };
+        if (el.getBoundingClientRect().top > line) continue;
+        if (isH2) current = h2;
+        else if (step) current = { id: step.dataset.roseSection!, heading: (step.dataset.roseHeading ?? "").slice(0, 120) };
+        else current = h2;
       }
-      ref.current = current
-        ? { id: current.id, heading: headingText(current).slice(0, 120) }
-        : null;
+      ref.current = current;
       cb.current?.(ref.current?.id ?? null);
     };
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => visible.set(e.target, e.isIntersecting));
-      pick();
-    }, { rootMargin: "0px 0px -66% 0px" });
+    const io = new IntersectionObserver(() => pick(), { rootMargin: "0px 0px -66% 0px" });
     headings.forEach((h) => io.observe(h));
     window.addEventListener("scroll", pick, { passive: true });
     pick();
