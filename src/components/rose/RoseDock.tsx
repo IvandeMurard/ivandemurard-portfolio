@@ -687,7 +687,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 onClick={fold}
                 aria-label="Minimise Rose and keep the conversation"
                 title="Minimise Rose and keep the conversation"
-                className="h-11 w-11 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                // Phones: hidden. There × does the same (the conversation and the draft stay) and the handle folds on a swipe;
+                // its room lets "Ivan's contextual agent" hold on one line from 390 px (docs/rose-composer-ux.md, section 9).
+                className="h-11 w-11 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface max-md:hidden"
               >
                 <Icon name="expand_more" className="text-lg" />
               </Button>

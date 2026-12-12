@@ -88,3 +88,5 @@ From userose.ai's menu (New conversation, Copy transcript) and its persistent "B
 ## 10. On the list: the open dock as a side panel
 
 On screens of 1280 px and more, the open conversation as a full-height panel on the right, so the page Rose cites stays readable beside it. To weigh before building: the right-hand rails of the case pages, the page's bottom reserve, focus and the Listen player. Worth it if conversations are often long (questions per session in Rose's events).
+
+Header on phones (decided by Ivan, 12 Dec 2026): with a conversation and its menu, "Ivan's contextual agent" needs 203 px and had 168 at 390 px. The "⌄" button is hidden below `md`: on a phone "×" does the same (it folds the dock, the conversation and the draft stay) and the handle folds on a swipe. Result: one line from 390 px wide, two at 375 and 320 px. From `md` up, unchanged.
