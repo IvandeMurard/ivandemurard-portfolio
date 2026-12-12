@@ -616,7 +616,7 @@ const ConceptD = ({ reduced }: { reduced: boolean }) => {
 export const RoseCasePage = () => {
   const reduced = useReducedMotion();
   return (
-    <SiteLayout showFooter={false}>
+    <SiteLayout>
       <Seo title="Rose, a portfolio you can question" description={HERO_SEO_DESCRIPTION} type="article" path="/rose" />
       {/* The lab banner used to clear the fixed header (mt-20); without it the page clears it itself. */}
       <div className="pt-10">

@@ -127,6 +127,8 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 
 - **The transcript, readable and following the voice.** Open, the transcript is set in the sans at 15 px (the site's reading serif had taken it over), in short paragraphs, with **Hide** at the top right of its header, next to "Listen summary" (Ivan, 12 Dec 2026). Rose's text is one block in the source: it is broken on screen before the sentences listed in `src/content/listenParagraphs.ts`, so the validated text, its hash, the audio, the mirrors and MCP stay word for word the same. While the voice reads, the paragraph being read stays in full ink and the others soften; each paragraph's start time sits in the margin, from the recorded take's word timings, and a click on the time or the paragraph plays from there.
 
+- **The end of /rose: Contact, then the footer.** The Ask Rose block before Contact is gone, the passage into Contact is shorter, and /rose has the site footer like every other page (Ivan, 12 Dec 2026). Every surface of the data contract (FAQ, Trust, /privacy, Rose's own knowledge, the copy decks) now says "Emails, phone numbers and addresses are masked before storage." (Ivan, 12 Dec 2026); card numbers and IBANs are still masked by the code, the copy just no longer lists them.
+
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 
 The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.
