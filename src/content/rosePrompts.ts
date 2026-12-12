@@ -612,3 +612,24 @@ SECTION_PROMPTS["/cv"] = {
     CVQ("How are the AI skills used?", "how are the AI skills listed here used in the projects on this site?"),
   ],
 };
+
+/** About page (/atrium): the three steps and how Ivan works. The closing line keeps the page's top starters. */
+const AB = (label: string, message: string): RosePrompt => p(label, `On the About page: ${message}`, "product");
+SECTION_PROMPTS["/atrium"] = {
+  "operations-heading": [
+    AB("Why start from how work is done?", "why start from how work is actually done?"),
+    AB("How do these roles connect?", "how do the front-of-house, customer success and billing roles connect to the AI projects?"),
+  ],
+  "products-heading": [
+    AB("Why did Sonor stop?", "why did Sonor stop in 2022?"),
+    AB("What did DomusVi involve?", "what did the DomusVi migration and integration project involve?"),
+  ],
+  "ai-services-heading": [
+    AB("Why one recommendation a day?", "why does Aetherix give one covers and staffing recommendation a day?"),
+    AB("What is still missing for a pilot?", "what is still missing before Aetherix can run a pilot in a hotel?"),
+  ],
+  "how-i-work-heading": [
+    AB("Which number should a product move?", "which number should a product move, and how is it chosen?"),
+    AB("How does automation give time back?", "how should automation give time back to people?"),
+  ],
+};

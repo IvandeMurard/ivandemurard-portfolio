@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
 import { ARCHITECTURE_SECTIONS, CV_SECTIONS } from "@/content/pageSections";
@@ -31,6 +32,13 @@ describe("Rose starters, site-wide", () => {
   it("give every case page its own top-of-page starters", () => {
     const tops = ["/aetherix", "/sonor", "/tacet", "/compass", "/anima", "/lore", "/architecture", "/rose"].map((r) => JSON.stringify(getRosePrompts(r)));
     expect(new Set(tops).size).toBe(tops.length);
+  });
+  it("key the About page starters to its headings, two each", () => {
+    const src = readFileSync("src/pages/Atrium.tsx", "utf8");
+    for (const [id, list] of Object.entries(SECTION_PROMPTS["/atrium"])) {
+      expect(src, id).toContain(`"${id}"`);
+      expect(list).toHaveLength(2);
+    }
   });
   it("key the architecture and CV starters to real sections, two each", () => {
     for (const [route, sections] of [["/architecture", ARCHITECTURE_SECTIONS], ["/cv", CV_SECTIONS]] as const) {
