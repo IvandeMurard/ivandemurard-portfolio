@@ -2905,7 +2905,7 @@ Two absents out of five, and both belong to arm B. Not a coincidence: it is the 
 
 ## 4. The reliability pyramid
 
-**SEC. 4** Each evaluation layer assumes the one below it, and the base is a blocking prerequisite. Concrete case: Select a layer in the figure to see what it measures, which product has it, and what signal it emits.
+**SEC. 4** Each evaluation layer assumes the one below it, and the base is a blocking prerequisite. Concrete case: Each layer of the figure shows what it measures, which product has it, and what signal it emits.
 
 Without a case set and without failure definitions, nothing above the base can be measured.
 
