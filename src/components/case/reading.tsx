@@ -55,12 +55,12 @@ export const useActiveChapter = (root: RefObject<HTMLElement>) => {
 
 export type RailChapter = { id: string; toc: string };
 
-const TocList = ({ chapters, active, onPick }: { chapters: readonly RailChapter[]; active: number; onPick?: () => void }) => (
-  <ol className="list-none space-y-1 p-0">
+const TocList = ({ chapters, active, onPick, dense = false }: { chapters: readonly RailChapter[]; active: number; onPick?: () => void; dense?: boolean }) => (
+  <ol className={cn("list-none p-0", dense ? "space-y-0" : "space-y-1")}>
     {chapters.map((c, i) => (
       <li key={c.id}>
         <a href={`#${c.id}`} onClick={onPick} aria-current={i === active ? "location" : undefined}
-          className={cn("block border-l-2 py-1 pl-3 font-label text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary",
+          className={cn("block border-l-2 pl-3 font-label text-xs", dense ? "py-[3px]" : "py-1", "transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary",
             i === active ? "border-secondary text-primary" : "border-transparent text-on-surface-variant hover:text-primary")}>
           {c.toc}
         </a>
@@ -95,14 +95,14 @@ export const ChapterRail = ({ chapters, active, reduced, listenSlug, legend, cla
   const needleTurn = Math.max(0, active) * (300 / Math.max(1, chapters.length - 1));
   return (
     // Held in the window, it scrolls on its own when the list and the legend are taller than the window (a laptop).
-    <aside className={cn("hidden self-start lg:sticky lg:top-28 lg:block lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto lg:pb-4 lg:pl-1", className)}>
+    <aside className={cn("hidden self-start lg:sticky lg:top-28 lg:block rail-scroll lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto lg:pb-4 lg:pl-1", className)}>
       <p className={cn("flex items-center gap-2.5", LABEL, "text-on-surface-variant")}>
         <CompassRose heading={needleTurn} reduced={reduced} className="h-8 w-8 shrink-0 text-secondary" />
         On this page
       </p>
       {listenSlug ? <ListenTocLine slug={listenSlug} className="mt-3 -mb-1" /> : null}
-      <nav aria-label="On this page" className="mt-3"><TocList chapters={chapters} active={active} /></nav>
-      {legend ? <LegendKey legend={legend} className="mt-8" /> : null}
+      <nav aria-label="On this page" className="mt-3"><TocList chapters={chapters} active={active} dense /></nav>
+      {legend ? <LegendKey legend={legend} className="mt-6" /> : null}
     </aside>
   );
 };

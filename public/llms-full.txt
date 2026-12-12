@@ -337,9 +337,9 @@ Case study · Rose
 
 Status: Live, voice in pilot
 
-Last updated 2026-12-11.
+Last updated 2026-12-12.
 
-Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.
+How I designed her, the six decisions that changed her, and what I still need to learn.
 
 ## How to read this case study
 
