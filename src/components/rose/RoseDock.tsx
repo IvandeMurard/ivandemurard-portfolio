@@ -109,6 +109,25 @@ const useSectionInView = (pathname: string, onChange?: (id: string | null) => vo
 };
 
 /** The paused notice: shown when Rose is paused, and when the provider refuses for quota or credits. */
+// On a phone the dock offers the chapter's starters once the reader stops scrolling (READER_STILL_MS), and folds them
+// away as soon as the page moves again (docs/rose-composer-ux.md, section 14).
+const READER_STILL_MS = 1200;
+const useReaderStill = (enabled: boolean): boolean => {
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    if (!enabled) { setStill(false); return; }
+    let timer = window.setTimeout(() => setStill(true), READER_STILL_MS);
+    const onScroll = () => {
+      setStill(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setStill(true), READER_STILL_MS);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+  }, [enabled]);
+  return still;
+};
+
 const RosePausedNotice = () => (
   <>
     <p>{ROSE_PAUSED.text}</p>
@@ -202,7 +221,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const sectionRef = useSectionInView(pathname, setActiveSectionId);
   const isHome = pathname === "/";
   const restingHeading = activeSectionId && SECTION_PROMPTS[pathname]?.[activeSectionId] ? sectionRef.current?.heading : null;
-  const restingPlaceholder = restingHeading ? `Ask Rose about ${restingHeading.replace(/[.\s]+$/, "")}` : "Ask Rose anything";
+  // A phone's field is narrow: "Ask about …" leaves room for the chapter's name before the ellipsis.
+  const restingPlaceholder = restingHeading ? `${isTouch ? "Ask about" : "Ask Rose about"} ${restingHeading.replace(/[.\s]+$/, "")}` : "Ask Rose anything";
 
   // Listen: the page summary (pilot: the Harness note) and Rose's factual answers. The written answer stays shown.
   const summary = useMemo(() => listenSummaryFor(pathname), [pathname]);
@@ -585,7 +605,10 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // On the homepage the dock waits for the hero to scroll away, except while its welcome bar is shown.
   const hidden = !open && messages.length === 0 && !pastHero && !welcome.visible && !listenActive;
   // Minimised on a computer, the bar stays a bar: no starters on focus.
-  const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
+  // A phone at rest: the field in its well, and the chapter's two starters in one row while the reader is still.
+  const phoneRest = !open && !isDesktop && !paused && !miniView && !welcome.candidate;
+  const readerStill = useReaderStill(phoneRest && !hidden);
+  const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-rose-restore]")?.focus());
@@ -856,8 +879,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           ) : null}
 
           {showChips && !paused && !miniView ? (
-            <div className={cn("flex items-start gap-2 px-4", open ? "py-3" : "pt-3")}>
-              <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+            <div className={cn("flex items-start gap-2 px-4", open ? "py-3" : "pt-3", phoneRest && "rose-chips-in")}>
+              <div className={cn("flex min-w-0 flex-1 gap-2", phoneRest ? "rose-chip-row -mx-4 flex-nowrap overflow-x-auto px-4" : "flex-wrap")}>
               {/* The starter question of a page that has a validated summary. It opens the audiogram, it asks Rose nothing. */}
               {/* Not in the composer at rest: it keeps to the chapter's two starters (one row on most pages). */}
               {summary && L && !composer && L.current?.id !== `summary:${summary.slug}` ? (
@@ -873,7 +896,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 </button>
               ) : null}
               {/* The composer at rest offers the two starters of the chapter; the open dock adds "Book a call". */}
-              {(composer ? prompts.filter((chip) => !chip.booking).slice(0, 2) : prompts).map((chip) => (
+              {(composer || phoneRest ? prompts.filter((chip) => !chip.booking).slice(0, 2) : prompts).map((chip) => (
                 <button
                   key={chip.label}
                   type="button"
@@ -883,7 +906,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                   disabled={isLoading && !chip.booking}
                   aria-label={chip.booking ? undefined : chip.ariaLabel ?? chip.label}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-xs transition-colors hover:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-50",
+                    "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs transition-colors hover:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-50",
                     chip.booking
                       ? "border-secondary text-secondary bg-surface-container-lowest"
                       : "border-outline-variant bg-surface-container text-on-surface",
@@ -930,7 +953,14 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               onFree();
             }}
             // Open: the field sits in its own well (docs/rose-composer-ux.md, R1 to R5). At rest the bar itself is the field.
-            className={cn("flex gap-2", fieldOpen ? cn("rose-well mx-3 mb-2 items-end py-1.5 pl-2 pr-1.5", open ? "mt-3" : "mt-2.5") : "rose-bar h-[52px] items-center px-3 py-0 md:h-[48px]")}
+            // A phone at rest shows the same well, one line high: it reads as a field before anyone taps it.
+            className={cn("flex gap-2", fieldOpen ? cn("rose-well mx-3 mb-2 items-end py-1.5 pl-2 pr-1.5", open ? "mt-3" : "mt-2.5") : phoneRest ? "rose-well mx-3 mb-2 mt-2.5 h-[52px] items-center py-0 pl-1.5 pr-1.5" : "rose-bar h-[52px] items-center px-3 py-0 md:h-[48px]")}
+            // A click anywhere in the well, outside its buttons, puts the caret in the field.
+            onMouseDown={(e) => {
+              if ((e.target as HTMLElement).closest("button, textarea, input, a")) return;
+              const f = (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>("textarea, input[type=text]");
+              if (f) { e.preventDefault(); f.focus(); }
+            }}
           >
             {!open ? (
               <button

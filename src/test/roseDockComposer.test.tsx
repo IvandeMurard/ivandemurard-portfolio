@@ -77,10 +77,38 @@ describe("Rose dock: the composer at rest, on a computer", () => {
     expect(screen.getByText("Book a call")).toBeInTheDocument();
   });
 
-  it("a phone keeps the one-line bar, with no starters until focus", () => {
+  it("a click anywhere in the well, outside its buttons, puts the caret in the field", () => {
+    mount(true);
+    fireEvent.mouseDown(field().closest("form")!);
+    expect(document.activeElement).toBe(field());
+  });
+});
+
+// A phone has its own resting dock (docs/rose-composer-ux.md, section 14): the field in its well, one line high, and
+// the chapter's two starters in one row once the reader stops scrolling. Before Ivan's decision of 12 Dec 2026 a phone
+// kept a bare bar with no starters until focus; this block replaces that test.
+describe("Rose dock: at rest, on a phone", () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+  const chip = (s: (typeof starters)[number]) => screen.queryByRole("button", { name: s.ariaLabel ?? s.label });
+
+  it("shows the field in its well, one line, with no minimise button", () => {
     mount(false);
     expect(field().tagName).toBe("INPUT");
+    expect(field().closest("form")?.className).toContain("rose-well");
     expect(screen.queryByRole("button", { name: "Minimise Rose to the bar" })).toBeNull();
-    expect(screen.queryByRole("button", { name: starters[0].ariaLabel ?? starters[0].label })).toBeNull();
+  });
+
+  it("offers the two starters, in one row, once the reader is still, and folds them away when the page scrolls", () => {
+    mount(false);
+    expect(chip(starters[0])).toBeNull();
+    act(() => { vi.advanceTimersByTime(1300); });
+    for (const s of starters.slice(0, 2)) expect(chip(s)).toBeInTheDocument();
+    expect(chip(starters[0])?.parentElement?.className).toContain("flex-nowrap");
+    expect(screen.queryByText("Book a call")).toBeNull();
+    act(() => { window.dispatchEvent(new Event("scroll")); });
+    expect(chip(starters[0])).toBeNull();
+    act(() => { vi.advanceTimersByTime(1300); });
+    expect(chip(starters[0])).toBeInTheDocument();
   });
 });

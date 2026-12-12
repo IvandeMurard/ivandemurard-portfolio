@@ -1319,15 +1319,20 @@ main .reading-prose,
   letter-spacing: 0;
 }
 
-/* Rose's composer (docs/rose-composer-ux.md). Open: the field sits in a well whose border identifies it (5.3:1 Day,
-   4.1:1 Dusk on the card) and takes the accent on focus. The placeholder stays readable but clearly lighter than ink.
+/* Rose's composer (docs/rose-composer-ux.md). The field sits in a well whose border, in --outline, identifies it
+   (AA on the card in both moods) and takes the accent on focus. The placeholder stays readable but clearly lighter than ink.
    Dusk keeps the focus border at 70 % lamplight, without a halo: full strength read too bright. */
 .rose-well {
-  border: 1px solid hsl(var(--outline-variant));
+  /* The field's affordance (Ivan, 12 Dec 2026): a carved well, a firmer border, a text cursor over all of it. */
+  border: 1.5px solid hsl(var(--outline));
   border-radius: 18px;
   background-color: hsl(var(--surface-container-low));
+  box-shadow: inset 0 1px 3px hsl(var(--primary) / 0.08);
+  cursor: text;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
+.rose-well button { cursor: pointer; }
+.rose-well:hover:not(:focus-within) { border-color: hsl(var(--on-surface-variant)); }
 .rose-well:focus-within {
   border-color: hsl(var(--secondary));
   box-shadow: 0 0 0 2px hsl(var(--secondary) / 0.1);
@@ -1338,7 +1343,14 @@ main .reading-prose,
 }
 .rose-bar { transition: box-shadow 150ms ease; }
 .rose-bar:focus-within { box-shadow: inset 0 -2px 0 hsl(var(--secondary) / 0.7); }
-.rose-field::placeholder { color: hsl(var(--outline)); opacity: 1; }
+.rose-field::placeholder { color: hsl(var(--on-surface-variant)); opacity: 1; }
+/* A phone's row of starters scrolls sideways, without a scrollbar, and slides in when the reader stops. */
+.rose-chip-row { scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; }
+.rose-chip-row::-webkit-scrollbar { display: none; }
+.rose-chip-row > * { scroll-snap-align: start; }
+@keyframes rose-chips-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rose-chips-in { animation: rose-chips-in 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rose-chips-in { animation: none; } }
 [data-mood="dusk"] .rose-field::placeholder { color: hsl(var(--on-surface-variant) / 0.85); }
 .rose-legal { color: hsl(var(--outline)); }
 [data-mood="dusk"] .rose-legal { color: hsl(var(--on-surface-variant)); }
