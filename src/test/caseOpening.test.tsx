@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { MoodProvider } from "@/components/MoodProvider";
 import { RoseDock } from "@/components/rose/RoseDock";
@@ -94,6 +94,32 @@ describe("Rose dock at a case opening", () => {
   it("on a taller screen, keeps the chapter's two starters", () => {
     mount(false);
     for (const s of starters) expect(screen.getByRole("button", { name: s.ariaLabel ?? s.label })).toBeInTheDocument();
+  });
+
+  // Section 15: on a phone the opening's TL;DR fills the first screen, so the dock at rest is a round button there.
+  const mountPhone = () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q === "(max-width: 767px)", media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    return render(<MemoryRouter initialEntries={["/aetherix"]}><MoodProvider><RoseDock roseStatus="live" /></MoodProvider></MemoryRouter>);
+  };
+
+  it("on a phone, shows Rose as a round button while the opening is in view; a tap opens the dock on its field", () => {
+    mountPhone();
+    // jsdom applies no Tailwind: the panel, display:none in a browser, is still in its tree, so find the button by its mark.
+    const orb = document.querySelector<HTMLButtonElement>("[data-rose-orb]")!;
+    expect(orb.getAttribute("aria-label")).toBe("Open Rose");
+    expect(orb.className).toContain("h-14 w-14");
+    expect(document.querySelector("[data-rose-panel]")?.className).toContain("hidden");
+    fireEvent.click(orb);
+    expect(screen.getByText("Ivan's contextual agent")).toBeInTheDocument();
+    expect(document.querySelector("[data-rose-orb]")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Message Rose" }));
+  });
+
+  it("on a phone, with no case opening on the page, keeps the field in its well", () => {
+    document.querySelector("[data-case-opening]")?.remove();
+    mountPhone();
+    expect(document.querySelector("[data-rose-orb]")).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Message Rose" }).closest("form")?.className).toContain("rose-well");
   });
 });
 

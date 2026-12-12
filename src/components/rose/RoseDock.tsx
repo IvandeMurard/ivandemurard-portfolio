@@ -249,10 +249,12 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   useEffect(() => {
     const el = document.querySelector("[data-case-opening]");
     if (!el || typeof IntersectionObserver === "undefined") { setOpeningInView(false); return; }
-    const io = new IntersectionObserver(([e]) => setOpeningInView(e.isIntersecting), { rootMargin: "0px 0px -50% 0px" });
+    // A computer: while the opening reaches into the upper half of the window. A phone: while it still reaches below the
+    // middle of the screen (a band at 45 to 50 %), so the well comes back once only a strip of it is left under the header.
+    const io = new IntersectionObserver(([e]) => setOpeningInView(e.isIntersecting), { rootMargin: isPhone ? "-45% 0px -50% 0px" : "0px 0px -50% 0px" });
     io.observe(el);
     return () => io.disconnect();
-  }, [pathname]);
+  }, [pathname, isPhone]);
   const quietOpening = composer && openingInView && shortScreen;
   const openingInViewRef = useRef(openingInView);
   openingInViewRef.current = openingInView;
@@ -608,8 +610,12 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // Minimised on a computer, the bar stays a bar: no starters on focus.
   // A phone at rest: the field in its well, and the chapter's two starters in one row while the reader is still.
   const phoneRest = !open && !isDesktop && !paused && !miniView && !welcome.candidate;
-  // At a case opening a phone keeps the field only: the opening is long, and starters would cover its TL;DR.
+  // At a case opening a phone shows the round button below, so no starters there either.
   const readerStill = useReaderStill(phoneRest && !hidden && !openingInView);
+  // At a case opening a phone shows Rose as a round button only (docs/rose-composer-ux.md, section 15): the opening's
+  // TL;DR fills the first screen, and the field would cover its last card. The well comes back once the opening has
+  // scrolled up, or as soon as the reader has typed something or moved focus into the dock.
+  const phoneOrb = phoneRest && isPhone && openingInView && !hidden && !focusWithin && !inputValue;
   const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
@@ -645,13 +651,31 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
         style={{ transform: hidden ? "translateY(160%)" : "none" }}
         className={cn(
           "fixed z-50 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
-          playerView
+          phoneOrb
+            ? "bottom-4 right-4"
+            : playerView
             ? "bottom-0 left-0 right-0 md:bottom-6 md:left-1/2 md:right-auto md:-ml-[220px] md:w-[440px]"
             : "bottom-4 left-4 right-4 md:left-1/2 md:right-auto md:-ml-[min(280px,calc(50vw-1.5rem))] md:bottom-6 md:w-[min(560px,calc(100vw-3rem))]",
           hidden ? "pointer-events-none opacity-0" : "opacity-100",
         )}
       >
         {playerView ? <ListenPlayer /> : null}
+        {phoneOrb ? (
+          <button
+            type="button"
+            data-rose-orb
+            aria-label={reopenLabel}
+            onClick={() => {
+              // Synchronous, inside the tap, so the keyboard comes up on iOS (the same as a tap on the field).
+              flushSync(() => setOpen(true));
+              expandedInputRef.current?.focus();
+            }}
+            className="rose-chips-in relative flex h-14 w-14 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-secondary shadow-md shadow-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          >
+            <CompassMark className="h-7 w-7" />
+            {hasConversation ? <span aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-secondary" /> : null}
+          </button>
+        ) : null}
         <div
           data-rose-panel
           data-pulse={pulse ? "true" : "false"}
@@ -661,7 +685,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           }}
           className={cn(
             "flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest",
-            playerView && "hidden",
+            (playerView || phoneOrb) && "hidden",
             open ? "max-h-[65vh] md:max-h-[min(600px,80vh)] shadow-xl shadow-primary/10" : "shadow-md shadow-primary/5",
             "transition-[border-color,box-shadow] duration-500 motion-reduce:transition-none",
             pulse && "duration-[150ms]",
