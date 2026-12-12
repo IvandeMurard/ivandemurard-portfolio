@@ -27,7 +27,7 @@ describe("Tacet, Anima and Lore dock starters", () => {
 describe("case-page chapter headings are visible to the dock", () => {
   // The Lore project-info label sits above the first chapter, where the dock shows the page's own starters.
   const allowed = new Set(["Project Info"]);
-  for (const file of ["Tacet", "Sonor", "Lore", "Anima", "Compass"]) {
+  for (const file of ["Tacet", "Sonor", "Lore", "Anima", "Compass", "Atrium"]) {
     it(`${file}: every h2 has an id`, () => {
       const src = readFileSync(`src/pages/${file}.tsx`, "utf8");
       for (const m of src.matchAll(/<h2\b[^>]*>\s*([^<{]*)/g)) {

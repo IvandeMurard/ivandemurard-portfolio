@@ -42,33 +42,29 @@ export const HOME_ROSE_COMPASS_PROMPTS: RosePrompt[] = [
 ];
 
 const PROFILE = [
-  p("Summarise the PM experience", "Summarise the product management experience in a few lines.", "product"),
-  p("Is this a fit for my AI PM role?", "Is this profile a fit for my AI product manager role? Ask me what you need to know.", "product"),
-];
-const CASE = [
-  p("How does it work?", "On this case study: how does it work?", "technical"),
-  p("What's its status?", "On this case study: what's its status today, and what is not built yet?", "technical"),
+  p("Which pilot ended in daily use?", "On the CV: which pilot ended with teams using the tool unaided, and how?", "product"),
+  p("Is this profile a fit for my role?", "Is this profile a fit for the role I am hiring for? Ask me what you need to know.", "product"),
 ];
 
 const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> = [
   { match: "/", prompts: HOME },
   { match: "/rose", prompts: [
     p("Why were you built around booking?", "Why were you built around booking first?", "exploring"),
-    p("What changed between July and August?", "What changed in your design between July and August?", "exploring"),
+    p("Could my site use an agent like you?", "Could my own site use an agent like you, and what would it need?", "exploring"),
   ] },
   { match: "/aetherix", prompts: [
-    p("What has actually been built?", "On Aetherix: what has actually been built, and what remains unvalidated?", "technical"),
     p("What happens when it's wrong?", "On Aetherix: what happens when it's wrong?", "technical"),
+    p("Would this work in my hotel?", "On Aetherix: would this work in my hotel, and what would a pilot need?", "technical"),
   ] },
   { match: "/architecture", prompts: [
-    p("Explain the five agents simply", "Explain the five agents of this architecture simply.", "technical"),
-    p("What's built, what's design?", "In this architecture, what's built and what's still design?", "technical"),
+    p("What does the split buy a hotel?", "On the architecture note: what does splitting the system into five agents buy a hotel?", "technical"),
+    p("How would this apply to my system?", "On the architecture note: how would this architecture apply to my own system?", "technical"),
   ] },
   { match: "/cv", prompts: PROFILE },
   { match: "/atrium", prompts: PROFILE },
   { match: "/journal", prompts: [
     p("Which Field Note should I read?", "On Field Notes: which of the five notes should I read, given what I am working on?", "technical"),
-    p("Show me how the notes connect to the projects.", "Show me how the five Field Notes connect to the projects on this site.", "technical"),
+    p("Which project tested each method?", "On Field Notes: which project tested each of the five methods?", "technical"),
   ] },
   { match: "/journal/harnesses-graders-closed-loops", prompts: [
     p("Why fail a run with 61 of 64 right?", "On the evaluation note: why was a run with 61 answers out of 64 right declared a failure?", "technical"),
@@ -95,10 +91,37 @@ const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> 
     p("Where is this applied?", "Where is this field note applied in the projects on this site?", "technical"),
   ] },
   { match: "/lore", prompts: [
-    p("What does the voice mentor actually do?", "On Lore: what does the voice mentor actually do?", "technical"),
-    p("What did the evaluation reveal?", "On Lore: what did the evaluation reveal?", "technical"),
+    p("What does Lore actually do?", "On Lore: what does the voice mentor actually do?", "technical"),
+    p("Could this work in my trade?", "On Lore: could this work in my own trade, and what would it need?", "technical"),
   ] },
-  ...["/sonor", "/tacet", "/compass", "/anima"].map((match) => ({ match, prompts: CASE })),
+  { match: "/sonor", prompts: [
+    p("What can noise data tell a city?", "On Sonor: what can noise data tell a city?", "exploring"),
+    p("What lesson applies to my product?", "On Sonor: which lesson from Sonor applies to my own product?", "exploring"),
+  ] },
+  { match: "/tacet", prompts: [
+    p("What does a hotel miss outside?", "On Tacet: what does a hotel miss about what happens outside its walls?", "product"),
+    p("Would this work for my hotel?", "On Tacet: would this work for my hotel?", "product"),
+  ] },
+  { match: "/compass", prompts: [
+    p("What can an address reveal?", "On Compass: what can public data reveal about an address before a lease is signed?", "product"),
+    p("Could I check an address myself?", "On Compass: could I check an address myself, and how?", "product"),
+  ] },
+  { match: "/anima", prompts: [
+    p("Why should a guest never ask twice?", "On Anima: why should a guest never have to ask twice?", "product"),
+    p("What would my hotel need first?", "On Anima: what would my hotel need before using guest memory?", "product"),
+  ] },
+  { match: "/case-studies", prompts: [
+    p("Why say what isn't proven?", "Why does each case study say what is not proven yet?", "exploring"),
+    p("Which project fits my problem?", "Which project on this site is closest to my problem? Ask me what you need to know.", "exploring"),
+  ] },
+  { match: "/contact", prompts: [
+    p("Why AI deployment roles?", "Why is Ivan looking for AI deployment and customer success roles?", "product"),
+    p("Is this profile a fit for my role?", "Is this profile a fit for the role I am hiring for? Ask me what you need to know.", "product"),
+  ] },
+  { match: "/privacy", prompts: [
+    p("Who reads my questions?", "Who reads the questions I send Rose, and for how long are they kept?", "exploring"),
+    p("What should I avoid typing?", "What should I avoid typing in a question to Rose?", "exploring"),
+  ] },
 ];
 
 /** Chapter-aware starters, keyed by route then by the chapter's h2 id. */
@@ -126,7 +149,7 @@ export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {
       A("What does the ledger record?", "what does the Decision Ledger record, and what not yet?"),
     ],
     "how-its-built-heading": [
-      A("How does the CI gate block a regression?", "how does the evaluation harness block a regression in CI?"),
+      A("How is a bad release stopped?", "how is a release that makes answers worse stopped before it ships?"),
       A("How are the agents coordinated?", "how are the agents coordinated?"),
     ],
   },
@@ -140,8 +163,8 @@ SECTION_PROMPTS["/rose"] = {
     R("What did you take from userose.ai?", "what did you take from userose.ai and co-existence.ai?"),
   ],
   "ch-01-h": [
-    R("Why was the funnel dropped?", "why was the qualification funnel dropped?"),
-    R("What did the four intents cost?", "what did the four intent chips cost in trust?"),
+    R("Why stop qualifying visitors?", "why did you stop working as a qualification funnel?"),
+    R("What did the four buttons cost?", "what did the four fixed intent buttons cost in trust?"),
   ],
   "ch-02-h": [
     R("Why questions written per page?", "why replace the fixed intents with questions written for each page?"),
@@ -164,7 +187,7 @@ SECTION_PROMPTS["/rose"] = {
     R("How is the voice kept from abuse?", "how is the voice protected from being used as free speech synthesis?"),
   ],
   "ch-06-h": [
-    R("Which formats are built?", "which answer formats are built and which are in design?"),
+    R("Which answer formats exist?", "which answer formats are built and which are in design?"),
     R("How do you relate projects?", "how do you relate one project to another?"),
   ],
   "ch-07-h": [
@@ -202,7 +225,7 @@ SECTION_PROMPTS["/compass"] = {
   ],
   "one-core-two-readers": [
     C("How do agents read Compass?", "how does the MCP server serve the same core as the map?"),
-    C("What can the MCP server do?", "what can the MCP server do, and what not?"),
+    C("What can an agent ask Compass?", "what can an AI agent ask Compass, and what not?"),
   ],
   "how-sure-is-it": [
     C("What do the confidence levels mean?", "what do the four confidence levels mean?"),
@@ -233,8 +256,8 @@ SECTION_PROMPTS["/sonor"] = {
     S("What did discovery conclude?", "what did discovery conclude?"),
   ],
   "what-id-change-heading": [
-    S("What would you change?", "what would Ivan change, looking back?"),
-    S("What is a neo-agency drift?", "what was the neo-agency drift, and what did it cost?"),
+    S("What would change, looking back?", "looking back, what would Ivan change?"),
+    S("What did answering every need cost?", "what did answering every need a city expressed cost Sonor?"),
   ],
   "what-i-applied-next-heading": [
     S("How did Sonor shape Aetherix?", "how did the lessons from Sonor shape Aetherix?"),
@@ -258,20 +281,20 @@ export const DEFAULT_PROMPTS = [...HOME, BOOK_CALL];
 const TC = (label: string, message: string): RosePrompt => p(label, `On Tacet: ${message}`, "product");
 SECTION_PROMPTS["/tacet"] = {
   "overview-heading": [
-    TC("Why a headless twin instead of a dashboard?", "why build a headless engine instead of another dashboard?"),
+    TC("Why no dashboard?", "why build a headless engine instead of another dashboard?"),
     TC("What does Tacet anticipate?", "what street conditions does Tacet anticipate?"),
   ],
   "problem-heading": [
-    TC("What does environmental blindness cost a hotel?", "what does environmental blindness cost a hotel?"),
-    TC("Why is past booking data blind to the street?", "why can't past booking data see what happens in the street?"),
+    TC("What does that blindness cost?", "what does environmental blindness cost a hotel?"),
+    TC("Why isn't booking data enough?", "why can't past booking data see what happens in the street?"),
   ],
   "solution-heading": [
-    TC("Why publish rules instead of a screen?", "why publish rules instead of building another screen?"),
-    TC("How does Tacet explain its reasoning?", "how does Tacet explain its reasoning to the people using it?"),
+    TC("Why rules instead of a screen?", "why publish rules instead of building another screen?"),
+    TC("How does Tacet explain itself?", "how does Tacet explain its reasoning to the people using it?"),
   ],
   "architecture-heading": [
     TC("How do street signals get in?", "how do street, weather and crowd signals enter Tacet?"),
-    TC("Why expose it through MCP?", "why expose Tacet through MCP?"),
+    TC("How do other agents use it?", "how do other agents use Tacet, and why through MCP?"),
   ],
   "pillars-heading": [
     TC("Which signals matter most?", "which physical signals matter most, and how were they chosen?"),
@@ -282,7 +305,7 @@ SECTION_PROMPTS["/tacet"] = {
     TC("Why was Tacet stopped?", "why was Tacet stopped?"),
   ],
   "synergy-heading": [
-    TC("How do Tacet and Aetherix work together?", "how do Tacet and Aetherix work together?"),
+    TC("How does it help Aetherix?", "how do Tacet and Aetherix work together?"),
     TC("Why talk to Aetherix directly?", "why does Tacet talk to Aetherix directly instead of through the orchestrator?"),
   ],
   "horizon-heading": [
@@ -299,10 +322,10 @@ SECTION_PROMPTS["/anima"] = {
   ],
   "the-questions": [
     AN("Why do hotels have amnesia?", "why do hotels have operational amnesia, and what does it cost guest loyalty?"),
-    AN("Can memory exist without surveillance?", "how does Anima remember what a guest said without building an invasive profiling file?"),
+    AN("Can memory avoid surveillance?", "how does Anima remember what a guest said without building an invasive profiling file?"),
   ],
   lineage: [
-    AN("Why a memory node instead of a CRM?", "why build a guest memory node instead of another CRM?"),
+    AN("Why not just use a CRM?", "why build a guest memory instead of using another CRM?"),
     AN("Where does Anima come from?", "what ideas and earlier work does Anima build on?"),
   ],
   "memory-layers": [
@@ -322,7 +345,7 @@ SECTION_PROMPTS["/anima"] = {
     AN("Why keep hotels apart?", "why are memories kept apart between properties?"),
   ],
   "in-the-architecture": [
-    AN("How does it fit existing hotel systems?", "how does Anima connect to existing hotel systems?"),
+    AN("How does it fit hotel software?", "how does Anima connect to existing hotel systems?"),
     AN("What is still synthetic?", "what remains synthetic in Anima today?"),
   ],
 };
@@ -330,7 +353,7 @@ SECTION_PROMPTS["/anima"] = {
 const LO = (label: string, message: string): RosePrompt => p(label, `On Lore: ${message}`, "product");
 SECTION_PROMPTS["/lore"] = {
   "loss-heading": [
-    LO("What leaves when senior techs retire?", "what knowledge leaves when senior technicians retire?"),
+    LO("What is lost when experts retire?", "what knowledge leaves when senior technicians retire?"),
     LO("Why can't manuals hold it?", "why can't manuals capture what technicians know?"),
   ],
   "modes-heading": [
@@ -350,24 +373,24 @@ SECTION_PROMPTS["/lore"] = {
     LO("When does Lore refuse to answer?", "when does Lore refuse to answer?"),
   ],
   "admissible-heading": [
-    LO("How does Lore avoid false consensus?", "why will Lore refuse to say technicians agree unless two sources confirm it?"),
+    LO("Why won't Lore say everyone agrees?", "why will Lore refuse to say technicians agree unless two sources confirm it?"),
     LO("Who stands behind an answer?", "how is each answer traced back to the people who gave it?"),
   ],
   "evaluation-heading": [
     LO("How do you know it holds?", "how is Lore tested, and what do the tests check?"),
-    LO("Why automatic graders?", "why grade answers with automatic checks instead of opinions?"),
+    LO("Why automatic checks?", "why grade answers with automatic checks instead of opinions?"),
   ],
   "honesty-heading": [
     LO("Where does Lore stand?", "where does Lore stand today?"),
     LO("What was actually built?", "what part of Lore was built, and what remains exploration?"),
   ],
   "purpose-heading": [
-    LO("What is accompanied autonomy?", "what does accompanied autonomy mean for a junior technician?"),
+    LO("How does a junior gain autonomy?", "what does accompanied autonomy mean for a junior technician?"),
     LO("Why keep reasoning per aircraft?", "what does keeping the reasoning per aircraft add to the maintenance log?"),
   ],
   "role-heading": [
     LO("What was built at the hackathon?", "what was built during the hackathon, and what came after?"),
-    LO("Is the hackathon build still what runs?", "is the hackathon build what runs today?"),
+    LO("Is that build still running?", "is the hackathon build what runs today?"),
   ],
 };
 
@@ -537,5 +560,76 @@ SECTION_PROMPTS["/journal/one-text-three-readers"] = {
   "6-what-this-site-counts-and-from-when": [
     AX("Why was the first counter dropped?", "why was the first counter of agent calls dropped?"),
     AX("What does the site not count?", "what agent reads does the site not count, and why?"),
+  ],
+};
+
+/** Architecture note: the in-page "Ask Rose" block already asks which nodes are built, why split, tenancy and the orchestrator's memory. */
+const AR = (label: string, message: string): RosePrompt => p(label, `On the architecture note: ${message}`, "technical");
+SECTION_PROMPTS["/architecture"] = {
+  "why-one-agent-is-not-enough": [
+    AR("Why is this a product decision?", "why is splitting the agents a product decision?"),
+    AR("How are the boundaries enforced?", "how are the boundaries between the agents enforced?"),
+  ],
+  "one-scene-four-signals": [
+    AR("Why isn't guest experience an agent?", "why isn't guest experience an agent of its own?"),
+    AR("Why can't a welcome be predicted?", "why can time to key be predicted, when a warm welcome cannot?"),
+  ],
+  "the-nodes": [
+    AR("What does each agent own?", "what does each of the five agents own, and what is it not allowed to own?"),
+    AR("Why doesn't Aetherix orchestrate?", "why does Aetherix execute but never orchestrate?"),
+  ],
+  "five-rules": [
+    AR("Why can't agents call each other?", "why can't the agents call each other directly?"),
+    AR("Can hotels learn from each other?", "can one hotel learn from another without sharing its own data?"),
+  ],
+  "what-each-node-learns": [
+    AR("Which agents may adjust themselves?", "which agents may adjust themselves, and which must be checked before they ship?"),
+    AR("How is the orchestrator judged?", "how is the orchestrator judged if it has no outcome of its own?"),
+  ],
+  "where-twins-stop": [
+    AR("What is a digital twin?", "what is a digital twin, and what do hotel twins model today?"),
+    AR("What do hotels not model yet?", "what does no hospitality twin model yet?"),
+  ],
+  "where-it-stands": [
+    AR("Where can I check the statuses?", "where can I check the statuses on this page?"),
+    AR("How is each agent checked?", "how does each agent earn the right to ship?"),
+  ],
+};
+
+/** CV: the roles, the independent projects and the skills. Education is too thin to ground two questions. */
+const CVQ = (label: string, message: string): RosePrompt => p(label, `On the CV: ${message}`, "product");
+SECTION_PROMPTS["/cv"] = {
+  "product-roles": [
+    CVQ("What did the DomusVi pilot change?", "what did the DomusVi meal ordering pilot change for the teams?"),
+    CVQ("How were seven directors aligned?", "how was governance coordinated across seven directors?"),
+  ],
+  "founder-builder": [
+    CVQ("Why build with AI coding agents?", "why build the independent projects by directing AI coding agents?"),
+    CVQ("What does Compass refuse to do?", "what does Compass refuse to do, and why?"),
+  ],
+  skills: [
+    CVQ("Why list restaurant work?", "why does front-of-house restaurant work appear in the skills?"),
+    CVQ("How are the AI skills used?", "how are the AI skills listed here used in the projects on this site?"),
+  ],
+};
+
+/** About page (/atrium): the three steps and how Ivan works. The closing line keeps the page's top starters. */
+const AB = (label: string, message: string): RosePrompt => p(label, `On the About page: ${message}`, "product");
+SECTION_PROMPTS["/atrium"] = {
+  "operations-heading": [
+    AB("Why start from how work is done?", "why start from how work is actually done?"),
+    AB("How do these roles connect?", "how do the front-of-house, customer success and billing roles connect to the AI projects?"),
+  ],
+  "products-heading": [
+    AB("Why did Sonor stop?", "why did Sonor stop in 2022?"),
+    AB("What did DomusVi involve?", "what did the DomusVi migration and integration project involve?"),
+  ],
+  "ai-services-heading": [
+    AB("Why one recommendation a day?", "why does Aetherix give one covers and staffing recommendation a day?"),
+    AB("What is still missing for a pilot?", "what is still missing before Aetherix can run a pilot in a hotel?"),
+  ],
+  "how-i-work-heading": [
+    AB("Which number should a product move?", "which number should a product move, and how is it chosen?"),
+    AB("When does automation cost time?", "when does automation cost people time instead of giving it back, and how would you notice?"),
   ],
 };

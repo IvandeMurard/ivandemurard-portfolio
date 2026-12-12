@@ -11,17 +11,20 @@ import portraitIvan from "@/assets/portrait-ivan.png";
 const STEPS = [
   {
     n: "01",
+    id: "operations-heading",
     title: "Understanding operations",
     body: "I have worked front of house in restaurants and venues. At Opendatasoft, as a Customer Success Manager, I looked after a portfolio of 22 European local authorities, from scoping and onboarding to daily support. At Objenious, Bouygues Telecom's IoT operator, I worked on billing and debt recovery. These roles taught me to start from how work is actually done.",
   },
   {
     n: "02",
+    id: "products-heading",
     title: "Building products",
     body: "I co-founded Sonor, a SaaS and open-data product about urban noise, which we stopped in 2022 without a signed contract. At DomusVi, through Fortil, I managed a SaaS migration and integration project across three business lines: needs and specifications, vendor coordination, a pilot, delivery of a first version, key-user training and preparation of the national rollout.",
     link: { to: "/sonor", label: "Read the Sonor case study" },
   },
   {
     n: "03",
+    id: "ai-services-heading",
     title: "Designing AI-enabled services",
     body: "Aetherix is my main AI project: a daily covers and staffing recommendation that a hotel manager can accept or reject. It is pre-pilot, built and tested on the Apaleo sandbox and on public restaurant data, with no hotel and no real user yet. I build it by directing AI coding agents, and I am responsible for what it claims.",
     link: { to: "/aetherix", label: "Read the Aetherix case study" },
@@ -36,7 +39,7 @@ const PRINCIPLES = [
   },
   {
     title: "Human interactions first",
-    body: "Technology should give time back to people. The best automation lets a host be more present.",
+    body: "The best automation lets a host be more present. It has to give back more time than it takes: a tool that asks too often spends the attention it was meant to save.",
   },
   {
     title: "0 to 1 craft",
@@ -116,7 +119,7 @@ const Atrium = () => (
               <span aria-hidden="true" className="font-mono text-sm text-secondary mb-3 block">
                 {s.n}
               </span>
-              <h2 className="font-headline text-3xl md:text-5xl text-heading mb-6">{s.title}</h2>
+              <h2 id={s.id} className="font-headline text-3xl md:text-5xl text-heading mb-6">{s.title}</h2>
               {s.status && (
                 <p className="mb-5">
                   <span className="font-label uppercase tracking-[0.18em] text-kicker text-on-surface-variant border border-outline-variant rounded-full px-3 py-1">
@@ -143,7 +146,7 @@ const Atrium = () => (
 
       {/* How I work */}
       <Reveal as="section" className="max-w-3xl mx-auto px-6 md:px-12 mb-12 md:mb-16">
-        <h2 className="font-headline text-3xl md:text-5xl text-heading mb-10">How I work</h2>
+        <h2 id="how-i-work-heading" className="font-headline text-3xl md:text-5xl text-heading mb-10">How I work</h2>
         <dl className="space-y-6 mb-14">
           {PRINCIPLES.map((p) => (
             <div key={p.title}>
@@ -165,7 +168,7 @@ const Atrium = () => (
 
       {/* Closing */}
       <Reveal as="section" className="px-6 md:px-12 max-w-4xl mx-auto text-center">
-        <h2 className="font-headline text-2xl md:text-4xl text-heading leading-snug mb-10">
+        <h2 id="looking-for-heading" className="font-headline text-2xl md:text-4xl text-heading leading-snug mb-10">
           I am looking for work where AI has to fit real operations, and where adoption matters as
           much as the model.
         </h2>

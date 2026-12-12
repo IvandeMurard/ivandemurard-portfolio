@@ -49,8 +49,8 @@ describe("Rose starters per route", () => {
     ["/journal/whose-truth-is-the-ground-truth", "Isn't the guest count the truth?"],
     ["/journal/one-text-three-readers", "What does each reader of a page get?"],
     ["/journal/decision-ledger", "Why isn't a recommendation a result?"],
-    ["/aetherix", "What has actually been built?"],
-    ["/lore", "What does the voice mentor actually do?"],
+    ["/aetherix", "What happens when it's wrong?"],
+    ["/lore", "What does Lore actually do?"],
   ])("%s", (path, first) => {
     expect(labels(path)[0]).toBe(first);
     expect(labels(path).at(-1)).toBe("Book a call");
