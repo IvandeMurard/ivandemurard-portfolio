@@ -144,7 +144,7 @@ export const CARD_PROMPTS: Record<string, Record<string, RosePrompt>> = {
   "/rose": {
     "The problem": p("What do you add to the page?", "On the Rose case study: the page is there to read, so what do you add to it, and what is still in design?", "exploring"),
     "Six decisions": p("Which decision changed your job?", "On the Rose case study: which decision changed your job, from qualifying visitors to explaining the work?", "exploring"),
-    Today: p("Why summaries, not your answers?", "On the Rose case study: why do you read page summaries aloud, but not your answers?", "exploring"),
+    Today: p("Why record the summaries once?", "On the Rose case study: why record the page summaries once, and why are your answers not read aloud?", "exploring"),
     "Still open": p("Do your answers help me understand?", "On the Rose case study: do your answers help me understand the work, and how sure are you of that?", "exploring"),
   },
   "/lore": {
