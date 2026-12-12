@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { RoseHistoryTransition } from "@/components/rose/RoseHistoryTransition";
 import { RoseLaterChapters, ChapterQualityAssurance } from "@/components/rose/RoseLaterChapters";
 import { ConceptE } from "@/components/rose/ConceptE";
-import { HERO_LEAD, RoseCaseStudy } from "@/components/rose/RoseCaseStudy";
+import { HERO_SEO_DESCRIPTION, RoseCaseStudy } from "@/components/rose/RoseCaseStudy";
 import { CompassRose } from "@/components/rose/CompassRose";
 import { EvidenceKey, EvidenceStatus } from "@/components/EvidenceStatus";
 import { ContextualLab, DockScene, HeroAgent, KineticBridge, RoseCue, RoseMark, ToneField, useScrollProgress } from "@/components/rose/RoseKinetic";
@@ -617,7 +617,7 @@ export const RoseCasePage = () => {
   const reduced = useReducedMotion();
   return (
     <SiteLayout showFooter={false}>
-      <Seo title="Rose, a portfolio you can question" description={HERO_LEAD} type="article" path="/rose" />
+      <Seo title="Rose, a portfolio you can question" description={HERO_SEO_DESCRIPTION} type="article" path="/rose" />
       {/* The lab banner used to clear the fixed header (mt-20); without it the page clears it itself. */}
       <div className="pt-10">
         <RoseCaseStudy reduced={reduced} />

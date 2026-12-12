@@ -642,6 +642,9 @@
   .case-opening-tacet { --case-deep: var(--case-deep-tacet); }
   /* Rose's dock demo keeps its light card in Day (bg-primary, re-scoped light here), its ink in the panel's colour. */
   .case-opening [data-rose-hero] { --on-primary: var(--case-deep); }
+  /* At night the demo took the navy inverse-primary inside Rose's copper panel. It takes the cards' translucent surface
+     instead (Ivan, 12 Dec 2026); its ink is already the panel's light on-surface. */
+  [data-mood="dusk"] .case-opening [data-rose-hero] { background-color: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.12); }
   .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
   /* Aetherix's opening is held to that height, because its demo fills the column. The others grow past it if their
      content needs more, rather than being cut: there the dock overlaps the panel's foot, as it does everywhere else. */
@@ -1397,3 +1400,12 @@ main .reading-prose,
 }
 .rose-interim { color: hsl(var(--outline)); }
 [data-mood="dusk"] .rose-interim { color: hsl(var(--on-surface-variant) / 0.85); }
+
+/* The reading rail scrolls on its own on a short window. Its scrollbar is thin, in the line colour, on a clear track,
+   and shows only while the pointer is over the rail (Ivan, 12 Dec 2026). */
+.rail-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.rail-scroll:hover, .rail-scroll:focus-within { scrollbar-color: hsl(var(--outline-variant)) transparent; }
+.rail-scroll::-webkit-scrollbar { width: 6px; }
+.rail-scroll::-webkit-scrollbar-track { background: transparent; }
+.rail-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
+.rail-scroll:hover::-webkit-scrollbar-thumb, .rail-scroll:focus-within::-webkit-scrollbar-thumb { background: hsl(var(--outline-variant)); }

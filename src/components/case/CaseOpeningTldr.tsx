@@ -1,11 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import type { RosePrompt } from "@/content/rosePrompts";
-import { ListenRow } from "@/components/listen/ListenRow";
-
-const ICON: Record<string, string> = {
-  "The problem": "help", "The bet": "lightbulb", "Six decisions": "alt_route", Today: "radio_button_checked", "Still open": "pending",
-};
 
 /** Sends a question to the Rose dock, which opens and asks it (the same event as an in-page "Ask Rose" link). */
 export const askRose = (message: string) => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { text: message } }));
@@ -15,12 +10,10 @@ export const askRose = (message: string) => window.dispatchEvent(new CustomEvent
  * A phone swipes the cards sideways, the next one peeking; from sm up they sit in a 2×2 grid, and `wide` lays them in
  * one row from xl up, for an opening with nothing beside it. Each card may carry one question for Rose
  * (`asks`, keyed by the card's title): an icon button in its corner on a computer, the question itself at its foot on a phone.
- * A page with a recorded summary passes `listen` (its slug): the Listen row then sits beside the pill, compact, with
- * its transcript, instead of under the opening (Ivan's choice, 12 Dec 2026; only /rose has one among the case studies).
+ * Card titles carry no icon box: the title names the card (Ivan, 12 Dec 2026).
  */
-export const CaseOpeningTldr = ({ id, cards, asks, listen, wide = false, className }: {
+export const CaseOpeningTldr = ({ id, cards, asks, wide = false, className }: {
   id: string;
-  listen?: string;
   cards: readonly (readonly [string, string])[];
   asks?: Record<string, RosePrompt>;
   wide?: boolean;
@@ -31,8 +24,7 @@ export const CaseOpeningTldr = ({ id, cards, asks, listen, wide = false, classNa
       <h2 id={id} className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 font-label text-[13px] font-semibold uppercase tracking-[0.16em] text-on-secondary">
         <Icon name="bolt" className="text-[16px] leading-none" />TL;DR
       </h2>
-      <span aria-hidden="true" className={cn("h-px flex-1 bg-outline-variant/40", listen && "hidden sm:block")} />
-      {listen ? <ListenRow slug={listen} compact className="basis-full sm:basis-auto" /> : null}
+      <span aria-hidden="true" className="h-px flex-1 bg-outline-variant/40" />
     </div>
     <dl className={cn("tldr-swipe -mx-6 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 laptop:mt-2.5 laptop:gap-2.5", wide && "xl:grid-cols-4")}>
       {cards.map(([t, d], i) => {
@@ -40,7 +32,6 @@ export const CaseOpeningTldr = ({ id, cards, asks, listen, wide = false, classNa
         return (
           <div key={t} className={cn("flex w-[84%] shrink-0 snap-start flex-col rounded-2xl border px-4 py-3.5 sm:w-auto laptop:py-2.5", i === cards.length - 1 ? "border-secondary/70 bg-secondary/[0.12]" : "border-white/10 bg-white/[0.06]")}>
             <dt className="flex items-center gap-2 font-body text-[14px] font-medium text-secondary">
-              <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-secondary/15"><Icon name={ICON[t] ?? "info"} className="text-[18px] leading-none" /></span>
               <span className="flex-1">{t}</span>
               {ask ? (
                 // On a computer, an icon button in the card's corner, tinted so it reads as one (Ivan, 12 Dec 2026); its

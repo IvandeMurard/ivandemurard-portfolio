@@ -10,6 +10,7 @@ import { AnswerFormats, HeroDock, TestLoop } from "@/components/rose/RoseDemos";
 import { HowRoseWorks } from "@/components/rose/HowRoseWorks";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
+import { ListenRow } from "@/components/listen/ListenRow";
 import { CARD_PROMPTS } from "@/content/rosePrompts";
 
 /**
@@ -63,7 +64,10 @@ const ROSE_LEGEND_KEY = LEGEND.map(([, term, def]) => [term, def] as const);
 export const HERO = { label: "Case study · Rose", status: "Live, voice in pilot", headline: ["A portfolio ", "you can question."] } as const;
 /** The method note at the end of the chapters; the repository is linked. */
 export const LEGEND_NOTE = { before: "Milestones come from ", link: "the repository", after: ": commit dates, archived plans, the original prompt. Readings of the design are mine." } as const;
-export const HERO_LEAD = "Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.";
+/** The opening's subtitle, under the title (Ivan, 12 Dec 2026: shortened from the lead that followed the panel). */
+export const HERO_LEAD = "How I designed her, the six decisions that changed her, and what I still need to learn.";
+/** The page's search description keeps the full sentence, which names Rose. */
+export const HERO_SEO_DESCRIPTION = "Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.";
 export const TLDR = [
   ["The problem", "A case study shows the work, but it cannot answer a visitor's own question."],
   ["Six decisions", "Between July and November 2026, I made Rose qualify visitors, then listen to the page, know the section in view, live in one dock, earn trust and read aloud."],
@@ -311,7 +315,7 @@ const MilestoneBody = ({ id, m, reduced }: { id: string; m: Milestone; reduced: 
 );
 
 /* The opening (docs/rose-composer-ux.md, section 13): hero, TL;DR and the dock demo in one deep panel in Rose's copper,
-   above the Rose dock on a computer. The lead follows the panel, as on Aetherix. */
+   above the Rose dock on a computer. The subtitle and Listen sit under the title, then the TL;DR. */
 const RoseHero = memo(({ reduced }: { reduced: boolean }) => (
   <header aria-labelledby="rose-hero-h">
     <div data-case-opening className="case-opening case-opening-rose -mx-4 grid gap-10 rounded-[2rem] p-6 md:-mx-6 md:p-9 laptop:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:content-center lg:gap-12">
@@ -323,11 +327,13 @@ const RoseHero = memo(({ reduced }: { reduced: boolean }) => (
         <h1 id="rose-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} listen="rose" />
+        <p data-hero-subtitle className="-mt-1 max-w-2xl font-headline text-xl leading-snug text-on-surface-variant md:text-2xl laptop:text-xl">{HERO_LEAD}</p>
+        {/* Listen sits with the title, as the other way into the page; the TL;DR follows (Ivan, 12 Dec 2026). */}
+        <ListenRow slug="rose" compact className="mt-1" />
+        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} className="mt-2" />
       </div>
       <div className="min-w-0 lg:self-center"><HeroDock reduced={reduced} /></div>
     </div>
-    <p className="mt-8 max-w-xl font-body text-lg text-on-surface">{HERO_LEAD}</p>
   </header>
 ));
 
