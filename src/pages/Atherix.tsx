@@ -106,48 +106,59 @@ const Chapter = ({ c, i, children }: { c: AetherixChapter; i: number; children?:
   </section>
 );
 
+const TLDR_ICON: Record<string, string> = { "The problem": "help", "The bet": "lightbulb", Today: "radio_button_checked", "Still open": "pending" };
+
+/**
+ * The opening: hero and TL;DR in one panel, the product beside them. On a computer tall enough for it (case-opening
+ * in index.css), the panel fills the first screen and ends above the Rose dock; the WhatsApp loop then takes the
+ * panel's height and its chat scrolls inside the phone. The lead and the status line follow the panel. Elsewhere the
+ * panel keeps its natural height. "Still open" is the one tinted card.
+ */
 const Hero = () => (
-  <header aria-labelledby="aetherix-hero-h" className="px-8 pb-12 pt-32 md:px-12">
-    <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start lg:gap-16">
-      <div className="flex min-w-0 flex-col gap-5">
+  <header aria-labelledby="aetherix-hero-h" className="px-4 pb-12 pt-[6.5rem] md:px-6">
+    <div data-case-opening className="case-opening case-opening-aetherix mx-auto grid max-w-[88rem] gap-10 rounded-[2rem] p-6 md:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12">
+      <div className="flex min-h-0 min-w-0 flex-col gap-4">
         <p className={cn("flex flex-wrap items-center gap-3", KICKER)}>
           {HERO.label}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 font-body text-xs normal-case tracking-normal text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 font-body text-[13px] normal-case tracking-normal text-primary">
             <span aria-hidden="true" className="block h-[7px] w-[7px] rounded-full bg-signal-warn" />{STATUSES.aetherix.word}
           </span>
         </p>
-        <h1 id="aetherix-hero-h" className="font-headline text-5xl leading-[1.02] tracking-tight text-heading md:text-6xl lg:text-[64px]">
+        <h1 id="aetherix-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <p className="max-w-xl font-body text-lg leading-relaxed text-on-surface-variant md:text-[19px]">{HERO.lead}</p>
-        <dl className="mt-2 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 font-body text-sm text-on-surface-variant">
-          <dt className="text-secondary">Role</dt><dd>{HERO.role}</dd>
-          <dt className="text-secondary">Status</dt><dd>{HERO.status}</dd>
-        </dl>
-        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button asChild variant="outline" className="min-h-12"><a href={`#${INSIDE.anchor}`}>{HERO.primary}</a></Button>
+        <p className="font-body text-sm text-on-surface-variant"><span className="text-secondary">Role</span> · {HERO.role}</p>
+        <section aria-labelledby="aetherix-tldr" className="mt-1">
+          <h2 id="aetherix-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
+          <dl className="mt-2.5 grid gap-3 sm:grid-cols-2">
+            {TLDR.map(([t, d]) => (
+              <div key={t} className={cn("rounded-2xl px-4 py-3.5", t === "Still open" ? "border border-secondary/50 bg-secondary/[0.07]" : "bg-surface-container-lowest/85")}>
+                <dt className="flex items-center gap-2 font-body text-[14px] text-secondary">
+                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-secondary/10"><Icon name={TLDR_ICON[t] ?? "info"} className="text-[18px] leading-none" /></span>
+                  {t}
+                </dt>
+                <dd className="mt-1.5 font-body text-[14px] leading-snug text-on-surface">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button asChild variant="outline" className="min-h-11"><a href={`#${INSIDE.anchor}`}>{HERO.primary}</a></Button>
           <a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>Book a call</ExternalMark></a>
           <a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>GitHub</ExternalMark></a>
         </div>
       </div>
-      <div className="min-w-0 max-w-[30rem]"><AetherixHomepageLoop /></div>
+      <div className="min-h-0 min-w-0 max-w-[30rem]"><AetherixHomepageLoop fill /></div>
     </div>
-    <section aria-labelledby="aetherix-tldr" className="mx-auto mt-14 max-w-7xl border-t border-primary pt-4">
-      <h2 id="aetherix-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
-      <dl className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {TLDR.map(([t, d]) => (
-          <div key={t} className="border-b border-primary pb-4">
-            <dt className="font-body text-[13px] text-secondary">{t}</dt>
-            <dd className="mt-1.5 font-body text-[15px] text-on-surface">{d}</dd>
-          </div>
-        ))}
-      </dl>
-      <dl className="mt-7 max-w-3xl space-y-1 font-body text-sm text-on-surface">
+    <div className="mx-auto mt-8 max-w-7xl px-4 md:px-6">
+      <p className="max-w-3xl font-body text-lg leading-relaxed text-on-surface-variant">{HERO.lead}</p>
+      <p className="mt-3 max-w-3xl font-body text-sm text-on-surface-variant"><span className="text-secondary">Status</span> · {HERO.status}</p>
+      <dl className="mt-6 max-w-3xl space-y-1 font-body text-sm text-on-surface">
         {LEGEND.map(([term, def]) => (
           <div key={term} className="flex gap-2"><dt className={cn("w-28 shrink-0 font-label text-xs", LEGEND_TONE[term])}><span aria-hidden="true">{MARK_GLYPH[term]} </span>{term}</dt><dd>{def}</dd></div>
         ))}
       </dl>
-    </section>
+    </div>
   </header>
 );
 

@@ -586,6 +586,14 @@
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
 
+  /* Case opening: hero and TL;DR in one panel (Aetherix first). On a computer tall enough for it, the panel fills the
+     first screen and ends above the Rose dock (--rose-dock-reserve, measured by the dock); below that height it keeps
+     its natural height, since nothing can shrink under 13 px. */
+  .case-opening-aetherix { background: linear-gradient(160deg, hsl(var(--case-tint-aetherix)) 0%, hsl(var(--surface-container-low)) 72%); }
+  @media (min-width: 1024px) and (min-height: 860px) and (hover: hover) and (pointer: fine) {
+    .case-opening { height: max(34rem, calc(100svh - 6.5rem - var(--rose-dock-reserve, 0px))); }
+  }
+
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.
      Tokens are re-scoped locally so children keep using semantic classes. */
   .section-inverse {
