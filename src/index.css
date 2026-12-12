@@ -607,6 +607,8 @@
   /* One italic accent phrase per heading. Day: primary-container ink; Dusk: primary. */
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
+  /* Rose's one bold phrase: at night, cream at 600 read too close to the cream body text. Gold at 700 (Ivan, 12 Dec 2026). */
+  [data-mood="dusk"] .rose-strong { color: hsl(var(--secondary)); font-weight: 700; }
 
   /* A TL;DR's cards swipe sideways on a phone, without a scrollbar. */
   .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
