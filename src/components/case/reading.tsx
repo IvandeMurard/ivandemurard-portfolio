@@ -5,7 +5,7 @@ import { ListenTocLine } from "@/components/listen/ListenTocLine";
 
 /**
  * Reading furniture shared by the long case studies (Rose, Aetherix): the reading thread in the left
- * margin, the "On this page" rail with its compass, the one-line mobile bar, and the status legend.
+ * margin, the "On this page" rail with its compass and the status legend, and the one-line mobile bar.
  * Extracted from the Rose case study; the Rose page keeps its own copper tone, other pages pass theirs.
  */
 
@@ -69,21 +69,46 @@ const TocList = ({ chapters, active, onPick }: { chapters: readonly RailChapter[
   </ol>
 );
 
-/** Desktop rail: the compass turns with the active chapter. */
-export const ChapterRail = ({ chapters, active, reduced, listenSlug }: { chapters: readonly RailChapter[]; active: number; reduced: boolean; listenSlug?: string }) => {
+/** One status of the legend: its mark and what it means. */
+export type LegendEntry = readonly [Mark, string];
+
+/**
+ * The status legend, as a key: each mark with its meaning under it. It lives in the rail under the chapters (and in the
+ * phone's "On this page" list), not as a block between the opening and chapter 00 (Ivan, 12 Dec 2026).
+ */
+export const LegendKey = ({ legend, className }: { legend: readonly LegendEntry[]; className?: string }) => (
+  <section aria-label="How to read this case study" data-legend-key className={cn("border-t border-outline-variant/60 pt-5", className)}>
+    <p className={cn(LABEL, "text-on-surface-variant")}>How to read this case study</p>
+    <dl className="mt-3 space-y-3">
+      {legend.map(([term, def]) => (
+        <div key={term}>
+          <dt className={cn(LABEL, LEGEND_TONE[term])}><span aria-hidden="true">{MARK_GLYPH[term]} </span>{term}</dt>
+          <dd className="mt-0.5 font-body text-[13px] leading-snug text-on-surface-variant">{def}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);
+
+/** Desktop rail: a small compass beside "On this page" turns with the active chapter; the legend sits under the list. */
+export const ChapterRail = ({ chapters, active, reduced, listenSlug, legend, className }: { chapters: readonly RailChapter[]; active: number; reduced: boolean; listenSlug?: string; legend?: readonly LegendEntry[]; className?: string }) => {
   const needleTurn = Math.max(0, active) * (300 / Math.max(1, chapters.length - 1));
   return (
-    <aside className="hidden self-start lg:sticky lg:top-28 lg:block">
-      <CompassRose heading={needleTurn} reduced={reduced} className="h-16 w-16 text-secondary" />
-      <p className={cn("mt-4", LABEL, "text-on-surface-variant")}>On this page</p>
+    // Held in the window, it scrolls on its own when the list and the legend are taller than the window (a laptop).
+    <aside className={cn("hidden self-start lg:sticky lg:top-28 lg:block lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto lg:pb-4 lg:pl-1", className)}>
+      <p className={cn("flex items-center gap-2.5", LABEL, "text-on-surface-variant")}>
+        <CompassRose heading={needleTurn} reduced={reduced} className="h-8 w-8 shrink-0 text-secondary" />
+        On this page
+      </p>
       {listenSlug ? <ListenTocLine slug={listenSlug} className="mt-3 -mb-1" /> : null}
       <nav aria-label="On this page" className="mt-3"><TocList chapters={chapters} active={active} /></nav>
+      {legend ? <LegendKey legend={legend} className="mt-8" /> : null}
     </aside>
   );
 };
 
 /** Mobile: one-line sticky bar that opens the same list. */
-export const ChapterBar = ({ chapters, active }: { chapters: readonly RailChapter[]; active: number }) => {
+export const ChapterBar = ({ chapters, active, legend }: { chapters: readonly RailChapter[]; active: number; legend?: readonly LegendEntry[] }) => {
   const details = useRef<HTMLDetailsElement>(null);
   const current = chapters[active];
   return (
@@ -91,7 +116,10 @@ export const ChapterBar = ({ chapters, active }: { chapters: readonly RailChapte
       <summary className="cursor-pointer list-none font-label text-xs text-primary [&::-webkit-details-marker]:hidden">
         {current ? `${current.toc} · ` : ""}On this page <span aria-hidden="true">▾</span>
       </summary>
-      <nav aria-label="On this page" className="mt-3"><TocList chapters={chapters} active={active} onPick={() => details.current?.removeAttribute("open")} /></nav>
+      <div className="max-h-[60svh] overflow-y-auto">
+        <nav aria-label="On this page" className="mt-3"><TocList chapters={chapters} active={active} onPick={() => details.current?.removeAttribute("open")} /></nav>
+        {legend ? <LegendKey legend={legend} className="mt-4 pb-1" /> : null}
+      </div>
     </details>
   );
 };

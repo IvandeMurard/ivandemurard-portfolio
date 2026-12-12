@@ -56,10 +56,12 @@ export const LEGEND = [
   ["◐", "Validation", "A bounded test, audit or measurement. It does not prove every visitor outcome."],
   ["○", "Design", "A proposed direction or a prototype."],
 ] as const;
+/** The same legend, as the rail's key takes it. */
+const ROSE_LEGEND_KEY = LEGEND.map(([, term, def]) => [term, def] as const);
 
 /* §6.1 Hero. Copy verbatim from docs/rose-case-study-copy-v2.md. The demo is in RoseDemos.tsx. */
 export const HERO = { label: "Case study · Rose", status: "Live, voice in pilot", headline: ["A portfolio ", "you can question."] } as const;
-/** The sentence under the legend; the repository is linked. */
+/** The method note at the end of the chapters; the repository is linked. */
 export const LEGEND_NOTE = { before: "Milestones come from ", link: "the repository", after: ": commit dates, archived plans, the original prompt. Readings of the design are mine." } as const;
 export const HERO_LEAD = "Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.";
 export const TLDR = [
@@ -735,26 +737,19 @@ export const RoseCaseStudy = ({ reduced }: { reduced: boolean }) => {
     <div ref={root} className="case-bg relative" data-case="rose">
       <ReadingThread rootRef={root} reduced={reduced} />
 
-      <ChapterBar chapters={ROSE_CHAPTERS} active={active} />
+      <ChapterBar chapters={ROSE_CHAPTERS} active={active} legend={ROSE_LEGEND_KEY} />
 
       <div className="mx-auto max-w-7xl px-8 pt-16 md:px-12">
         <RoseHero reduced={reduced} />
-        <section aria-labelledby="rose-legend" className="mt-16 max-w-3xl">
-          <h2 id="rose-legend" className={cn(LABEL, "text-on-surface-variant")}>How to read this case study</h2>
-          <dl className="mt-3 space-y-1 font-body text-sm text-on-surface">
-            {LEGEND.map(([mark, term, def]) => (
-              <div key={term} className="flex gap-2"><dt className={cn("w-28 shrink-0 font-label text-xs", LEGEND_TONE[term])}><span aria-hidden="true">{mark} </span>{term}</dt><dd>{def}</dd></div>
-            ))}
-          </dl>
-          <p className="mt-3 font-body text-xs text-on-surface-variant">{LEGEND_NOTE.before}<ExternalLink href={REPO_URL}>{LEGEND_NOTE.link}</ExternalLink>{LEGEND_NOTE.after}</p>
-        </section>
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-8 pb-16 md:px-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <ChapterRail chapters={ROSE_CHAPTERS} active={active} reduced={reduced} listenSlug="rose" />
+        <ChapterRail chapters={ROSE_CHAPTERS} active={active} reduced={reduced} legend={ROSE_LEGEND_KEY} className="lg:mt-32" />
 
         <div className="min-w-0">
           <Chapters reduced={reduced} />
+          {/* A method note for whoever checks the sources, so it closes the chapters rather than opening them (Ivan, 12 Dec 2026). */}
+          <p data-legend-note className="mt-20 max-w-2xl border-t border-outline-variant/60 pt-6 font-body text-meta text-on-surface-variant">{LEGEND_NOTE.before}<ExternalLink href={REPO_URL}>{LEGEND_NOTE.link}</ExternalLink>{LEGEND_NOTE.after}</p>
         </div>
       </div>
 

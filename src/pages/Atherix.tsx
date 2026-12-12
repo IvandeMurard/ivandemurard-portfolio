@@ -12,7 +12,7 @@ import { registerRail } from "@/lib/railRegistry";
 import {
   AETHERIX_CHAPTERS, CLOSE, HERO, HOW, LEGEND, PROBLEM, PROVEN, STRATEGY, TECH_LABEL, TLDR, type AetherixChapter, type Mark,
 } from "@/content/aetherixCase";
-import { ChapterBar, ChapterRail, KICKER, LABEL, LEGEND_TONE, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
+import { ChapterBar, ChapterRail, KICKER, LABEL, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
 import { Term } from "@/components/Term";
 import { AetherixArchitectureDiagram } from "@/components/atherix/AetherixArchitectureDiagram";
 import { AetherixDisclosure } from "@/components/atherix/AetherixDisclosure";
@@ -184,11 +184,6 @@ const Hero = () => (
     <div className="mx-auto mt-8 max-w-7xl px-4 md:px-6">
       <p className="max-w-3xl font-body text-lg leading-relaxed text-on-surface-variant">{HERO.lead}</p>
       <p className="mt-3 max-w-3xl font-body text-sm text-on-surface-variant"><span className="text-secondary">Status</span> · {HERO.status}</p>
-      <dl className="mt-6 max-w-3xl space-y-1 font-body text-sm text-on-surface">
-        {LEGEND.map(([term, def]) => (
-          <div key={term} className="flex gap-2"><dt className={cn("w-28 shrink-0 font-label text-xs", LEGEND_TONE[term])}><span aria-hidden="true">{MARK_GLYPH[term]} </span>{term}</dt><dd>{def}</dd></div>
-        ))}
-      </dl>
     </div>
   </header>
 );
@@ -446,10 +441,10 @@ const Atherix = () => {
     />
     <div ref={root} className="case-bg relative" data-case="aetherix">
       <ReadingThread rootRef={root} reduced={reduced} tone="bg-secondary" />
-      <ChapterBar chapters={AETHERIX_CHAPTERS} active={active} />
+      <ChapterBar chapters={AETHERIX_CHAPTERS} active={active} legend={LEGEND} />
       <Hero />
       <div className="mx-auto grid max-w-7xl gap-12 px-8 pb-24 pt-8 md:px-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <ChapterRail chapters={AETHERIX_CHAPTERS} active={active} reduced={reduced} />
+        <ChapterRail chapters={AETHERIX_CHAPTERS} active={active} reduced={reduced} legend={LEGEND} />
         <div className="min-w-0 max-w-[56rem]">
           {AETHERIX_CHAPTERS.map((c, i) => {
             const Body = BODIES[c.id];
