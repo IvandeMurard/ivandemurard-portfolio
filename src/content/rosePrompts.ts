@@ -630,6 +630,6 @@ SECTION_PROMPTS["/atrium"] = {
   ],
   "how-i-work-heading": [
     AB("Which number should a product move?", "which number should a product move, and how is it chosen?"),
-    AB("How does automation give time back?", "how should automation give time back to people?"),
+    AB("When does automation cost time?", "when does automation cost people time instead of giving it back, and how would you notice?"),
   ],
 };
