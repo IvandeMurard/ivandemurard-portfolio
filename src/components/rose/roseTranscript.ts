@@ -8,7 +8,7 @@ export type TranscriptTurn = { role: "user" | "assistant"; text: string };
 export const transcriptDate = (d: Date): string =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).replace("Sept", "Sep");
 
-/** Site-relative Markdown links and link definitions become absolute: [x](/aetherix#a) → [x](https://site/aetherix#a). */
+/** Site-relative Markdown links and link definitions become absolute: [x](/aetherix#where-it-stands) → [x](https://site/aetherix#where-it-stands). */
 export const absoluteLinks = (text: string, origin: string): string =>
   text
     .replace(/\]\((\/(?!\/)[^)\s]*)\)/g, (_, path: string) => `](${origin}${path})`)
