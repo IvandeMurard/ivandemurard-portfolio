@@ -21,10 +21,19 @@ export { expect };
 /** The dock's message field, once the dock is open. */
 export const dockInput = (page: Page): Locator => page.getByRole("textbox", { name: "Message Rose" });
 
-/** Opens the dock with Ctrl+K (works from anywhere except a text field). */
+/**
+ * Opens the dock with Ctrl+K (works from anywhere except a text field) and waits for the open dock.
+ * The closed bar's field has the same name as the open dock's, and it is in the pre-rendered HTML: on a loaded runner
+ * Ctrl+K can reach the page before React listens, and the dock stays closed while that field is already visible. So
+ * wait for the open dock's own field (a textarea) and press again if the dock is still closed. Ctrl+K only opens the
+ * dock, it never closes it, so a second press changes nothing once it is open. Same 5 s budget as before.
+ */
 export const openDock = async (page: Page) => {
-  await page.keyboard.press("Control+k");
-  await expect(dockInput(page)).toBeVisible();
+  const openField = dockInput(page).and(page.locator("textarea"));
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(openField).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 5000 });
 };
 
 /** The header's record (a switch named "Play the record" / "Stop the record"); only the visible one of the two is matched. */
