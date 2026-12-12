@@ -74,14 +74,16 @@ test("composer: when the field grows, the send button stays on the last line", a
 });
 
 // On a computer the resting dock is the composer (section 8): the field in its well with the page's starters, and the page
-// still ends clear of it. "–" minimises it to the bar for the tab. Phones keep the bar.
-test("composer at rest: the well and two starters on a computer, the bar on a phone; the page ends clear of it", async ({ page }, info) => {
+// still ends clear of it. "–" minimises it to the bar for the tab. A phone (section 14, Ivan's decision of 12 Dec 2026,
+// replacing "phones keep the bar") shows the field in its well, one line, and the two starters once the page is still.
+test("composer at rest: the well and two starters on a computer, the well on a phone; the page ends clear of it", async ({ page }, info) => {
   await page.addInitScript(() => sessionStorage.setItem("rose_welcome", "seen"));
   await page.goto("/cv");
   const dock = page.locator("[data-rose-dock]");
   if (info.project.name.startsWith("phone")) {
-    await expect(dock.locator(".rose-well")).toHaveCount(0);
-    await expect(dock.locator(".rose-bar")).toHaveCount(1);
+    await expect(dock.locator("form.rose-well")).toHaveCount(1);
+    await expect(dock.locator(".rose-bar")).toHaveCount(0);
+    await expect(dock.locator("button", { hasText: "→" })).toHaveCount(2, { timeout: 5000 });
     return;
   }
   await expect(dock.locator("form.rose-well")).toHaveCount(1);

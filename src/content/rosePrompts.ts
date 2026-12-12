@@ -128,6 +128,19 @@ const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> 
 
 /** Chapter-aware starters, keyed by route then by the chapter's h2 id. */
 const A = (label: string, message: string): RosePrompt => p(label, `On Aetherix: ${message}`, "technical");
+/**
+ * One question per TL;DR card of a case opening, keyed by the card's title: the card's own small "Ask Rose" button
+ * sends it. Drawn from the card's text, under the same rule as the dock's starters (docs/rose-composer-ux.md, 11).
+ */
+export const CARD_PROMPTS: Record<string, Record<string, RosePrompt>> = {
+  "/aetherix": {
+    "The problem": p("Who decides tomorrow's covers?", "On Aetherix: who decides tomorrow's covers today, and how?", "technical"),
+    "The bet": p("Why check it the next morning?", "On Aetherix: why check each recommendation against the next morning?", "technical"),
+    Today: p("What is Maison Lumen?", "On Aetherix: what is Maison Lumen, and what runs on it?", "technical"),
+    "Still open": p("What would prove the forecast?", "On Aetherix: what would prove the forecast on a real hotel?", "technical"),
+  },
+};
+
 export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {
   "/aetherix": {
     "the-problem-heading": [

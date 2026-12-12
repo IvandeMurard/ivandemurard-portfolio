@@ -109,3 +109,30 @@ Ivan's reference: userose.ai, where each step of a figure (its tabs) carries its
 - **Starters:** two per layer, under the starter rules of §11, keyed with `layerStepId()` (`src/content/layerSteps.ts`).
 - **Pinned only** from 1024 px wide and 720 px tall, with motion allowed. Elsewhere every layer is open in a list, so nothing is shown only to people who scroll. The pinned stage keeps its content above the dock (`--rose-dock-reserve`).
 - **No dashes, no signal colours:** a dashed line means Synthetic PoC on this site, and green, amber and red carry a status. The layer colours (`--stack-0` to `--stack-5`) avoid both; plates already read fade, plates ahead wait in grey.
+
+## 13. The dock at a case opening (decided by Ivan, 12 Dec 2026)
+
+A case study opens on one deep panel: the hero, the TL;DR and the product beside them (Aetherix first; then Rose, Lore and Tacet). On a computer the panel ends above the dock.
+
+- **At least 860 px tall.** The composer keeps the chapter's two starters. The panel is sized on the dock as it stands at the opening.
+- **750 to 859 px tall (most laptops).** While the opening fills the upper half of the window, the composer at rest shows the field only, without starters. They come back once the opening has scrolled up, or when the visitor puts focus in the field. The panel tightens its spacing to fit.
+- **Under 750 px tall.** The panel keeps its natural height and the dock overlaps it, as everywhere else.
+- **The panel never resizes under the reader.** It is sized on the dock as it stood at the opening (`--rose-dock-opening`), so the starters' return, or a later chapter's two rows of starters, never move the page.
+
+## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
+
+The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.
+
+- **The field in its well.** At rest a phone shows the same well as the computer, one line high, so the dock reads as a place to type before anyone taps it. A tap still opens the full dock with the keyboard up.
+- **Starters when the reader is still.** The chapter's two starters appear in one row, which scrolls sideways, once the page has not moved for 1.2 s. They fold away as soon as it scrolls again. A phone screen is too short to keep them up while reading. At a case opening, see section 15.
+- **The chapter's name.** The placeholder reads "Ask about" and the chapter's name ("Ask Rose about" on a computer), to leave room before the ellipsis.
+- **Affordance, on both.** The well has a firmer border in `--outline`, a slight inset shadow, a text cursor over all of it, and a darker border on hover. A click anywhere in the well, outside its buttons, puts the caret in the field. The placeholder keeps `--outline`: darker, it would read too close to typed text (tests/journeys/rose-composer.spec.ts asks 1.8:1 between them).
+
+## 15. A phone at a case opening: Rose as a round button (decided by Ivan, 12 Dec 2026)
+
+On a phone the opening's TL;DR fills the first screen, and the dock at rest, even one line high, covers its last card.
+
+- While the opening still reaches below the middle of the screen, the dock at rest is a round button, 56 px, at the bottom right, with Rose's mark. A dot marks a conversation in progress.
+- A tap opens the full dock with the keyboard up, the same as a tap on the field.
+- The well comes back once the opening has scrolled up. It stays if the reader has typed something, or if focus is in the dock.
+- Phones only, under 768 px: a tablet keeps the well.

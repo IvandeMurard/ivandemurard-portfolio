@@ -116,6 +116,25 @@ const useSectionInView = (pathname: string, onChange?: (id: string | null) => vo
 };
 
 /** The paused notice: shown when Rose is paused, and when the provider refuses for quota or credits. */
+// On a phone the dock offers the chapter's starters once the reader stops scrolling (READER_STILL_MS), and folds them
+// away as soon as the page moves again (docs/rose-composer-ux.md, section 14).
+const READER_STILL_MS = 1200;
+const useReaderStill = (enabled: boolean): boolean => {
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    if (!enabled) { setStill(false); return; }
+    let timer = window.setTimeout(() => setStill(true), READER_STILL_MS);
+    const onScroll = () => {
+      setStill(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setStill(true), READER_STILL_MS);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+  }, [enabled]);
+  return still;
+};
+
 const RosePausedNotice = () => (
   <>
     <p>{ROSE_PAUSED.text}</p>
@@ -209,7 +228,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const sectionRef = useSectionInView(pathname, setActiveSectionId);
   const isHome = pathname === "/";
   const restingHeading = activeSectionId && SECTION_PROMPTS[pathname]?.[activeSectionId] ? sectionRef.current?.heading : null;
-  const restingPlaceholder = restingHeading ? `Ask Rose about ${restingHeading.replace(/[.\s]+$/, "")}` : "Ask Rose anything";
+  // A phone's field is narrow: "Ask about …" leaves room for the chapter's name before the ellipsis.
+  const restingPlaceholder = restingHeading ? `${isTouch ? "Ask about" : "Ask Rose about"} ${restingHeading.replace(/[.\s]+$/, "")}` : "Ask Rose anything";
 
   // Listen: the page summary (pilot: the Harness note) and Rose's factual answers. The written answer stays shown.
   const summary = useMemo(() => listenSummaryFor(pathname), [pathname]);
@@ -224,9 +244,27 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // On a computer, at rest, the dock is the composer itself (docs/rose-composer-ux.md, section 8): the starters of the
   // chapter being read, the field in its well, the microphone. "–" minimises it to the bar for this tab; phones keep the bar.
   const isDesktop = useMediaQuery("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+  const isPhone = useMediaQuery("(max-width: 767px)");
   const [minimised, setMinimisedState] = useState(getRoseMinimised);
   const setMinimised = (v: boolean) => { setRoseMinimised(v); setMinimisedState(v); };
   const composer = !open && isDesktop && !minimised && !paused && !miniView && !welcome.candidate;
+  // A case study's opening (data-case-opening) is composed above the dock. On a laptop screen, under 860 px tall, there
+  // is room for the field only: while the opening fills the upper half of the window, the composer at rest leaves out
+  // its starters (docs/rose-composer-ux.md, section 13). They come back once the opening has scrolled up.
+  const shortScreen = useMediaQuery("(max-height: 859px)");
+  const [openingInView, setOpeningInView] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("[data-case-opening]");
+    if (!el || typeof IntersectionObserver === "undefined") { setOpeningInView(false); return; }
+    // A computer: while the opening reaches into the upper half of the window. A phone: while it still reaches below the
+    // middle of the screen (a band at 45 to 50 %), so the well comes back once only a strip of it is left under the header.
+    const io = new IntersectionObserver(([e]) => setOpeningInView(e.isIntersecting), { rootMargin: isPhone ? "-45% 0px -50% 0px" : "0px 0px -50% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname, isPhone]);
+  const quietOpening = composer && openingInView && shortScreen;
+  const openingInViewRef = useRef(openingInView);
+  openingInViewRef.current = openingInView;
   // The field in its well: the open dock, and the composer at rest.
   const fieldOpen = open || composer;
   // The field in its well grows with what is typed or dictated (a long dictated sentence), up to ROSE_FIELD_MAX_PX, then scrolls.
@@ -334,7 +372,11 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
       // Hidden on the homepage until the hero is past (the same rule as `hidden` below): nothing to clear then.
       if (!pastHero) { root.style.removeProperty("--rose-dock-reserve"); return; }
       const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
-      root.style.setProperty("--rose-dock-reserve", `${Math.ceil(el.offsetHeight + bottom + 16)}px`);
+      const reserve = `${Math.ceil(el.offsetHeight + bottom + 16)}px`;
+      root.style.setProperty("--rose-dock-reserve", reserve);
+      // The opening is sized on the dock as it stands at the opening, and keeps that size: a later chapter's two rows of
+      // starters, or their return, never resize the panel above the reader.
+      if (openingInViewRef.current) root.style.setProperty("--rose-dock-opening", reserve);
     };
     measure();
     const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -345,7 +387,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
       window.removeEventListener("resize", measure);
       root.style.removeProperty("--rose-dock-reserve");
     };
-  }, [open, pastHero]);
+  }, [open, pastHero, openingInView]);
+  useEffect(() => () => { document.documentElement.style.removeProperty("--rose-dock-opening"); }, [pathname]);
 
   const wasOpen = useRef(open);
   useEffect(() => {
@@ -572,7 +615,15 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // On the homepage the dock waits for the hero to scroll away, except while its welcome bar is shown.
   const hidden = !open && messages.length === 0 && !pastHero && !welcome.visible && !listenActive;
   // Minimised on a computer, the bar stays a bar: no starters on focus.
-  const showChips = open ? messages.length === 0 : composer || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
+  // A phone at rest: the field in its well, and the chapter's two starters in one row while the reader is still.
+  const phoneRest = !open && !isDesktop && !paused && !miniView && !welcome.candidate;
+  // At a case opening a phone shows the round button below, so no starters there either.
+  const readerStill = useReaderStill(phoneRest && !hidden && !openingInView);
+  // At a case opening a phone shows Rose as a round button only (docs/rose-composer-ux.md, section 15): the opening's
+  // TL;DR fills the first screen, and the field would cover its last card. The well comes back once the opening has
+  // scrolled up, or as soon as the reader has typed something or moved focus into the dock.
+  const phoneOrb = phoneRest && isPhone && openingInView && !hidden && !focusWithin && !inputValue;
+  const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-rose-restore]")?.focus());
@@ -607,13 +658,31 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
         style={{ transform: hidden ? "translateY(160%)" : "none" }}
         className={cn(
           "fixed z-50 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
-          playerView
+          phoneOrb
+            ? "bottom-4 right-4"
+            : playerView
             ? "bottom-0 left-0 right-0 md:bottom-6 md:left-1/2 md:right-auto md:-ml-[220px] md:w-[440px]"
             : "bottom-4 left-4 right-4 md:left-1/2 md:right-auto md:-ml-[min(280px,calc(50vw-1.5rem))] md:bottom-6 md:w-[min(560px,calc(100vw-3rem))]",
           hidden ? "pointer-events-none opacity-0" : "opacity-100",
         )}
       >
         {playerView ? <ListenPlayer /> : null}
+        {phoneOrb ? (
+          <button
+            type="button"
+            data-rose-orb
+            aria-label={reopenLabel}
+            onClick={() => {
+              // Synchronous, inside the tap, so the keyboard comes up on iOS (the same as a tap on the field).
+              flushSync(() => setOpen(true));
+              expandedInputRef.current?.focus();
+            }}
+            className="rose-chips-in relative flex h-14 w-14 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-secondary shadow-md shadow-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          >
+            <CompassMark className="h-7 w-7" />
+            {hasConversation ? <span aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-secondary" /> : null}
+          </button>
+        ) : null}
         <div
           data-rose-panel
           data-pulse={pulse ? "true" : "false"}
@@ -623,7 +692,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           }}
           className={cn(
             "flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest",
-            playerView && "hidden",
+            (playerView || phoneOrb) && "hidden",
             open ? "max-h-[65vh] md:max-h-[min(600px,80vh)] shadow-xl shadow-primary/10" : "shadow-md shadow-primary/5",
             "transition-[border-color,box-shadow] duration-500 motion-reduce:transition-none",
             pulse && "duration-[150ms]",
@@ -843,8 +912,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           ) : null}
 
           {showChips && !paused && !miniView ? (
-            <div className={cn("flex items-start gap-2 px-4", open ? "py-3" : "pt-3")}>
-              <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+            <div className={cn("flex items-start gap-2 px-4", open ? "py-3" : "pt-3", phoneRest && "rose-chips-in")}>
+              <div className={cn("flex min-w-0 flex-1 gap-2", phoneRest ? "rose-chip-row -mx-4 flex-nowrap overflow-x-auto px-4" : "flex-wrap")}>
               {/* The starter question of a page that has a validated summary. It opens the audiogram, it asks Rose nothing. */}
               {/* Not in the composer at rest: it keeps to the chapter's two starters (one row on most pages). */}
               {summary && L && !composer && L.current?.id !== `summary:${summary.slug}` ? (
@@ -860,7 +929,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 </button>
               ) : null}
               {/* The composer at rest offers the two starters of the chapter; the open dock adds "Book a call". */}
-              {(composer ? prompts.filter((chip) => !chip.booking).slice(0, 2) : prompts).map((chip) => (
+              {(composer || phoneRest ? prompts.filter((chip) => !chip.booking).slice(0, 2) : prompts).map((chip) => (
                 <button
                   key={chip.label}
                   type="button"
@@ -870,7 +939,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                   disabled={isLoading && !chip.booking}
                   aria-label={chip.booking ? undefined : chip.ariaLabel ?? chip.label}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-xs transition-colors hover:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-50",
+                    "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs transition-colors hover:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-50",
                     chip.booking
                       ? "border-secondary text-secondary bg-surface-container-lowest"
                       : "border-outline-variant bg-surface-container text-on-surface",
@@ -917,7 +986,14 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               onFree();
             }}
             // Open: the field sits in its own well (docs/rose-composer-ux.md, R1 to R5). At rest the bar itself is the field.
-            className={cn("flex gap-2", fieldOpen ? cn("rose-well mx-3 mb-2 items-end py-1.5 pl-2 pr-1.5", open ? "mt-3" : "mt-2.5") : "rose-bar h-[52px] items-center px-3 py-0 md:h-[48px]")}
+            // A phone at rest shows the same well, one line high: it reads as a field before anyone taps it.
+            className={cn("flex gap-2", fieldOpen ? cn("rose-well mx-3 mb-2 items-end py-1.5 pl-2 pr-1.5", open ? "mt-3" : "mt-2.5") : phoneRest ? "rose-well mx-3 mb-2 mt-2.5 h-[52px] items-center py-0 pl-1.5 pr-1.5" : "rose-bar h-[52px] items-center px-3 py-0 md:h-[48px]")}
+            // A click anywhere in the well, outside its buttons, puts the caret in the field.
+            onMouseDown={(e) => {
+              if ((e.target as HTMLElement).closest("button, textarea, input, a")) return;
+              const f = (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>("textarea, input[type=text]");
+              if (f) { e.preventDefault(); f.focus(); }
+            }}
           >
             {!open ? (
               <button
@@ -1068,7 +1144,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
           <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : fieldOpen ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">
-              {ROSE_DATA_SHORT.text} ·{" "}
+              {isPhone ? ROSE_DATA_SHORT.phoneText : ROSE_DATA_SHORT.text} ·{" "}
               <Link
                 to={ROSE_DATA_SHORT.href}
                 tabIndex={hidden ? -1 : undefined}
