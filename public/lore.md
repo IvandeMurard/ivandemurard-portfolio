@@ -16,7 +16,7 @@ The knowledge retiring technicians carry isn't in any manual.
 
 | Figure | What it measures | Source |
 |---|---|---|
-| 9,000 to 6,800 | New mechanic certificates issued in 2024, against annual retirements over the decade | United States, FAA-certificated mechanics. Around 9,000 new certificates in 2024; more than 68,000 mechanics reaching retirement age over ten years, about 6,800 a year. Source: ATEC Pipeline Report. |
+| 9,000 in / 6,800 out a year | New mechanic certificates issued in 2024, against annual retirements over the decade | United States, FAA-certificated mechanics. Around 9,000 new certificates in 2024; more than 68,000 mechanics reaching retirement age over ten years, about 6,800 a year. Source: ATEC Pipeline Report. |
 | 35% | Share of the maintenance workforce over 55 | Germany. Estimate from the German aerospace industries association, reported in trade press; primary report not consulted. |
 | −30% | Target on time-to-autonomy for a junior on an engine type | Design target, not measured. No public benchmark exists for this interval in MRO. The lever is not working faster but removing unproductive time: waiting, escalating out of caution, redoing. |
 

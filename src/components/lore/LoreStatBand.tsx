@@ -104,13 +104,14 @@ export const LoreStatBand = () => (
     <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 list-none p-0 m-0">
       <li data-reveal-child>
         <SourceNote
-          title="9,000 to 6,800"
+          title="9,000 in / 6,800 out a year"
           note="United States, FAA-certificated mechanics. Around 9,000 new certificates in 2024; more than 68,000 mechanics reaching retirement age over ten years, about 6,800 a year. Source: ATEC Pipeline Report."
         >
-          <span className={figureClass}>
-            <CountUp value={9000} separator />
-            <span className="text-secondary not-italic font-body text-xl mx-2 align-middle">to</span>
-            <CountUp value={6800} separator />
+          {/* Each figure names its flow, so a frame caught mid count-up still reads: mechanics in, mechanics out. */}
+          <span className={cn(figureClass, "flex flex-wrap items-baseline gap-x-2 gap-y-1")}>
+            <span className="whitespace-nowrap"><CountUp value={9000} separator /><span className="ml-1.5 font-body text-xl not-italic text-secondary">in</span></span>
+            <span aria-hidden="true" className="font-body text-xl not-italic text-outline">/</span>
+            <span className="whitespace-nowrap"><CountUp value={6800} separator /><span className="ml-1.5 font-body text-xl not-italic text-secondary">out a year</span></span>
           </span>
           <span className="mt-3 block text-sm text-on-surface-variant leading-relaxed border-b border-dotted border-secondary pb-1">
             New mechanic certificates issued in 2024, against annual retirements over the decade.
