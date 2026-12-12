@@ -90,3 +90,12 @@ From userose.ai's menu (New conversation, Copy transcript) and its persistent "B
 On screens of 1280 px and more, the open conversation as a full-height panel on the right, so the page Rose cites stays readable beside it. To weigh before building: the right-hand rails of the case pages, the page's bottom reserve, focus and the Listen player. Worth it if conversations are often long (questions per session in Rose's events).
 
 Header on phones (decided by Ivan, 12 Dec 2026): with a conversation and its menu, "Ivan's contextual agent" needs 203 px and had 168 at 390 px. The "⌄" button is hidden below `md`: on a phone "×" does the same (it folds the dock, the conversation and the draft stay) and the handle folds on a swipe. Result: one line from 390 px wide, two at 375 and 320 px. From `md` up, unchanged.
+
+## 11. How starters are written (decided by Ivan, 12 Dec 2026)
+
+- **Short and plain.** At most 36 characters, in words a visitor knows before reading the page. The page's own vocabulary (grader, baseline, threshold, MCP, headless...) stays out of the label; the message sent to Rose may be more precise. `src/test/roseStarterRules.test.ts` holds both rules for every starter on the site.
+- **From the page's text.** Each section starter comes from that section. Nothing the page does not say.
+- **Top of a page.** One why-question that carries the page's claim, and one that applies it to the visitor's own case. Never a question the top of the page already answers: a status, a summary, the takeaways.
+- **Two per section.** Utility sections (FAQ, sources, contact, education, "Apply this") keep the page's top starters. So does a section too short to ever be the one in view.
+- **No repeats** of a page's own "Ask Rose" block.
+- **"You" means Rose.** A starter never says "you" for Ivan.
