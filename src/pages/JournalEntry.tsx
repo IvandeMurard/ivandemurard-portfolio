@@ -29,6 +29,7 @@ import { GraderStepper } from "@/components/journal/GraderStepper";
 import { CardGrid } from "@/components/journal/CardGrid";
 import { AskRose } from "@/components/journal/AskRose";
 import { PyramidDiagram } from "@/components/journal/PyramidDiagram";
+import { LayerStack } from "@/components/journal/LayerStack";
 import { ShareRow } from "@/components/journal/ShareRow";
 import { EntryActions } from "@/components/journal/EntryActions";
 import { CoverageMatrix } from "@/components/journal/CoverageMatrix";
@@ -535,6 +536,14 @@ const JournalEntry = () => {
       if (block.kind === "peak") {
         flush();
         out.push(<NotePeak key={`peak-${i}`} block={block} />);
+      } else if (block.kind === "pyramid") {
+        // The stack needs the width of the whole article: a band, like a peak, over the contents rail.
+        flush();
+        out.push(
+          <section key={`stack-${i}`} aria-label="The reliability pyramid, from the foundation up" className="relative my-16 ml-[calc(50%-50vw)] w-screen max-w-none bg-surface px-6 md:px-12">
+            <div className="mx-auto w-full max-w-[61rem]"><LayerStack layers={block.layers} /></div>
+          </section>,
+        );
       } else run.push(i);
     }
     flush();

@@ -99,3 +99,13 @@ Header on phones (decided by Ivan, 12 Dec 2026): with a conversation and its men
 - **Two per section.** Utility sections (FAQ, sources, contact, education, "Apply this") keep the page's top starters. So does a section too short to ever be the one in view.
 - **No repeats** of a page's own "Ask Rose" block.
 - **"You" means Rose.** A starter never says "you" for Ivan.
+
+## 12. The dock follows a figure's steps (12 Dec 2026)
+
+Ivan's reference: userose.ai, where each step of a figure (its tabs) carries its own two questions. First use: the reliability pyramid of the evaluation note, now a stack that builds from the base up as the page scrolls (`LayerStack`).
+
+- **Rule:** the section in view is the last element above the upper third of the viewport among `main h2[id]`, `[data-rose-section]` (a figure step: its id, with `data-rose-heading` for the placeholder) and `[data-rose-section-end]` (after the figure, back to the h2 it sits in). The list is read on every pick, so a figure may swap its markup after load.
+- **Ids are real anchors** (`#pyramid-base`, `#pyramid-layer-1` ...), since Rose may link to the section in view.
+- **Starters:** two per layer, under the starter rules of §11, keyed with `layerStepId()` (`src/content/layerSteps.ts`).
+- **Pinned only** from 1024 px wide and 720 px tall, with motion allowed. Elsewhere every layer is open in a list, so nothing is shown only to people who scroll. The pinned stage keeps its content above the dock (`--rose-dock-reserve`).
+- **No dashes for layers not reached yet:** a dashed line means Synthetic PoC on this site. They are only paler.
