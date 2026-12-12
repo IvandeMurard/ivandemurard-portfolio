@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { existsSync } from "node:fs";
-import { CLOSE, GOT_WRONG, IDEA, MILESTONES, NEXT, FAQ, REPO_URL, SIX, TRUST, TLDR } from "@/components/rose/RoseCaseStudy";
+import { GOT_WRONG, IDEA, MILESTONES, NEXT, FAQ, REPO_URL, SIX, TRUST, TLDR } from "@/components/rose/RoseCaseStudy";
 import { CONTACT } from "@/content/site";
 
 // Copy deck v2 is the copy source. What v2 leaves unchanged (vignettes, source lines, dates, the evaluation block,
@@ -66,12 +66,11 @@ describe("Rose case study §6.2 chapter 00", () => {
 
 describe("Rose case study §6.9 close", () => {
   it("uses only text that appears in deck v2", () => {
-    for (const s of [CLOSE.askLabel, CLOSE.askQuestion, CLOSE.line, CONTACT.kicker, CONTACT.heading, CONTACT.subline]) expect(deck, s).toContain(s);
+    for (const s of [CONTACT.kicker, CONTACT.heading, CONTACT.subline]) expect(deck, s).toContain(s);
     expect(deck).toContain(Object.values(CONTACT.buttons).join(" · "));
   });
-  it("hard-codes no destination in the Ask Rose block and has no em-dashes", () => {
-    expect(JSON.stringify(CLOSE)).not.toMatch(/https?:|mailto:|\.pdf/);
-    expect(JSON.stringify(CLOSE) + JSON.stringify(CONTACT)).not.toContain("\u2014");
+  it("has no em-dashes in the Contact block", () => {
+    expect(JSON.stringify(CONTACT)).not.toContain("\u2014");
   });
 });
 

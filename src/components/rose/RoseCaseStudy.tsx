@@ -347,7 +347,7 @@ export const TRUST = {
       title: "What is kept and sent",
       items: [
         { mark: "Built", parts: ["Your conversation stays in this tab for 60 minutes, or until you reload the page."] },
-        { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage."] },
+        { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage."] },
         { mark: "Built", parts: ["Booking opens the calendar and nothing else. No transcript travels with it."] },
         // Listen (voice). Wording given by Ivan on 21 Nov 2026, changed on 11 Dec 2026 when answers read aloud were paused; keep it identical on /privacy (first paragraph of Listen) and in docs/rose-case-study-copy-v2.md.
         { mark: "Built", parts: ["For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files."] },
@@ -660,7 +660,7 @@ const NextBody = () => (
 export const FAQ = [
   { q: "What does Rose answer from?", a: "Rose answers from the same Markdown pages the MCP server reads, with one or two links to them." },
   { q: "What can Rose do today?", a: "Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book." },
-  { q: "Is my conversation kept?", a: "Your conversation stays in this tab for 60 minutes, or until you reload the page. Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage." },
+  { q: "Is my conversation kept?", a: "Your conversation stays in this tab for 60 minutes, or until you reload the page. Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage." },
   { q: "What happens when I book a call?", a: "Booking opens the calendar and nothing else. No transcript travels with it." },
   { q: "Can Rose overstate a project?", a: "Rose keeps each project's delivery status: she never turns planned into done, or sandbox into production." },
   { q: "What is still unproven?", a: "Whether an answer that stays faithful to the sources helps each reader understand the work from their own angle." },
@@ -679,30 +679,14 @@ const FaqBody = () => (
   </div>
 );
 
-/* §6.9 Close. Copy verbatim from docs/rose-case-study-copy-v2.md. The Contact block is shared (src/components/case/ContactBlock.tsx). */
-export const CLOSE = {
-  askLabel: "Ask Rose",
-  askQuestion: "What has Ivan actually built?",
-  line: "Start with the evidence. A human conversation is available when it adds context Rose cannot.",
-};
-
-const CLOSE_RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
-
-/* The Ask Rose block and the Contact block share the section-inverse background, so Day and Night have no seam. */
+/* §6.9 Close: the shared Contact block (src/components/case/ContactBlock.tsx), straight after the chapters. The Ask Rose
+   block that stood before it was removed (Ivan, 12 Dec 2026): the dock is on every screen already. */
 const RoseClose = () => (
   <>
     {/* The gradient fades from the page into the section-inverse colour, which this band supplies underneath. */}
-    <div aria-hidden="true" className="section-inverse relative h-32 md:h-40">
+    <div aria-hidden="true" className="section-inverse relative h-16 md:h-20">
       <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, hsl(var(--case-tint)), hsl(var(--case-tint) / 0))" }} />
     </div>
-    <section aria-label={CLOSE.askLabel} className="section-inverse px-8 pb-0 pt-4 text-center md:px-12">
-      <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-        <span className="border-b border-primary/30 pb-0.5 font-label text-kicker uppercase tracking-[0.12em] text-secondary">{CLOSE.askLabel}</span>
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { text: CLOSE.askQuestion } }))}
-          className={cn("font-headline text-xl text-primary underline underline-offset-4 hover:opacity-80", CLOSE_RING)}>{CLOSE.askQuestion}</button>
-      </p>
-      <p className="mt-6 font-body text-[15px] text-on-surface-variant">{CLOSE.line}</p>
-    </section>
     <ContactBlock blendFrom={null} />
   </>
 );

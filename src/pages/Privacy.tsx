@@ -66,7 +66,7 @@ const Privacy = () => (
         from general site link-click records. A reference click is not proof that its destination was read.
       </P>
       <P>
-        Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are
+        Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are
         masked before storage. Links and IP addresses are masked too. Masking works by pattern, so names are not
         masked and unusual formats may slip through: please avoid typing personal details you do not want recorded.
       </P>

@@ -125,6 +125,8 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 - **The card's question, as a button.** On a computer, the question icon sits in a tinted round button (gold border and fill) so it reads as something to press; on a phone, the same tinted circle leads the question. The icon stays `forum` (Ivan, 12 Dec 2026).
 - **Card titles, plain.** No icon box before a card's title: the title names the card (Ivan, 12 Dec 2026). At night, Rose's dock demo takes the cards' translucent surface rather than the navy it had.
 
+- **The end of /rose: Contact, then the footer.** The Ask Rose block before Contact is gone, the passage into Contact is shorter, and /rose has the site footer like every other page (Ivan, 12 Dec 2026). Every surface of the data contract (FAQ, Trust, /privacy, Rose's own knowledge, the copy decks) now says "Emails, phone numbers and addresses are masked before storage." (Ivan, 12 Dec 2026); card numbers and IBANs are still masked by the code, the copy just no longer lists them.
+
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 
 The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.
