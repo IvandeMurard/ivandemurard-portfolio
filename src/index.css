@@ -586,6 +586,10 @@
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
 
+  /* A TL;DR's cards swipe sideways on a phone, without a scrollbar. */
+  .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
+  .tldr-swipe::-webkit-scrollbar { display: none; }
+
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.
      Tokens are re-scoped locally so children keep using semantic classes. */
   .section-inverse {

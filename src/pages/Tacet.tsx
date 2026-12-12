@@ -1,3 +1,5 @@
+import { CaseTldr } from "@/components/case/CaseTldr";
+import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, metrics, status).
 // If you change facts here, also update public/tacet.md and public/llms-full.txt.
@@ -184,6 +186,7 @@ const Tacet = () => (
 
       <CaseAnchors current="tacet" entries={AETHERIX_ANCHORS} columns={4} more={{ to: "/architecture", text: "How these systems fit together: the architecture note" }} />
 
+      <CaseTldr id="tacet-tldr" cards={CASE_TLDR.tacet} className="mb-12 md:mb-16" />
       {/* Project Info */}
       <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16">
         <div className="grid md:grid-cols-5 gap-8 py-12 border-y border-outline-variant">

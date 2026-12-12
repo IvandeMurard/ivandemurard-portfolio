@@ -64,5 +64,11 @@
     "pattern": "mood-word",
     "text": "quietly",
     "reason": "temporary, same as the entry for listenSummaries.ts: the mirror prints the validated spoken summary; both entries go when the new take without this word is recorded"
+  },
+  {
+    "file": "src/content/caseTldr.ts",
+    "pattern": "mood-word",
+    "text": "quiet",
+    "reason": "a quiet room is the guest's literal request, quoted from the Anima page (Anima.tsx, the amnesia example); not a mood word. Added 12 Dec 2026, for Ivan's review"
   }
 ]
