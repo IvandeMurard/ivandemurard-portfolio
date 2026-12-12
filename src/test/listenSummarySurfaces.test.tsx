@@ -14,6 +14,7 @@ import { JOURNAL_ENTRIES } from "@/content/journal";
 import {
   LISTEN_SECTION_HEADING, LISTEN_SUMMARIES, formatRecordedLength, formatValidatedOn, listenSummaryBySlug, listenSummaryFor, listenSummaryNotice, listenSummarySection,
 } from "@/content/listenSummaries";
+import { displayParagraphs } from "@/content/listenParagraphs";
 import getJournalEntry from "../lib/mcp/tools/get-journal-entry";
 import listJournal from "../lib/mcp/tools/list-journal";
 import getCaseStudy from "../lib/mcp/tools/get-case-study";
@@ -103,7 +104,8 @@ describe("Every summary is said word for word on its page", () => {
       expect(block!.querySelector("h2")?.textContent).toBe("Listen summary");
       expect(block!.querySelector("[data-listen-notice]")?.textContent).toBe(listenSummaryNotice(s));
       const shown = [...block!.querySelectorAll("[data-listen-text] p")].map((p) => norm(p.textContent ?? ""));
-      expect(shown).toEqual(paragraphs(s.text));
+      expect(shown).toEqual(displayParagraphs(slug, s).map(norm));
+      expect(shown.join(" ")).toBe(norm(s.text));
       // Closed by default; a plain <details>, so "Transcript" opens it with no JavaScript. The audio file is linked inside.
       const details = block!.querySelector("details");
       expect(details?.hasAttribute("open")).toBe(false);

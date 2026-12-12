@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listenSummaryBySlug } from "@/content/listenSummaries";
 import { loadSummaryAudio } from "@/components/rose/listen/listenClient";
+import type { ListenWord } from "@/components/rose/listen/listenAlign";
 import type { ListenEntry } from "@/components/rose/roseEvents";
 import type { ListenRequest } from "./ListenProvider";
 
@@ -15,15 +16,24 @@ export const summaryRequest = (slug: string, entry: ListenEntry, opts: { title?:
   return { id: `summary:${slug}`, kind: "summary", title: opts.title ?? pageTitle(), entry, load: () => loadSummaryAudio(slug), fallbackText: s.text, openPlayer: opts.openPlayer };
 };
 
-const barsCache = new Map<string, Promise<number[] | null>>();
-/** The 72 bars of a recorded summary, for a row that is not playing. null until loaded, and when the take has none. */
-export const useSummaryBars = (slug: string): number[] | null => {
-  const [bars, setBars] = useState<number[] | null>(null);
+type SummaryTake = { bars: number[] | null; words: ListenWord[] | null };
+const takeCache = new Map<string, Promise<SummaryTake>>();
+/** The recorded take of a summary, fetched once per page load: its bars and its word timings. */
+const useSummaryTake = (slug: string): SummaryTake | null => {
+  const [take, setTake] = useState<SummaryTake | null>(null);
   useEffect(() => {
     let dead = false;
-    if (!barsCache.has(slug)) barsCache.set(slug, loadSummaryAudio(slug).then((d) => d.bars ?? null).catch(() => null));
-    void barsCache.get(slug)!.then((b) => { if (!dead) setBars(b); });
+    if (!takeCache.has(slug)) {
+      takeCache.set(slug, loadSummaryAudio(slug).then((d) => ({ bars: d.bars ?? null, words: d.words })).catch(() => ({ bars: null, words: null })));
+    }
+    void takeCache.get(slug)!.then((t) => { if (!dead) setTake(t); });
     return () => { dead = true; };
   }, [slug]);
-  return bars;
+  return take;
 };
+
+/** The 72 bars of a recorded summary, for a row that is not playing. null until loaded, and when the take has none. */
+export const useSummaryBars = (slug: string): number[] | null => useSummaryTake(slug)?.bars ?? null;
+
+/** The word timings of a recorded summary, one per word of its text: where "play from here" starts. null until loaded or without a take. */
+export const useSummaryTimings = (slug: string): ListenWord[] | null => useSummaryTake(slug)?.words ?? null;

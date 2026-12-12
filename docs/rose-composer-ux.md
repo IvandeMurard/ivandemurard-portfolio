@@ -125,6 +125,8 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 - **The card's question, as a button.** On a computer, the question icon sits in a tinted round button (gold border and fill) so it reads as something to press; on a phone, the same tinted circle leads the question. The icon stays `forum` (Ivan, 12 Dec 2026).
 - **Card titles, plain.** No icon box before a card's title: the title names the card (Ivan, 12 Dec 2026). At night, Rose's dock demo takes the cards' translucent surface rather than the navy it had.
 
+- **The transcript, readable and following the voice.** Open, the transcript is set in the sans at 15 px (the site's reading serif had taken it over), in short paragraphs, with **Hide** at the top right of its header, next to "Listen summary" (Ivan, 12 Dec 2026). Rose's text is one block in the source: it is broken on screen before the sentences listed in `src/content/listenParagraphs.ts`, so the validated text, its hash, the audio, the mirrors and MCP stay word for word the same. While the voice reads, the paragraph being read stays in full ink and the others soften; each paragraph's start time sits in the margin, from the recorded take's word timings, and a click on the time or the paragraph plays from there.
+
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 
 The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.
