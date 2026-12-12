@@ -128,6 +128,16 @@ describe("Every summary is said word for word on its page", () => {
     });
   }
 
+  it("on /rose, the row sits in the case opening beside the TL;DR pill, compact, and only once (Ivan, 12 Dec 2026)", () => {
+    const { container } = renderPage("rose");
+    const blocks = container.querySelectorAll('[data-listen-summary="rose"]');
+    expect(blocks.length).toBe(1);
+    const block = blocks[0];
+    expect(block.closest("[data-case-opening]"), "inside the deep panel").not.toBeNull();
+    expect(block.getAttribute("data-compact")).toBe("true");
+    expect(block.parentElement?.querySelector("#rose-tldr")?.textContent).toContain("TL;DR");
+  });
+
   it("a page without a summary has no block", () => {
     const other = JOURNAL_ENTRIES.find((e) => !listenSummaryFor(`/journal/${e.slug}`))!;
     const { container } = renderPage(other.slug);

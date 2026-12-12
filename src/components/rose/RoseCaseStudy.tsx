@@ -9,7 +9,6 @@ import { ContactBlock } from "@/components/case/ContactBlock";
 import { AnswerFormats, HeroDock, TestLoop } from "@/components/rose/RoseDemos";
 import { HowRoseWorks } from "@/components/rose/HowRoseWorks";
 import { ExternalMark } from "@/components/ui/ExternalMark";
-import { ListenRow } from "@/components/listen/ListenRow";
 import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { CARD_PROMPTS } from "@/content/rosePrompts";
 
@@ -322,7 +321,7 @@ const RoseHero = memo(({ reduced }: { reduced: boolean }) => (
         <h1 id="rose-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} />
+        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} listen="rose" />
       </div>
       <div className="min-w-0 lg:self-center"><HeroDock reduced={reduced} /></div>
     </div>
@@ -740,7 +739,6 @@ export const RoseCaseStudy = ({ reduced }: { reduced: boolean }) => {
 
       <div className="mx-auto max-w-7xl px-8 pt-16 md:px-12">
         <RoseHero reduced={reduced} />
-        <ListenRow slug="rose" className="mt-10 max-w-3xl" />
         <section aria-labelledby="rose-legend" className="mt-16 max-w-3xl">
           <h2 id="rose-legend" className={cn(LABEL, "text-on-surface-variant")}>How to read this case study</h2>
           <dl className="mt-3 space-y-1 font-body text-sm text-on-surface">
