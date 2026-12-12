@@ -139,6 +139,26 @@ export const CARD_PROMPTS: Record<string, Record<string, RosePrompt>> = {
     Today: p("What is Maison Lumen?", "On Aetherix: what is Maison Lumen, and what runs on it?", "technical"),
     "Still open": p("What would prove the forecast?", "On Aetherix: what would prove the forecast on a real hotel?", "technical"),
   },
+  // Approved by Ivan, 12 Dec 2026. On /rose, "you" is Rose, and each answer is in /rose.md, /lore.md or /tacet.md
+  // (Tacet's "Today" and "Still open" once its TL;DR is in the mirror).
+  "/rose": {
+    "The problem": p("What do you add to the page?", "On the Rose case study: the page is there to read, so what do you add to it, and what is still in design?", "exploring"),
+    "Six decisions": p("Which decision changed your job?", "On the Rose case study: which decision changed your job, from qualifying visitors to explaining the work?", "exploring"),
+    Today: p("Why record the summaries once?", "On the Rose case study: why record the page summaries once, and why are your answers not read aloud?", "exploring"),
+    "Still open": p("Do your answers help me understand?", "On the Rose case study: do your answers help me understand the work, and how sure are you of that?", "exploring"),
+  },
+  "/lore": {
+    "The problem": p("Why do search tools fall short?", "On Lore: why do tools that search manuals and procedures fall short?", "product"),
+    "The bet": p("Why never contradict the procedure?", "On Lore: why does Lore complete the procedure and never contradict it?", "product"),
+    Today: p("What do the 64 cases test?", "On Lore: what do the 64 cases test, and what is a safety miss?", "product"),
+    "Still open": p("What if the model degrades?", "On Lore: what would happen if the model degraded, with no monitoring in production?", "product"),
+  },
+  "/tacet": {
+    "The problem": p("What does a strike do to pricing?", "On Tacet: what does a strike, street works or a heatwave do to a hotel's pricing?", "product"),
+    "The bet": p("Who approves the pricing rules?", "On Tacet: who approves the pricing rules Tacet publishes, and how?", "product"),
+    Today: p("What does maintenance mode mean?", "On Tacet: what does maintenance mode mean for Tacet since July 2026?", "product"),
+    "Still open": p("What would a field test need?", "On Tacet: what would a test in the field, on real bookings, need?", "product"),
+  },
 };
 
 export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {

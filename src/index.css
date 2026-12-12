@@ -38,6 +38,9 @@
     --case-tint-compass: 40 52% 88%;          /* #f0e5cf, Paris limestone */
     --case-tint-sonor: 255 19% 92%;           /* #e8e6ee, dusk sky */
     --case-deep-aetherix: 22 46% 27%;         /* #644024, the case opening's deep panel: roasted umber */
+    --case-deep-rose: 10 40% 27%;             /* #612f29, Rose's copper, burnt */
+    --case-deep-lore: 208 32% 24%;            /* #29405a, Lore's steel, deep */
+    --case-deep-tacet: 88 18% 22%;            /* #384230, Tacet's sage, dark */
     --surface-bright: 42 41% 97%;
     --surface-dim: 45 7% 85%;                 /* #dbdad5 */
     --surface-container-lowest: 0 0% 100%;    /* #ffffff */
@@ -215,6 +218,9 @@
     --case-tint-compass: 36 26% 11%;          /* #241e15 */
     --case-tint-sonor: 257 11% 13%;           /* #1f1d24 */
     --case-deep-aetherix: 24 38% 19%;         /* #43301e, lighter than the night page so the panel still stands apart */
+    --case-deep-rose: 10 32% 19%;             /* #402521 */
+    --case-deep-lore: 208 28% 18%;            /* #212f3b */
+    --case-deep-tacet: 88 15% 17%;            /* #2b3225 */
     --surface-bright: 32 14% 14%;
     --surface-dim: 32 14% 8%;
     --surface-container-lowest: 32 14% 9%;
@@ -619,6 +625,8 @@
     --on-surface: 36 30% 94%; --on-surface-variant: 36 30% 89%;
     --outline-variant: 30 22% 60%; --outline: 30 22% 66%;
     --surface: 22 40% 18%; --surface-container: 22 38% 21%;
+    /* Quiet controls inside (Read with AI, Share, a glossary term) sit on the panel's own colour, not on white. */
+    --surface-container-lowest: var(--case-deep); --surface-container-low: var(--case-deep);
     color: hsl(var(--on-surface));
     background: linear-gradient(155deg, color-mix(in oklab, hsl(var(--case-deep)) 90%, white) 0%, hsl(var(--case-deep)) 45%, color-mix(in oklab, hsl(var(--case-deep)) 70%, black) 100%);
   }
@@ -627,9 +635,19 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }
+  .case-opening-rose { --case-deep: var(--case-deep-rose); }
+  .case-opening-lore { --case-deep: var(--case-deep-lore); }
+  .case-opening-tacet { --case-deep: var(--case-deep-tacet); }
+  /* Rose's dock demo keeps its light card in Day (bg-primary, re-scoped light here), its ink in the panel's colour. */
+  .case-opening [data-rose-hero] { --on-primary: var(--case-deep); }
   .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
+  /* Aetherix's opening is held to that height, because its demo fills the column. The others grow past it if their
+     content needs more, rather than being cut: there the dock overlaps the panel's foot, as it does everywhere else. */
   @media (min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) {
-    .case-opening { height: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); }
+    .case-opening { --case-opening-h: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); min-height: var(--case-opening-h); }
+    .case-opening-aetherix { height: var(--case-opening-h); }
+    /* On /rose the dock waits for the hero's own dock demo to scroll away: nothing to end above, so natural height. */
+    .case-opening-rose { min-height: 0; }
   }
 
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.

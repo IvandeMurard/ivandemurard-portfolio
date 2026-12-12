@@ -1,4 +1,5 @@
-import { CaseTldr } from "@/components/case/CaseTldr";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
+import { CARD_PROMPTS } from "@/content/rosePrompts";
 import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, status).
@@ -76,53 +77,43 @@ const Lore = () => (
         },
       ]}
     />
-    <div className="pt-32">
-      {/* Hero */}
-      <Reveal as="header" className="px-6 md:px-12 mb-12 md:mb-16">
-        <div className="max-w-screen-2xl mx-auto flex flex-col lg:flex-row items-end gap-12 lg:gap-16">
-          <div className="flex-1">
-            <span
-              data-reveal-child
-              className="text-secondary font-label uppercase tracking-[0.2em] text-kicker mb-6 block"
-            >
-              Case Study / Voice AI
-            </span>
-            <h1
-              data-reveal-child
-              style={{ ["--reveal-delay" as string]: "120ms" }}
-              className="headline-ink font-headline text-5xl md:text-7xl lg:text-8xl text-heading italic leading-[0.95] tracking-tight mb-6"
-            >
-              Lore
-            </h1>
-            <p
-              data-reveal-child
-              style={{ ["--reveal-delay" as string]: "200ms" }}
-              className="font-headline italic text-heading text-2xl md:text-3xl max-w-3xl leading-tight mb-6"
-            >
-              The knowledge retiring technicians carry isn't in any manual.
-            </p>
-            <p
-              data-reveal-child
-              style={{ ["--reveal-delay" as string]: "280ms" }}
-              className="text-on-surface-variant font-body text-lg max-w-2xl leading-relaxed"
-            >
-              A living memory for a trade that is handed down out loud.
-            </p>
-            <div data-reveal-child style={{ ["--reveal-delay" as string]: "380ms" }}>
-              <LoreHeroBadges />
-            </div>
-            <div data-reveal-child style={{ ["--reveal-delay" as string]: "440ms" }} className="mt-8">
-              <EntryActions title="Lore" markdownPath="/lore.md" variant="case" />
-            </div>
+    <div className="pt-[6.5rem]">
+      {/* The opening (docs/rose-composer-ux.md, section 13): hero and TL;DR in one deep panel in Lore's steel, above the
+          Rose dock on a computer. Nothing beside them: the cards run in one row on a wide screen. */}
+      <Reveal as="header" className="px-4 md:px-6 mb-12 md:mb-16">
+        <div data-case-opening className="case-opening case-opening-lore mx-auto flex max-w-[88rem] flex-col justify-center gap-4 rounded-[2rem] p-6 md:p-9 laptop:gap-3 laptop:p-7">
+          <span data-reveal-child className="text-secondary font-label uppercase tracking-[0.2em] text-kicker block">
+            Case Study / Voice AI
+          </span>
+          <h1
+            data-reveal-child
+            style={{ ["--reveal-delay" as string]: "120ms" }}
+            className="headline-ink font-headline text-5xl md:text-7xl text-heading italic leading-[0.95] tracking-tight"
+          >
+            Lore
+          </h1>
+          <p
+            data-reveal-child
+            style={{ ["--reveal-delay" as string]: "200ms" }}
+            className="font-headline italic text-heading text-2xl md:text-3xl max-w-3xl leading-tight"
+          >
+            The knowledge retiring technicians carry isn't in any manual.
+          </p>
+          <div data-reveal-child style={{ ["--reveal-delay" as string]: "280ms" }}>
+            <CaseOpeningTldr id="lore-tldr" cards={CASE_TLDR.lore} asks={CARD_PROMPTS["/lore"]} wide />
           </div>
-          <div className="hidden lg:flex flex-none items-center gap-4 text-secondary italic font-headline text-2xl pb-4">
-            <span>Scroll to Explore</span>
-            <Icon name="expand_more" className="animate-bounce" />
+          <div data-reveal-child style={{ ["--reveal-delay" as string]: "360ms" }} className="mt-1">
+            <EntryActions title="Lore" markdownPath="/lore.md" variant="case" />
           </div>
+        </div>
+        <div className="mx-auto mt-8 max-w-screen-2xl px-2 md:px-6">
+          <p className="text-on-surface-variant font-body text-lg max-w-2xl leading-relaxed">
+            A living memory for a trade that is handed down out loud.
+          </p>
+          <LoreHeroBadges />
         </div>
       </Reveal>
 
-      <CaseTldr id="lore-tldr" cards={CASE_TLDR.lore} className="mb-12 md:mb-16" />
       {/* Stat band */}
       <Reveal as="section" className="px-6 md:px-12 mb-12 md:mb-16">
         <div className="max-w-screen-2xl mx-auto">

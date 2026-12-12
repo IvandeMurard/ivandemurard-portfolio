@@ -7,6 +7,8 @@ import { RoseDock } from "@/components/rose/RoseDock";
 import { resetRoseChat, setRoseOpen } from "@/components/rose/roseSession";
 import { CARD_PROMPTS, SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
 import { TLDR } from "@/content/aetherixCase";
+import { CASE_TLDR } from "@/content/caseTldr";
+import { TLDR as ROSE_TLDR } from "@/components/rose/RoseCaseStudy";
 
 // The case opening (hero and TL;DR in one panel) is a deep panel in the case's colour, with its tokens re-scoped to a
 // light ink (index.css, .case-opening). Every ink it uses needs 4.5:1 on the panel, in both moods, at both ends of
@@ -32,19 +34,22 @@ const lum = (c: Rgb) => {
 };
 const ratio = (a: Rgb, b: Rgb) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
+// The four case studies that open on a deep panel, each in its own colour (Ivan, 12 Dec 2026).
+const CASES = ["aetherix", "rose", "lore", "tacet"] as const;
+
 describe("Case opening: the deep panel", () => {
   it("re-scopes the ink tokens and reads the case's deep colour", () => {
     for (const t of ["heading", "on-surface", "on-surface-variant", "secondary", "on-secondary"]) expect(opening).toMatch(new RegExp(`--${t}:`));
-    expect(css).toContain(".case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }");
+    for (const c of CASES) expect(css).toContain(`.case-opening-${c} { --case-deep: var(--case-deep-${c}); }`);
   });
 
-  for (const [mood, block] of Object.entries(blocks)) {
-    it(`keeps 4.5:1 for every ink on the panel, at both ends of its gradient (${mood})`, () => {
-      const deep = token(block, "case-deep-aetherix");
+  for (const [mood, block] of Object.entries(blocks)) for (const c of CASES) {
+    it(`keeps 4.5:1 for every ink on the ${c} panel, at both ends of its gradient (${mood})`, () => {
+      const deep = token(block, `case-deep-${c}`);
       // The gradient's light end mixes 10% white into the deep colour (approximated in sRGB here, oklab in the CSS).
       for (const ground of [deep, mix(deep, 0.9, 1), mix(deep, 0.7, 0)]) {
         for (const ink of ["heading", "on-surface", "on-surface-variant", "secondary"]) {
-          expect(ratio(token(opening, ink), ground), `${ink} on ${mood}`).toBeGreaterThanOrEqual(4.5);
+          expect(ratio(token(opening, ink), ground), `${ink} on ${c}, ${mood}`).toBeGreaterThanOrEqual(4.5);
         }
       }
       expect(ratio(token(opening, "on-secondary"), token(opening, "secondary"))).toBeGreaterThanOrEqual(4.5);
@@ -133,6 +138,23 @@ describe("Case opening: one question per TL;DR card", () => {
       expect(q.message.startsWith("On Aetherix: ")).toBe(true);
     }
   });
+
+  // Rose, Lore and Tacet open the same way (12 Dec 2026): one question per card, keyed by the card's title.
+  for (const [route, cards, prefix] of [
+    ["/rose", ROSE_TLDR, "On the Rose case study: "],
+    ["/lore", CASE_TLDR.lore, "On Lore: "],
+    ["/tacet", CASE_TLDR.tacet, "On Tacet: "],
+  ] as const) {
+    it(`gives each ${route} card its own question, none a repeat of a dock starter`, () => {
+      const asks = CARD_PROMPTS[route];
+      expect(Object.keys(asks).sort()).toEqual((cards as readonly (readonly [string, string])[]).map(([t]) => t).sort());
+      const dock = new Set([...getRosePrompts(route), ...Object.values(SECTION_PROMPTS[route] ?? {}).flat()].map((q) => q.label));
+      for (const q of Object.values(asks)) {
+        expect(dock.has(q.label), q.label).toBe(false);
+        expect(q.message.startsWith(prefix)).toBe(true);
+      }
+    });
+  }
 
   it("keeps the WhatsApp mock out of the running-prose type, so its bubbles stay at 13.5 px", () => {
     expect(css).toMatch(/main p:not\([^)]*\):not\(:where\([^)]*\.wa p\)\)/);
