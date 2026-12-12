@@ -31,6 +31,8 @@ import { ROSE_EMPTY_ANSWER, ROSE_PAUSED, ROSE_STATUS, type RoseStatus } from "@/
 import { isRoseUnavailableError } from "../../../supabase/functions/_shared/rose-provider";
 import { ROSE_BOOKING_LINE_PART } from "../../../supabase/functions/_shared/rose-booking-line";
 import { ExternalMark } from "@/components/ui/ExternalMark";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { roseTranscript, transcriptFileName, type TranscriptTurn } from "./roseTranscript";
 import { RoseWelcome, useRoseWelcome } from "./RoseWelcome";
 import { ListenPlayer } from "./listen/ListenPlayer";
 import { ListenMini } from "./listen/ListenMini";
@@ -150,6 +152,16 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-rose-bar]")?.focus());
   };
   const [confirmClear, setConfirmClear] = useState(false);
+  // A short confirmation under the field after a copy (2.5 s), read by screen readers.
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<number | undefined>(undefined);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const showNotice = (text: string) => {
+    setNotice(text);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 2500);
+  };
+  useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
   const [detectedIntent, setDetectedIntent] = useState<
     "product" | "technical" | "culture" | "exploring" | null
   >(null);
@@ -395,6 +407,39 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     window.open(CAL_URL, "_blank", "noopener,noreferrer");
   };
 
+  // The conversation as shown, for Copy and Download: no site commands (lights, record), no tool calls, no booking link.
+  const transcript = () => roseTranscript({
+    turns: messages.flatMap((m): TranscriptTurn[] => {
+      if ((m.metadata as { rose_local_control?: boolean } | undefined)?.rose_local_control) return [];
+      const text = renderText(m);
+      if (m.role === "user") return [{ role: "user", text }];
+      if (m.role !== "assistant") return [];
+      const shown = text ? stripLeakedRoseToolCalls(bookingSafeAnswer(text, !!findTool(m, "propose_booking"))) : "";
+      return [{ role: "assistant", text: shown.trim() ? normalizeRoseText(shown) : ROSE_EMPTY_ANSWER }];
+    }),
+    origin: window.location.origin,
+    path: pathname,
+    date: new Date(),
+  });
+  const copyConversation = async () => {
+    try {
+      await navigator.clipboard.writeText(transcript());
+      showNotice("Conversation copied as Markdown.");
+    } catch {
+      showNotice("Copy failed. Use Download as Markdown.");
+    }
+  };
+  const downloadConversation = () => {
+    const url = URL.createObjectURL(new Blob([transcript()], { type: "text/markdown;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = transcriptFileName(new Date());
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
+
   const onChip = (chip: RosePrompt) => {
     if (chip.booking) {
       openBooking();
@@ -601,27 +646,39 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 <CompassMark className="h-7 w-7 text-primary" />
                 <div className="flex flex-col">
                   <span className="font-headline italic text-base text-heading leading-none">Rose</span>
-                  <span className="text-kicker uppercase tracking-[0.18em] text-on-surface-variant">Ivan's site agent</span>
+                  <span className="text-kicker uppercase tracking-[0.18em] text-on-surface-variant">Ivan's contextual agent</span>
                 </div>
               </div>
               <div className="flex items-center gap-1">
               {messages.length > 0 && !paused ? (
-                confirmClear ? (
-                  <span className="flex items-center gap-1.5 text-xs text-on-surface-variant" role="group" aria-label="Confirm clearing the conversation">
-                    Clear?
-                    <button type="button" onClick={clearConversation} className="rounded-full border border-secondary px-2.5 py-0.5 text-secondary hover:bg-secondary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Yes</button>
-                    <button type="button" onClick={() => setConfirmClear(false)} className="rounded-full px-2 py-0.5 hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Cancel</button>
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmClear(true)}
-                    aria-label="Clear conversation"
-                    className="rounded-full px-2.5 py-1 text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-                  >
-                    Clear
-                  </button>
-                )
+                  <>
+                    <DropdownMenu modal={false}>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          ref={menuTriggerRef}
+                          type="button"
+                          aria-label="Conversation options"
+                          title="Conversation options"
+                          className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                        >
+                          <Icon name="menu" className="text-lg" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      {/* Escape closes the menu only, not the dock. */}
+                      <DropdownMenuContent align="end" className="z-[60] min-w-[13rem] rounded-xl border-outline-variant bg-surface-container-lowest text-on-surface" onEscapeKeyDown={(e) => e.stopPropagation()}>
+                        <DropdownMenuItem onSelect={() => { void copyConversation(); }} className="gap-2.5 focus:bg-surface-container focus:text-on-surface">
+                          <Icon name="content_copy" className="text-base text-on-surface-variant" />Copy conversation
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={downloadConversation} className="gap-2.5 focus:bg-surface-container focus:text-on-surface">
+                          <Icon name="download" className="text-base text-on-surface-variant" />Download as Markdown
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator className="bg-outline-variant" />
+                        <DropdownMenuItem onSelect={() => setConfirmClear(true)} className="gap-2.5 focus:bg-surface-container focus:text-on-surface">
+                          <Icon name="add_comment" className="text-base text-on-surface-variant" />New conversation
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </>
               ) : null}
               <Button
                 variant="ghost"
@@ -630,7 +687,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 onClick={fold}
                 aria-label="Minimise Rose and keep the conversation"
                 title="Minimise Rose and keep the conversation"
-                className="h-11 w-11 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                // Phones: hidden. There × does the same (the conversation and the draft stay) and the handle folds on a swipe;
+                // its room lets "Ivan's contextual agent" hold on one line from 390 px (docs/rose-composer-ux.md, section 9).
+                className="h-11 w-11 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface max-md:hidden"
               >
                 <Icon name="expand_more" className="text-lg" />
               </Button>
@@ -643,6 +702,15 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 <Icon name="close" className="text-lg" />
               </button>
               </div>
+            </div>
+          ) : null}
+
+          {/* Its own row under the header: on a phone the header has no room left for it. */}
+          {open && confirmClear && messages.length > 0 && !paused ? (
+            <div role="group" aria-label="Confirm starting a new conversation" className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-b border-outline-variant px-4 py-2 text-meta text-on-surface-variant md:px-5">
+              <span className="mr-auto">Start a new conversation? This one will be cleared.</span>
+              <button type="button" onClick={clearConversation} className="rounded-full border border-secondary px-3 py-1 text-secondary hover:bg-secondary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Yes</button>
+              <button type="button" autoFocus onClick={() => { setConfirmClear(false); requestAnimationFrame(() => menuTriggerRef.current?.focus()); }} className="rounded-full px-3 py-1 hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">Cancel</button>
             </div>
           ) : null}
 
@@ -820,6 +888,18 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             </div>
           ) : null}
 
+          {/* Once the starters are gone, "Book a call" stays reachable, quietly, just above the field, for the whole conversation. */}
+          {open && !paused && hasConversation && !miniView ? (
+            <div className="-mb-1.5 mt-2 px-4 md:px-5">
+              <button
+                type="button"
+                onClick={openBooking}
+                className="inline-flex min-h-6 items-center rounded-sm text-meta text-on-surface-variant underline underline-offset-2 hover:text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              >
+                <ExternalMark>Book a call</ExternalMark>
+              </button>
+            </div>
+          ) : null}
           {miniView ? <ListenMini onAsk={() => setOpen(true)} tabIndex={hidden ? -1 : undefined} /> : null}
           {(paused && open) || miniView ? null : welcome.candidate ? (
             <RoseWelcome welcome={welcome} onOpen={() => setOpen(true)} />
@@ -975,8 +1055,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             ) : null}
           </form>
           )}
-          {fieldOpen && dictation.message ? (
-            <p role="status" className="rose-legal px-4 pb-1 text-meta md:px-5">{dictation.message}</p>
+          {fieldOpen && (dictation.message || notice) ? (
+            <p role="status" className="rose-legal px-4 pb-1 text-meta md:px-5">{dictation.message ?? notice}</p>
           ) : null}
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
           <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : fieldOpen ? "pb-2.5" : "pb-2")}>

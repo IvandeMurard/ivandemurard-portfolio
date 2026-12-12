@@ -35,7 +35,18 @@ for (const mood of ["day", "dusk"] as const) {
         placeholder: getComputedStyle(el, "::placeholder").color,
       };
     });
-    const idle = await read();
+    // Every themed colour fades over 2.4 s (index.css), and Dusk is applied after load: measure once the colours hold still.
+    const settled = async () => {
+      let prev = await read();
+      for (let i = 0; i < 20; i++) {
+        await page.waitForTimeout(250);
+        const next = await read();
+        if (JSON.stringify(next) === JSON.stringify(prev)) return next;
+        prev = next;
+      }
+      return prev;
+    };
+    const idle = await settled();
     const card = parse(idle.card);
     const wellBg = over(parse(idle.wellBg), card);
     // WCAG 1.4.11: what identifies the field stands at 3:1 against its surroundings.
@@ -46,7 +57,7 @@ for (const mood of ["day", "dusk"] as const) {
 
     await field.focus();
     await expect.poll(async () => (await read()).border).not.toBe(idle.border);
-    const focused = await read();
+    const focused = await settled();
     expect(ratio(over(parse(focused.border), wellBg), wellBg), "focus border on the well").toBeGreaterThanOrEqual(3);
   });
 }
