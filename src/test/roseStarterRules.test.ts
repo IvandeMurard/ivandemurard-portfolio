@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
+import { CARD_PROMPTS, SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
 import { ARCHITECTURE_SECTIONS, CV_SECTIONS } from "@/content/pageSections";
 import { SECTION_INDEX } from "@/content/sectionIndex.generated";
 
@@ -19,6 +19,7 @@ const ROUTES = [
 const all = [
   ...ROUTES.flatMap((r) => getRosePrompts(r).filter((q) => !q.booking).map((q) => [r, q] as const)),
   ...Object.entries(SECTION_PROMPTS).flatMap(([r, m]) => Object.values(m).flat().map((q) => [r, q] as const)),
+  ...Object.entries(CARD_PROMPTS).flatMap(([r, m]) => Object.values(m).map((q) => [r, q] as const)),
 ];
 
 describe("Rose starters, site-wide", () => {

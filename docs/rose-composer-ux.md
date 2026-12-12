@@ -114,6 +114,6 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.
 
 - **The field in its well.** At rest a phone shows the same well as the computer, one line high, so the dock reads as a place to type before anyone taps it. A tap still opens the full dock with the keyboard up.
-- **Starters when the reader is still.** The chapter's two starters appear in one row, which scrolls sideways, once the page has not moved for 1.2 s. They fold away as soon as it scrolls again. A phone screen is too short to keep them up while reading.
+- **Starters when the reader is still.** The chapter's two starters appear in one row, which scrolls sideways, once the page has not moved for 1.2 s. They fold away as soon as it scrolls again. A phone screen is too short to keep them up while reading. At a case opening (section 13) a phone keeps the field only, until the opening has scrolled up.
 - **The chapter's name.** The placeholder reads "Ask about" and the chapter's name ("Ask Rose about" on a computer), to leave room before the ellipsis.
 - **Affordance, on both.** The well has a firmer border in `--outline`, a slight inset shadow, a text cursor over all of it, and a darker border on hover. A click anywhere in the well, outside its buttons, puts the caret in the field. The placeholder reads in `--on-surface-variant`.

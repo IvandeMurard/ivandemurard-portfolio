@@ -607,7 +607,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // Minimised on a computer, the bar stays a bar: no starters on focus.
   // A phone at rest: the field in its well, and the chapter's two starters in one row while the reader is still.
   const phoneRest = !open && !isDesktop && !paused && !miniView && !welcome.candidate;
-  const readerStill = useReaderStill(phoneRest && !hidden);
+  // At a case opening a phone keeps the field only: the opening is long, and starters would cover its TL;DR.
+  const readerStill = useReaderStill(phoneRest && !hidden && !openingInView);
   const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);

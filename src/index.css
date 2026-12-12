@@ -609,6 +609,8 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }
+  .case-opening .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
+  .case-opening .tldr-swipe::-webkit-scrollbar { display: none; }
   .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
   @media (min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) {
     .case-opening { height: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); }
@@ -1306,8 +1308,8 @@
 .field-card { background-color: hsl(var(--surface-container-lowest) / 0.6); }
 [data-mood="dusk"] .field-card { background-color: hsl(var(--on-surface) / 0.04); }
 
-/* Running prose site-wide. Labels, captions, figures and controls retain their interface type. */
-main p:not(.font-mono, .font-label, .font-headline, .text-sm, .text-xs, .text-meta, .text-kicker):not(:where(figure p, table p, [role="tablist"] p)),
+/* Running prose site-wide. Labels, captions, figures, controls and the WhatsApp mock (.wa) retain their interface type. */
+main p:not(.font-mono, .font-label, .font-headline, .text-sm, .text-xs, .text-meta, .text-kicker):not(:where(figure p, table p, [role="tablist"] p, .wa p)),
 main .reading-prose,
 .case-bg ul.font-body.text-base,
 .case-bg ul.font-body.text-lg {

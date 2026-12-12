@@ -5,7 +5,8 @@ import { MemoryRouter } from "react-router-dom";
 import { MoodProvider } from "@/components/MoodProvider";
 import { RoseDock } from "@/components/rose/RoseDock";
 import { resetRoseChat, setRoseOpen } from "@/components/rose/roseSession";
-import { getRosePrompts } from "@/content/rosePrompts";
+import { CARD_PROMPTS, SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
+import { TLDR } from "@/content/aetherixCase";
 
 // The case opening (hero and TL;DR in one panel) is a deep panel in the case's colour, with its tokens re-scoped to a
 // light ink (index.css, .case-opening). Every ink it uses needs 4.5:1 on the panel, in both moods, at both ends of
@@ -93,5 +94,21 @@ describe("Rose dock at a case opening", () => {
   it("on a taller screen, keeps the chapter's two starters", () => {
     mount(false);
     for (const s of starters) expect(screen.getByRole("button", { name: s.ariaLabel ?? s.label })).toBeInTheDocument();
+  });
+});
+
+describe("Case opening: one question per TL;DR card", () => {
+  it("gives each Aetherix card its own question, none a repeat of a dock starter", () => {
+    const cards = CARD_PROMPTS["/aetherix"];
+    expect(Object.keys(cards).sort()).toEqual(TLDR.map(([t]) => t).sort());
+    const dock = new Set([...getRosePrompts("/aetherix"), ...Object.values(SECTION_PROMPTS["/aetherix"] ?? {}).flat()].map((q) => q.label));
+    for (const q of Object.values(cards)) {
+      expect(dock.has(q.label), q.label).toBe(false);
+      expect(q.message.startsWith("On Aetherix: ")).toBe(true);
+    }
+  });
+
+  it("keeps the WhatsApp mock out of the running-prose type, so its bubbles stay at 13.5 px", () => {
+    expect(css).toMatch(/main p:not\([^)]*\):not\(:where\([^)]*\.wa p\)\)/);
   });
 });
