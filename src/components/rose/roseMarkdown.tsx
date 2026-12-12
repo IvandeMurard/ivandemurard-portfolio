@@ -115,7 +115,9 @@ const Plain = ({ children }: { children?: ReactNode }) => <p className="font-sem
 const components = {
   a: RoseLink,
   p: ({ children }: { children?: ReactNode }) => <p className="my-2 first:mt-0 last:mb-0">{children}</p>,
-  strong: ({ children }: { children?: ReactNode }) => <strong className="font-semibold">{children}</strong>,
+  // The one key phrase Rose bolds. At night it turns lamplight gold at 700 (index.css, .rose-strong): cream at 600 on
+  // the dark dock read too close to the body text (Ivan, 12 Dec 2026).
+  strong: ({ children }: { children?: ReactNode }) => <strong className="rose-strong font-semibold">{children}</strong>,
   ul: ({ children }: { children?: ReactNode }) => <ul className="my-2 list-disc space-y-1 pl-5">{children}</ul>,
   ol: ({ children }: { children?: ReactNode }) => <ol className="my-2 list-decimal space-y-1 pl-5">{children}</ol>,
   li: ({ children }: { children?: ReactNode }) => <li>{children}</li>,
