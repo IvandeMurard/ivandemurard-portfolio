@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
 import { LISTEN_SECTION_HEADING, formatClockLength, listenSummaryBySlug, listenSummaryNotice } from "@/content/listenSummaries";
 import { ROSE_STATUS } from "@/content/roseStatus";
 import { formatClock } from "@/components/rose/listen/listenAlign";
@@ -16,7 +17,7 @@ const miniBars = (bars: number[]): number[] => bars.filter((_, i) => i % 3 === 0
  * file is linked too. Every word comes from src/content/listenSummaries.ts, the same source as the dock, the Markdown
  * mirrors, llms-full.txt and MCP.
  */
-export const ListenRow = ({ slug, className = "" }: { slug: string; className?: string }) => {
+export const ListenRow = ({ slug, className = "", compact = false }: { slug: string; className?: string; compact?: boolean }) => {
   const summary = listenSummaryBySlug(slug);
   const L = useListenOptional();
   const position = useListenPosition();
@@ -41,11 +42,15 @@ export const ListenRow = ({ slug, className = "" }: { slug: string; className?: 
   };
 
   return (
-    <section aria-label={LISTEN_SECTION_HEADING} data-listen-summary={slug} className={className}>
+    <section aria-label={LISTEN_SECTION_HEADING} data-listen-summary={slug} data-compact={compact ? "true" : undefined}
+      className={cn(compact && "flex flex-wrap items-center gap-x-1 has-[details[open]]:basis-full", className)}>
       <div
         data-listen-row
         data-state={!mine ? "rest" : L!.ended ? "ended" : playing ? "playing" : "paused"}
-        className="flex h-16 items-center gap-3 rounded-full border border-[var(--listen-line)] bg-[var(--listen-row)] py-2 pl-2.5 pr-5 text-[color:var(--listen-ink)]"
+        className={cn(
+          "flex items-center gap-3 rounded-full border border-[var(--listen-line)] bg-[var(--listen-row)] text-[color:var(--listen-ink)]",
+          compact ? cn("h-[46px] pr-4", canPlay ? "pl-px" : "pl-4") : "h-16 py-2 pl-2.5 pr-5",
+        )}
       >
         {canPlay ? (
           <button
@@ -58,7 +63,7 @@ export const ListenRow = ({ slug, className = "" }: { slug: string; className?: 
           </button>
         ) : null}
         <p className="min-w-0 shrink text-[15px] font-medium leading-tight">{label}</p>
-        <span aria-hidden="true" data-listen-mini-wave className="hidden h-6 min-w-0 flex-1 items-center justify-between gap-[3px] sm:flex">
+        <span aria-hidden="true" data-listen-mini-wave className={compact ? "hidden" : "hidden h-6 min-w-0 flex-1 items-center justify-between gap-[3px] sm:flex"}>
           {small ? small.map((v, i) => (
             <span
               key={i}
@@ -75,8 +80,10 @@ export const ListenRow = ({ slug, className = "" }: { slug: string; className?: 
           {mine && L!.phase === "ready" && !L!.ended ? `${formatClock(position)} / ${formatClock(duration)}` : formatClockLength(summary.durationMs)}
         </span>
       </div>
-      <details className="group mt-2">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-sm px-1 text-meta text-[color:var(--listen-soft)] hover:text-[color:var(--listen-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--listen-kicker)] [&::-webkit-details-marker]:hidden">
+      <details className={compact ? "group open:basis-full" : "group mt-2"}>
+        <summary className={cn("inline-flex min-h-11 cursor-pointer items-center rounded-sm px-1 text-meta focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--listen-kicker)] [&::-webkit-details-marker]:hidden",
+          // Compact, it sits on the case opening's deep panel, whose ink tokens are re-scoped light.
+          compact ? "text-on-surface-variant hover:text-on-surface" : "text-[color:var(--listen-soft)] hover:text-[color:var(--listen-ink)]")}>
           Transcript <span aria-hidden="true" className="ml-1 transition-transform group-open:rotate-180 motion-reduce:transition-none">▾</span>
         </summary>
         <div className="mt-1 max-w-[42rem] rounded-2xl border border-[var(--listen-line)] bg-[var(--listen-row)] px-5 py-4">

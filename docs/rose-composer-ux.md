@@ -121,6 +121,8 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 - **Four openings, one component.** Aetherix, Rose, Lore and Tacet open this way, each panel in its own deep colour, derived from the case's tint (umber, burnt copper, steel, sage). The TL;DR is `CaseOpeningTldr`, and each card may carry one question for Rose (`CARD_PROMPTS`, under the rules of section 11).
 - **What sits beside the TL;DR.** Aetherix: its WhatsApp demo. Rose: her dock demo. Lore and Tacet: nothing (Ivan, 12 Dec 2026); their four cards run in one row on a wide screen.
 - **Held, or a floor.** Aetherix's panel is held to the height above the dock, because its demo fills the column. Lore's and Tacet's take it as a minimum, and grow rather than cut their text. Rose's keeps its natural height: on /rose the dock waits for the hero's dock demo to scroll away, so there is nothing to end above.
+- **Listen, beside the pill.** A page with a recorded summary shows its Listen row in the opening, compact, beside the TL;DR pill, with its transcript (Ivan, 12 Dec 2026). Among the case studies only /rose has one; the others keep the pill and its rule. A summary for another case needs Ivan's text first, then a recording.
+- **The card's question, as a button.** On a computer, the question icon sits in a tinted round button (gold border and fill) so it reads as something to press; on a phone, the same tinted circle leads the question. The icon stays `forum` (Ivan, 12 Dec 2026).
 
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 
