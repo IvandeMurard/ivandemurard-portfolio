@@ -21,7 +21,7 @@ describe("the conversation as Markdown", () => {
       turns: [{ role: "user", text: "What is Lore?" }, { role: "assistant", text: "**Lore** is voice first.\n\n- capture\n- query" }, { role: "assistant", text: "  " }],
       origin: "https://ivandemurard.com", path: "/lore", date: new Date(2026, 11, 12),
     });
-    expect(md.startsWith("# Conversation with Rose\n\nRose, Ivan's site agent · https://ivandemurard.com/lore · 12 Dec 2026\n\n---\n\n")).toBe(true);
+    expect(md.startsWith("# Conversation with Rose\n\nRose, Ivan's contextual agent · https://ivandemurard.com/lore · 12 Dec 2026\n\nRose's answers are written by an AI model: https://ivandemurard.com/privacy\n\n---\n\n")).toBe(true);
     expect(md).toContain("**You**\n\nWhat is Lore?\n\n**Rose**\n\n**Lore** is voice first.\n\n- capture\n- query\n");
     expect(md.match(/\*\*Rose\*\*/g)).toHaveLength(1);
     expect(md).not.toContain("—");

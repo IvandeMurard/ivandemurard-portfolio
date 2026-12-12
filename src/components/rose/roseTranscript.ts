@@ -19,7 +19,8 @@ export const roseTranscript = ({ turns, origin, path, date }: { turns: Transcrip
     .filter((t) => t.text.trim())
     .map((t) => `**${t.role === "user" ? "You" : "Rose"}**\n\n${absoluteLinks(t.text.trim(), origin)}`)
     .join("\n\n");
-  return `# Conversation with Rose\n\nRose, Ivan's site agent · ${origin}${path} · ${transcriptDate(date)}\n\n---\n\n${body}\n`;
+  // The file travels without the site: it carries the AI notice of /privacy with it.
+  return `# Conversation with Rose\n\nRose, Ivan's contextual agent · ${origin}${path} · ${transcriptDate(date)}\n\nRose's answers are written by an AI model: ${origin}/privacy\n\n---\n\n${body}\n`;
 };
 
 /** "rose-conversation-2026-12-12.md", the local date. */
