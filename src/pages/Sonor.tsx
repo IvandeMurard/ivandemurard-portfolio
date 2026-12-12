@@ -1,3 +1,5 @@
+import { CaseTldr } from "@/components/case/CaseTldr";
+import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, metrics, status).
 // If you change facts here, also update public/sonor.md and public/llms-full.txt.
@@ -178,6 +180,7 @@ const Sonor = () => {
         </div>
       </Reveal>
 
+      <CaseTldr id="sonor-tldr" cards={CASE_TLDR.sonor} className="mb-12 md:mb-16" />
       {/* The Hypothesis (Figma prototype) */}
       <section id="hypothesis" className="py-16 md:py-28 bg-surface scroll-mt-24">
         <div className="px-6 md:px-12 max-w-4xl mx-auto text-center">
