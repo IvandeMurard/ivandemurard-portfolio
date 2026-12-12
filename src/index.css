@@ -110,6 +110,14 @@
     --signal-stop: 4 65% 47%;
     --signal-dark: 228 6% 53%;                /* Stopped: neutral grey, never a colour of alarm */
     --inverse-ground: 215 100% 11%;           /* the navy of the inverted rooms; the ramps of a note's peak moment end on it */
+    /* The evaluation note's layer stack (LayerStack), top layer to base. Hues kept away from the signal colours
+       (go green, warn amber, stop red), which carry a status on this site: a layer's colour says nothing about it. */
+    --stack-0: 258 38% 52%;                   /* layer 5, dusk violet */
+    --stack-1: 196 46% 36%;                   /* layer 4, deep teal */
+    --stack-2: 330 32% 44%;                   /* layer 3, plum */
+    --stack-3: 72 34% 34%;                    /* layer 2, olive */
+    --stack-4: 210 38% 44%;                   /* layer 1, steel blue */
+    --stack-5: 215 62% 24%;                   /* base, navy */
 
     /* Case cards (/case-studies, reusable by case pages): a dark card in both moods, so the ink is fixed too. */
     --case-card: 30 24% 7%;
@@ -251,6 +259,12 @@
     --signal-stop: 4 85% 65%;
     --signal-dark: 225 7% 62%;
     --inverse-ground: 32 14% 7%;              /* Night: the dark of the inverted rooms */
+    --stack-0: 258 48% 74%;
+    --stack-1: 194 44% 62%;
+    --stack-2: 330 40% 70%;
+    --stack-3: 72 36% 60%;
+    --stack-4: 210 44% 70%;
+    --stack-5: 214 58% 76%;
     --tint-aetherix-hi: 31 58% 58%;
     --tint-aetherix-lo: 28 42% 28%;
     --tint-tacet-hi: 108 18% 52%;

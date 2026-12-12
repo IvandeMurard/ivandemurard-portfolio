@@ -4,6 +4,8 @@
  * The visible label is what the visitor sends; `message` adds page grounding.
  */
 
+import { layerStepId } from "@/content/layerSteps";
+
 export type RosePrompt = {
   label: string;
   message: string;
@@ -477,6 +479,31 @@ SECTION_PROMPTS["/journal/harnesses-graders-closed-loops"] = {
   "4-the-reliability-pyramid": [
     EV("What comes before any measure?", "what has to exist before anything can be measured?"),
     EV("What is still not measured?", "what is still not measured, and why does it matter?"),
+  ],
+  // The pyramid's layers, one scroll step each in the figure (LayerStack), read from the top layer down.
+  [layerStepId("Base")]: [
+    EV("What is a case set?", "what is a case set, and why can nothing above the base be measured without it?"),
+    EV("What counts as a bad output?", "how is a bad output defined before any test runs?"),
+  ],
+  [layerStepId("Layer 1")]: [
+    EV("How is the forecast checked?", "how is the forecast checked against the covers actually served?"),
+    EV("Why a synthetic series for now?", "why is the forecast checked on a synthetic series today, and what changes with a pilot?"),
+  ],
+  [layerStepId("Layer 2")]: [
+    EV("How are the answers checked?", "what do Lore's ten graders check in each answer?"),
+    EV("When should the agent refuse?", "when should the agent refuse to answer, and how is that checked?"),
+  ],
+  [layerStepId("Layer 3")]: [
+    EV("Why parse the manager's reply?", "why does parsing the manager's free-text reply matter for the whole loop?"),
+    EV("Why isn't it measured yet?", "why is the reply parser's model not measured yet?"),
+  ],
+  [layerStepId("Layer 4")]: [
+    EV("What makes a passage relevant?", "how is it measured whether the passages handed to the model were relevant?"),
+    EV("What is Lore missing here?", "what is Lore missing at the memory recall layer?"),
+  ],
+  [layerStepId("Layer 5")]: [
+    EV("What is an ablation, simply?", "what is a trust KPI ablation, in simple words?"),
+    EV("Why does no product run it yet?", "why does neither product run this layer yet?"),
   ],
   "5-evaluation-as-a-contract": [
     EV("Why write the tests before the code?", "why write the case set before the first line of model code?"),

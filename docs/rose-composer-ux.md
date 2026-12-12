@@ -100,6 +100,16 @@ Header on phones (decided by Ivan, 12 Dec 2026): with a conversation and its men
 - **No repeats** of a page's own "Ask Rose" block.
 - **"You" means Rose.** A starter never says "you" for Ivan.
 
+## 12. The dock follows a figure's steps (12 Dec 2026)
+
+Ivan's reference: userose.ai, where each step of a figure (its tabs) carries its own two questions. First use: the reliability pyramid of the evaluation note, now a stack of plates read from the top of the page down as it scrolls (`LayerStack`), each layer in its own colour.
+
+- **Rule:** the section in view is the last element above the upper third of the viewport among `main h2[id]`, `[data-rose-section]` (a figure step: its id, with `data-rose-heading` for the placeholder) and `[data-rose-section-end]` (after the figure, back to the h2 it sits in). The list is read on every pick, so a figure may swap its markup after load.
+- **Ids are real anchors** (`#pyramid-base`, `#pyramid-layer-1` ...), since Rose may link to the section in view.
+- **Starters:** two per layer, under the starter rules of §11, keyed with `layerStepId()` (`src/content/layerSteps.ts`).
+- **Pinned only** from 1024 px wide and 720 px tall, with motion allowed. Elsewhere every layer is open in a list, so nothing is shown only to people who scroll. The pinned stage keeps its content above the dock (`--rose-dock-reserve`).
+- **No dashes, no signal colours:** a dashed line means Synthetic PoC on this site, and green, amber and red carry a status. The layer colours (`--stack-0` to `--stack-5`) avoid both; plates already read fade, plates ahead wait in grey.
+
 ## 13. The dock at a case opening (decided by Ivan, 12 Dec 2026)
 
 A case study opens on one deep panel: the hero, the TL;DR and the product beside them (Aetherix first; then Rose, Lore and Tacet). On a computer the panel ends above the dock.
