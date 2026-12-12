@@ -39,7 +39,7 @@ const PRINCIPLES = [
   },
   {
     title: "Human interactions first",
-    body: "Technology should give time back to people. The best automation lets a host be more present. Automation can also cost time: a tool that asks too often spends the attention it was meant to save. I weigh what it takes from people against what it removes.",
+    body: "The best automation lets a host be more present. It has to give back more time than it takes: a tool that asks too often spends the attention it was meant to save.",
   },
   {
     title: "0 to 1 craft",
