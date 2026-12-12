@@ -71,23 +71,27 @@ const ROUTES: Array<{ match: string; prefix?: boolean; prompts: RosePrompt[] }> 
     p("Show me how the notes connect to the projects.", "Show me how the five Field Notes connect to the projects on this site.", "technical"),
   ] },
   { match: "/journal/harnesses-graders-closed-loops", prompts: [
-    p("What should block an agent release?", "On the evaluation note: what should block an agent release?", "technical"),
-    p("How would I apply this to my own agent?", "On the evaluation note: how would I apply this to my own agent?", "technical"),
+    p("Why fail a run with 61 of 64 right?", "On the evaluation note: why was a run with 61 answers out of 64 right declared a failure?", "technical"),
+    p("How do I apply this to my agent?", "On the evaluation note: how would I apply this to my own agent?", "technical"),
   ] },
   { match: "/journal/agent-boundaries-aetherix", prompts: [
-    p("Where should human approval sit?", "On the boundaries note: where should human approval sit?", "technical"),
-    p("How does this decision change hotel operations?", "On the boundaries note: how does this decision change hotel operations?", "technical"),
+    p("Why not one model for everything?", "On the boundaries note: why not let one model both predict and act?", "technical"),
+    p("Where would I draw the line?", "On the boundaries note: how would I decide where to draw this line in my own agent?", "technical"),
   ] },
   { match: "/journal/whose-truth-is-the-ground-truth", prompts: [
-    p("Why isn't approval ground truth?", "On the ground-truth note: why isn't approval ground truth?", "technical"),
-    p("What can Aetherix actually learn from?", "On the ground-truth note: what can Aetherix actually learn from today?", "technical"),
+    p("Isn't the guest count the truth?", "On the ground-truth note: isn't the real guest count, the next day, the truth?", "technical"),
+    p("What should my product learn from?", "On the ground-truth note: how do I decide which truth my own product may learn from without a human?", "technical"),
   ] },
   { match: "/journal/one-text-three-readers", prompts: [
     p("What does each reader of a page get?", "On the three-readers note: what does each reader of a page actually get?", "technical"),
-    p("How does Rose read the same text as agents?", "On the three-readers note: how does Rose read the same text as outside agents?", "technical"),
+    p("How do I check what agents see?", "On the three-readers note: how would I check what agents actually get from my own site?", "technical"),
+  ] },
+  { match: "/journal/decision-ledger", prompts: [
+    p("Why isn't a recommendation a result?", "On the Decision Ledger note: why isn't a recommendation a result?", "technical"),
+    p("How do I apply this to my agent?", "On the Decision Ledger note: how would I apply this to my own agent?", "technical"),
   ] },
   { match: "/journal/", prefix: true, prompts: [
-    p("Summarise this note in 3 points", "Summarise this field note in 3 points.", "exploring"),
+    p("How do I apply this to my project?", "How would I apply this field note to my own project?", "technical"),
     p("Where is this applied?", "Where is this field note applied in the projects on this site?", "technical"),
   ] },
   { match: "/lore", prompts: [
@@ -364,5 +368,174 @@ SECTION_PROMPTS["/lore"] = {
   "role-heading": [
     LO("What was built at the hackathon?", "what was built during the hackathon, and what came after?"),
     LO("Is the hackathon build still what runs?", "is the hackathon build what runs today?"),
+  ],
+};
+
+/** Field Notes: starters drawn from the note's own text, keyed by its h2 ids. */
+const DL = (label: string, message: string): RosePrompt => p(label, `On the Decision Ledger note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/decision-ledger"] = {
+  "one-service": [
+    DL("What does each number tell me?", "in the breakfast example, what does each of the three numbers tell me?"),
+    DL("Was the right team on shift?", "the forecast was closer than the manager: does that mean the right team was on shift?"),
+  ],
+  "feedback-loops": [
+    DL("Why separate feedback from results?", "why keep a manager's feedback separate from the measured outcome?"),
+    DL("Who counts the guests served?", "where should the observed guest count come from?"),
+  ],
+  "record-contract": [
+    DL("How is this unlike a chat log?", "how is a Decision Ledger different from a conversation log?"),
+    DL("Why note who actually worked?", "why record the team and hours actually worked?"),
+  ],
+  evaluation: [
+    DL("How does a correction become a test?", "how does a manager's correction become a test case?"),
+    DL("What if two tour groups eat at once?", "if two tour groups eat at once before an excursion, how would the manager's explanation be handled?"),
+  ],
+  evidence: [
+    DL("What is built, what is design?", "what is built today, and what is still design?"),
+    DL("What has not been proven?", "what has not been proven yet?"),
+  ],
+};
+
+const BD = (label: string, message: string): RosePrompt => p(label, `On the boundaries note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/agent-boundaries-aetherix"] = {
+  "the-asymmetry": [
+    BD("What does a wrong forecast cost?", "what does a wrong forecast actually cost a hotel?"),
+    BD("Why draw the line at consequences?", "why draw the line where the consequence changes instead of where the technology changes?"),
+  ],
+  "why-one-model-collapses": [
+    BD("What goes wrong with one model?", "what is lost when one component both reads the situation and decides what to do?"),
+    BD("How is each job judged?", "who judges whether a forecast was right, and who judges whether an action was?"),
+  ],
+  "where-the-line-landed": [
+    BD("Who owns each of the five jobs?", "who owns each of the five jobs in the loop, and how is each one checked?"),
+    BD("What does the manager's reply do?", "what happens once the manager replies to the recommendation?"),
+  ],
+  "what-the-split-buys": [
+    BD("How is the forecast checked?", "how is the forecast checked on its own, and on what data today?"),
+    BD("What did the simulation show?", "what did the simulated 30-day scenario show?"),
+  ],
+  "what-it-cost": [
+    BD("How good is the forecast, really?", "how good is the forecast on the public benchmark?"),
+    BD("What does the split cost?", "what did splitting the system in two cost?"),
+  ],
+  "what-i-would-have-lost": [
+    BD("Why isn't a prompt rule enough?", "why is a rule written in a prompt not enough?"),
+    BD("How is a rule like this tested?", "how is a rule like \"never act on a low-confidence forecast\" tested?"),
+  ],
+};
+
+const EV = (label: string, message: string): RosePrompt => p(label, `On the evaluation note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/harnesses-graders-closed-loops"] = {
+  "1-the-vocabulary-through-the-driving-test": [
+    EV("Explain the driving test analogy", "explain the driving test analogy simply."),
+    EV("Why can one fault fail it all?", "why can one serious fault fail a test that is otherwise almost perfect?"),
+  ],
+  "2-three-arms-and-what-each-product-can-afford": [
+    EV("Why test before and after launch?", "why can't testing before launch replace watching the agent in use and measuring its results?"),
+    EV("Why only one and a half loops?", "why does Aetherix run only one and a half loops?"),
+  ],
+  "3-working-against-reliable-five-dimensions": [
+    EV("Working or reliable: what differs?", "what separates a working agent from a reliable one?"),
+    EV("What is Lore still missing?", "which reliability checks is Lore still missing, and why?"),
+  ],
+  "4-the-reliability-pyramid": [
+    EV("What comes before any measure?", "what has to exist before anything can be measured?"),
+    EV("What is still not measured?", "what is still not measured, and why does it matter?"),
+  ],
+  "5-evaluation-as-a-contract": [
+    EV("Why write the tests before the code?", "why write the case set before the first line of model code?"),
+    EV("Why move a rule out of the prompt?", "how did Lore's procedure rule move from a prompt to code?"),
+  ],
+  "6-acceptance-criteria-the-part-everyone-skips": [
+    EV("Are all mistakes equally serious?", "are all mistakes equally serious when testing an agent?"),
+    EV("Why is a crash not a failure?", "why is a crash reported as an error and not as a failure?"),
+  ],
+  "7-the-canary-and-why-it-was-invalidated": [
+    EV("Why run the same test twice?", "why run the same test several times before trusting its score?"),
+    EV("Why was the rule softened?", "why was the rule on identical scores softened instead of dropped?"),
+  ],
+  "8-adversarial-review-who-grades-the-grader": [
+    EV("Who should write the tests?", "why shouldn't the person who wrote the prompt write all the tests?"),
+    EV("Can I run the tests myself?", "can I run these tests myself, and what does it take?"),
+  ],
+  "9-confidence-three-things-people-conflate": [
+    EV("Can a model rate its own confidence?", "can a model rate its own confidence?"),
+    EV("When can a confidence be trusted?", "what does it take for a confidence figure to be trusted?"),
+  ],
+  "10-human-in-the-loop-by-design-or-by-default": [
+    EV("Why record the human's decision?", "why record the human's decision instead of just keeping a human in the loop?"),
+    EV("Who decides if it can act alone?", "who decides when a system may act without a human?"),
+  ],
+  "11-signals-ontology-priors": [
+    EV("Why did Lore mix up two aircraft?", "why did Lore answer about one aircraft with another aircraft's record?"),
+    EV("How does Aetherix keep hotels apart?", "how does Aetherix keep one hotel's data out of another's?"),
+  ],
+  "12-what-a-harness-finds-that-no-unit-test-sees": [
+    EV("Why was a perfect run not trusted?", "why were the answers read, rather than trusted, when all 64 cases passed?"),
+    EV("Why leave the test failing?", "once the checks were fixed and the run failed, why was it left failing?"),
+  ],
+  "13-two-harnesses-and-which-one-this-is": [
+    EV("What else does harness mean?", "what is the other meaning of harness, and how does it relate to this one?"),
+    EV("What do others leave out?", "what does the writing on agent harnesses leave out?"),
+  ],
+};
+
+const GT = (label: string, message: string): RosePrompt => p(label, `On the ground-truth note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/whose-truth-is-the-ground-truth"] = {
+  "1-what-truth-means-here": [
+    GT("What if it learns from approvals?", "what happens if a product learns only from what people approve?"),
+    GT("What about the plan not taken?", "what can we know about the plan that was not taken?"),
+  ],
+  "2-a-tuesday-station-by-station": [
+    GT("Which mistake costs more?", "is short-staffing or over-staffing the costlier mistake, and how can a recommendation say so?"),
+    GT("Why record the manager's change?", "why record the manager's disagreement on staffing if nobody can settle it?"),
+  ],
+  "3-a-yes-is-not-a-right": [
+    GT("How can approvals be gamed?", "how can a product game its approval rate?"),
+    GT("Why watch what gets ignored?", "why watch ignored recommendations hardest?"),
+  ],
+  "4-the-truth-that-never-comes-back": [
+    GT("What does Lore rely on instead?", "what does Lore use as its reference when no answer ever returns?"),
+    GT("Why test so much before launch?", "why is close to a third of Lore's code its evaluation harness?"),
+  ],
+  "5-what-truth-is-worth-to-a-business": [
+    GT("Why is truth an asset?", "what is a record of recommendations, replies and outcomes worth inside a hotel?"),
+    GT("Who owns the hotel's data?", "who owns a hotel's outcome history, and when should that be decided?"),
+  ],
+  "6-write-the-verdict-before-the-data": [
+    GT("Why set the bar in advance?", "why decide what counts as a pass or a fail before the first result?"),
+    GT("What happens if a test fails?", "what happens if one of the four tests fails?"),
+  ],
+};
+
+const AX = (label: string, message: string): RosePrompt => p(label, `On the three-readers note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/one-text-three-readers"] = {
+  "the-day-a-machine-read-an-old-promise": [
+    AX("How did a status get rounded up?", "how did a machine read a better status for Aetherix than the site showed?"),
+    AX("Why did people never see it?", "why did people never see the wrong status, while machines kept it?"),
+  ],
+  "1-three-readers-at-once": [
+    AX("Why is Aetherix's status the test?", "why use Aetherix's status as the test for the three readers?"),
+    AX("What if a file is out of date?", "what goes wrong if a stale file rounds Aetherix's status up?"),
+  ],
+  "2-read-it-like-a-machine": [
+    AX("What did machines actually get?", "what did machines actually get when they read the site?"),
+    AX("Why not trust the browser?", "why not trust what the browser shows?"),
+  ],
+  "3-one-source-every-surface": [
+    AX("How does one fact stay consistent?", "how does one fact stay the same everywhere it appears?"),
+    AX("What catches an outdated copy?", "what catches a copy that falls out of date?"),
+  ],
+  "4-rose-lives-in-the-page": [
+    AX("Can an agent check your answers?", "how can an outside agent audit your answers?"),
+    AX("Why are your answers signed?", "why is each of your answers signed by the server?"),
+  ],
+  "5-map-outline-section": [
+    AX("Why not hand agents the whole site?", "why not hand an agent the whole site in one file?"),
+    AX("Why do headings matter to agents?", "why do good headings matter to agents?"),
+  ],
+  "6-what-this-site-counts-and-from-when": [
+    AX("Why was the first counter dropped?", "why was the first counter of agent calls dropped?"),
+    AX("What does the site not count?", "what agent reads does the site not count, and why?"),
   ],
 };
