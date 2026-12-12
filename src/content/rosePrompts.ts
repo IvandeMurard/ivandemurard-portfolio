@@ -139,12 +139,13 @@ export const CARD_PROMPTS: Record<string, Record<string, RosePrompt>> = {
     Today: p("What is Maison Lumen?", "On Aetherix: what is Maison Lumen, and what runs on it?", "technical"),
     "Still open": p("What would prove the forecast?", "On Aetherix: what would prove the forecast on a real hotel?", "technical"),
   },
-  // Proposed on 12 Dec 2026, for Ivan's review. On /rose, "you" is Rose.
+  // Approved by Ivan, 12 Dec 2026. On /rose, "you" is Rose, and each answer is in /rose.md, /lore.md or /tacet.md
+  // (Tacet's "Today" and "Still open" once its TL;DR is in the mirror).
   "/rose": {
-    "The problem": p("Why can't a case study answer me?", "On the Rose case study: why can't a case study answer a visitor's own question?", "exploring"),
-    "Six decisions": p("Which decision changed you most?", "On the Rose case study: which of the six decisions changed you the most?", "exploring"),
-    Today: p("Why only three summaries aloud?", "On the Rose case study: why do you read only three page summaries aloud, in pilot?", "exploring"),
-    "Still open": p("Does a faithful answer help?", "On the Rose case study: does an answer faithful to the sources help each reader understand the work?", "exploring"),
+    "The problem": p("What do you add to the page?", "On the Rose case study: the page is there to read, so what do you add to it, and what is still in design?", "exploring"),
+    "Six decisions": p("Which decision changed your job?", "On the Rose case study: which decision changed your job, from qualifying visitors to explaining the work?", "exploring"),
+    Today: p("Why summaries, not your answers?", "On the Rose case study: why do you read page summaries aloud, but not your answers?", "exploring"),
+    "Still open": p("Do your answers help me understand?", "On the Rose case study: do your answers help me understand the work, and how sure are you of that?", "exploring"),
   },
   "/lore": {
     "The problem": p("Why do search tools fall short?", "On Lore: why do tools that search manuals and procedures fall short?", "product"),
