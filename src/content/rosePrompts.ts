@@ -139,6 +139,25 @@ export const CARD_PROMPTS: Record<string, Record<string, RosePrompt>> = {
     Today: p("What is Maison Lumen?", "On Aetherix: what is Maison Lumen, and what runs on it?", "technical"),
     "Still open": p("What would prove the forecast?", "On Aetherix: what would prove the forecast on a real hotel?", "technical"),
   },
+  // Proposed on 12 Dec 2026, for Ivan's review. On /rose, "you" is Rose.
+  "/rose": {
+    "The problem": p("Why can't a case study answer me?", "On the Rose case study: why can't a case study answer a visitor's own question?", "exploring"),
+    "Six decisions": p("Which decision changed you most?", "On the Rose case study: which of the six decisions changed you the most?", "exploring"),
+    Today: p("Why only three summaries aloud?", "On the Rose case study: why do you read only three page summaries aloud, in pilot?", "exploring"),
+    "Still open": p("Does a faithful answer help?", "On the Rose case study: does an answer faithful to the sources help each reader understand the work?", "exploring"),
+  },
+  "/lore": {
+    "The problem": p("Why do search tools fall short?", "On Lore: why do tools that search manuals and procedures fall short?", "product"),
+    "The bet": p("Why never contradict the procedure?", "On Lore: why does Lore complete the procedure and never contradict it?", "product"),
+    Today: p("What do the 64 cases test?", "On Lore: what do the 64 cases test, and what is a safety miss?", "product"),
+    "Still open": p("What if the model degrades?", "On Lore: what would happen if the model degraded, with no monitoring in production?", "product"),
+  },
+  "/tacet": {
+    "The problem": p("What does a strike do to pricing?", "On Tacet: what does a strike, street works or a heatwave do to a hotel's pricing?", "product"),
+    "The bet": p("Who approves the pricing rules?", "On Tacet: who approves the pricing rules Tacet publishes, and how?", "product"),
+    Today: p("What does maintenance mode mean?", "On Tacet: what does maintenance mode mean for Tacet since July 2026?", "product"),
+    "Still open": p("What would a field test need?", "On Tacet: what would a test in the field, on real bookings, need?", "product"),
+  },
 };
 
 export const SECTION_PROMPTS: Record<string, Record<string, RosePrompt[]>> = {

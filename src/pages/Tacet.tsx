@@ -1,4 +1,5 @@
-import { CaseTldr } from "@/components/case/CaseTldr";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
+import { CARD_PROMPTS } from "@/content/rosePrompts";
 import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, metrics, status).
@@ -160,33 +161,31 @@ const Tacet = () => (
         },
       ]}
     />
-    <div className="pt-32">
-      {/* Hero */}
-      <Reveal as="section" className="relative min-h-[80vh] md:min-h-[800px] flex flex-col justify-center px-6 md:px-12 max-w-screen-2xl mx-auto mb-16 overflow-hidden">
-        <div className="relative z-10 max-w-4xl">
-          <p data-reveal-child className="font-label text-secondary uppercase tracking-[0.3em] text-kicker mb-8">
+    <div className="pt-[6.5rem]">
+      {/* The opening (docs/rose-composer-ux.md, section 13): hero and TL;DR in one deep panel in Tacet's sage, above the
+          Rose dock on a computer. The title is set smaller than before, so the TL;DR fits on the first screen. */}
+      <Reveal as="header" className="px-4 md:px-6 mb-16">
+        <div data-case-opening className="case-opening case-opening-tacet mx-auto flex max-w-[88rem] flex-col justify-center gap-4 rounded-[2rem] p-6 md:p-9 laptop:gap-3 laptop:p-7">
+          <p data-reveal-child className="font-label text-secondary uppercase tracking-[0.3em] text-kicker">
             Selected Work / 2026, Hospitality
           </p>
-          <h1 data-reveal-child style={{ ["--reveal-delay" as string]: "120ms" }} className="headline-ink font-headline text-5xl md:text-9xl italic leading-tight text-heading mb-12">
-            Tacet: The <br />
-            Environmental <br />
-            Twin.
+          <h1 data-reveal-child style={{ ["--reveal-delay" as string]: "120ms" }} className="headline-ink font-headline text-4xl md:text-6xl lg:text-7xl italic leading-[1.02] text-heading">
+            Tacet: The Environmental Twin.
           </h1>
-          <p data-reveal-child style={{ ["--reveal-delay" as string]: "380ms" }} className="font-headline text-2xl md:text-3xl text-on-surface-variant max-w-2xl italic leading-relaxed">
+          <p data-reveal-child style={{ ["--reveal-delay" as string]: "200ms" }} className="font-headline text-lg md:text-2xl text-on-surface-variant max-w-3xl italic leading-relaxed">
             A <Term id="headless">headless</Term> <Term id="environmentalTwin">environmental twin</Term> that turns street, weather and crowd signals into yield rules your RMS can act on, exposed via <Term id="mcp">MCP</Term>.
           </p>
-          <div data-reveal-child style={{ ["--reveal-delay" as string]: "460ms" }} className="mt-10">
+          <div data-reveal-child style={{ ["--reveal-delay" as string]: "280ms" }}>
+            <CaseOpeningTldr id="tacet-tldr" cards={CASE_TLDR.tacet} asks={CARD_PROMPTS["/tacet"]} wide />
+          </div>
+          <div data-reveal-child style={{ ["--reveal-delay" as string]: "360ms" }} className="mt-1">
             <EntryActions title="Tacet" markdownPath="/tacet.md" variant="case" />
           </div>
-        </div>
-        <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-full md:w-3/4 h-[600px] md:h-[800px] opacity-80 pointer-events-none">
-          <div className="halo-drift w-full h-full bg-gradient-to-tr from-primary/20 via-primary-container/10 to-transparent rounded-full blur-3xl" />
         </div>
       </Reveal>
 
       <CaseAnchors current="tacet" entries={AETHERIX_ANCHORS} columns={4} more={{ to: "/architecture", text: "How these systems fit together: the architecture note" }} />
 
-      <CaseTldr id="tacet-tldr" cards={CASE_TLDR.tacet} className="mb-12 md:mb-16" />
       {/* Project Info */}
       <section className="px-6 md:px-12 max-w-screen-2xl mx-auto mb-12 md:mb-16">
         <div className="grid md:grid-cols-5 gap-8 py-12 border-y border-outline-variant">

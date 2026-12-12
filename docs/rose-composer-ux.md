@@ -118,6 +118,9 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 - **750 to 859 px tall (most laptops).** While the opening fills the upper half of the window, the composer at rest shows the field only, without starters. They come back once the opening has scrolled up, or when the visitor puts focus in the field. The panel tightens its spacing to fit.
 - **Under 750 px tall.** The panel keeps its natural height and the dock overlaps it, as everywhere else.
 - **The panel never resizes under the reader.** It is sized on the dock as it stood at the opening (`--rose-dock-opening`), so the starters' return, or a later chapter's two rows of starters, never move the page.
+- **Four openings, one component.** Aetherix, Rose, Lore and Tacet open this way, each panel in its own deep colour, derived from the case's tint (umber, burnt copper, steel, sage). The TL;DR is `CaseOpeningTldr`, and each card may carry one question for Rose (`CARD_PROMPTS`, under the rules of section 11).
+- **What sits beside the TL;DR.** Aetherix: its WhatsApp demo. Rose: her dock demo. Lore and Tacet: nothing (Ivan, 12 Dec 2026); their four cards run in one row on a wide screen.
+- **Held, or a floor.** Aetherix's panel is held to the height above the dock, because its demo fills the column. Lore's and Tacet's take it as a minimum, and grow rather than cut their text. Rose's keeps its natural height: on /rose the dock waits for the hero's dock demo to scroll away, so there is nothing to end above.
 
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 

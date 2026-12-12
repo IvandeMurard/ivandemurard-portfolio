@@ -10,6 +10,8 @@ import { AnswerFormats, HeroDock, TestLoop } from "@/components/rose/RoseDemos";
 import { HowRoseWorks } from "@/components/rose/HowRoseWorks";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import { ListenRow } from "@/components/listen/ListenRow";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
+import { CARD_PROMPTS } from "@/content/rosePrompts";
 
 /**
  * Rose case study, single page (docs/rose-case-study.md §6). Only §6.0
@@ -307,32 +309,24 @@ const MilestoneBody = ({ id, m, reduced }: { id: string; m: Milestone; reduced: 
   </div>
 );
 
+/* The opening (docs/rose-composer-ux.md, section 13): hero, TL;DR and the dock demo in one deep panel in Rose's copper,
+   above the Rose dock on a computer. The lead follows the panel, as on Aetherix. */
 const RoseHero = memo(({ reduced }: { reduced: boolean }) => (
   <header aria-labelledby="rose-hero-h">
-    <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-      <div>
+    <div data-case-opening className="case-opening case-opening-rose -mx-4 grid gap-10 rounded-[2rem] p-6 md:-mx-6 md:p-9 laptop:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:content-center lg:gap-12">
+      <div className="flex min-w-0 flex-col gap-4 laptop:gap-3">
         <p className={cn("flex flex-wrap items-center gap-3", KICKER)}>
           {HERO.label}
-          <span className="rounded-full border border-outline-variant px-2 py-0.5 font-body text-xs normal-case tracking-normal text-on-surface">● {HERO.status}</span>
+          <span className="rounded-full border border-primary px-2.5 py-0.5 font-body text-[13px] normal-case tracking-normal text-primary">● {HERO.status}</span>
         </p>
-        <h1 id="rose-hero-h" className="mt-5 font-headline text-5xl leading-[1.05] text-heading [[data-mood=dusk]_&]:text-on-surface md:text-7xl">
+        <h1 id="rose-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <p className="mt-6 max-w-xl font-body text-lg text-on-surface">{HERO_LEAD}</p>
+        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} />
       </div>
-      <HeroDock reduced={reduced} />
+      <div className="min-w-0 lg:self-center"><HeroDock reduced={reduced} /></div>
     </div>
-    <section aria-labelledby="rose-tldr" className="mt-14 border-t border-outline-variant pt-4">
-      <h2 id="rose-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
-      <dl className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {TLDR.map(([t, d]) => (
-          <div key={t} className="border-b border-outline-variant pb-4">
-            <dt className={cn(LABEL, "text-secondary")}>{t}</dt>
-            <dd className="mt-2 font-body text-sm text-on-surface">{d}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <p className="mt-8 max-w-xl font-body text-lg text-on-surface">{HERO_LEAD}</p>
   </header>
 ));
 

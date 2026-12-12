@@ -20,6 +20,7 @@ import { AetherixHomepageLoop } from "@/components/atherix/AetherixHomepageLoop"
 import { LOOP_TABS } from "@/components/atherix/AetherixHomepageLoop";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CARD_PROMPTS } from "@/content/rosePrompts";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { AetherixStackChips } from "@/components/atherix/AetherixStackChips";
 import { AetherixWhatRemainsPrivate } from "@/components/atherix/AetherixWhatRemainsPrivate";
 import { AetherixWhoFigure } from "@/components/atherix/AetherixWhoFigure";
@@ -109,9 +110,6 @@ const Chapter = ({ c, i, children }: { c: AetherixChapter; i: number; children?:
   </section>
 );
 
-const TLDR_ICON: Record<string, string> = { "The problem": "help", "The bet": "lightbulb", Today: "radio_button_checked", "Still open": "pending" };
-const CARD_ASK = CARD_PROMPTS["/aetherix"];
-const askRose = (message: string) => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { text: message } }));
 const LOOP_DOT = ["bg-signal-go", "bg-signal-stop", "bg-signal-warn"];
 
 /**
@@ -173,45 +171,7 @@ const Hero = () => (
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
         <p className="font-body text-sm text-on-surface-variant"><span className="text-secondary">Role</span> · {HERO.role}</p>
-        <section aria-labelledby="aetherix-tldr" className="mt-1">
-          <h2 id="aetherix-tldr" className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 font-label text-[13px] font-semibold uppercase tracking-[0.16em] text-on-secondary">
-              <Icon name="bolt" className="text-[16px] leading-none" />TL;DR
-            </span>
-            <span aria-hidden="true" className="h-px flex-1 bg-outline-variant/40" />
-          </h2>
-          {/* A phone swipes the four cards sideways (the next one peeks); from sm up they sit in a 2×2 grid. */}
-          <dl className="tldr-swipe -mx-6 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 laptop:mt-2.5 laptop:gap-2.5">
-            {TLDR.map(([t, d]) => {
-              const ask = CARD_ASK[t];
-              return (
-                <div key={t} className={cn("flex w-[84%] shrink-0 snap-start flex-col rounded-2xl border px-4 py-3.5 sm:w-auto laptop:py-2.5", t === "Still open" ? "border-secondary/70 bg-secondary/[0.12]" : "border-white/10 bg-white/[0.06]")}>
-                  <dt className="flex items-center gap-2 font-body text-[14px] font-medium text-secondary">
-                    <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-secondary/15"><Icon name={TLDR_ICON[t] ?? "info"} className="text-[18px] leading-none" /></span>
-                    <span className="flex-1">{t}</span>
-                    {ask ? (
-                      // On a computer, a quiet icon in the card's corner; its question shows as a tooltip and as its name.
-                      <button type="button" onClick={() => askRose(ask.message)} aria-label={`Ask Rose: ${ask.label}`} title={ask.label}
-                        className="hidden h-7 w-7 items-center justify-center rounded-full text-secondary/80 transition-colors hover:bg-secondary/15 hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary sm:inline-flex">
-                        <Icon name="forum" className="text-[16px] leading-none" />
-                      </button>
-                    ) : null}
-                  </dt>
-                  <dd className="mt-1.5 flex flex-1 flex-col font-body text-[14px] leading-snug text-on-surface">
-                    {d}
-                    {ask ? (
-                      // On a phone, the question itself, at the foot of the card: a thumb finds it.
-                      <button type="button" onClick={() => askRose(ask.message)}
-                        className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-3 text-left text-[14px] text-secondary underline decoration-secondary/50 underline-offset-4 sm:hidden">
-                        <Icon name="forum" className="text-[16px] leading-none" />{ask.label}
-                      </button>
-                    ) : null}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-        </section>
+        <CaseOpeningTldr id="aetherix-tldr" cards={TLDR} asks={CARD_PROMPTS["/aetherix"]} />
         <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={`#${INSIDE.anchor}`} className="inline-flex min-h-11 items-center rounded-md bg-secondary px-5 font-body text-sm font-medium text-on-secondary transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">{HERO.primary}</a>
           <a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>Book a call</ExternalMark></a>
