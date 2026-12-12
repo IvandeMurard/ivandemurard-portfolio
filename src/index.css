@@ -588,6 +588,10 @@
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
 
+  /* A TL;DR's cards swipe sideways on a phone, without a scrollbar. */
+  .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
+  .tldr-swipe::-webkit-scrollbar { display: none; }
+
   /* Case opening: hero and TL;DR in one panel (Aetherix first). It is set apart from the rest of the case study the
      way userose.ai sets its hero apart: a deep panel in the case's own colour, light ink, a faint grain. The tokens are
      re-scoped, as in .section-inverse, so what sits inside keeps its semantic classes. The WhatsApp phone keeps its
@@ -609,8 +613,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }
-  .case-opening .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
-  .case-opening .tldr-swipe::-webkit-scrollbar { display: none; }
   .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
   @media (min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) {
     .case-opening { height: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); }

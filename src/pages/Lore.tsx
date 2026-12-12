@@ -1,3 +1,5 @@
+import { CaseTldr } from "@/components/case/CaseTldr";
+import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, status).
 // If you change facts here, also update public/lore.md.
@@ -120,6 +122,7 @@ const Lore = () => (
         </div>
       </Reveal>
 
+      <CaseTldr id="lore-tldr" cards={CASE_TLDR.lore} className="mb-12 md:mb-16" />
       {/* Stat band */}
       <Reveal as="section" className="px-6 md:px-12 mb-12 md:mb-16">
         <div className="max-w-screen-2xl mx-auto">

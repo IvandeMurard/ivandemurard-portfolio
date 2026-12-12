@@ -736,7 +736,7 @@ var HARNESSES_ENTRY = {
       icon: "stairs",
       minutes: 2,
       oneLine: "Each evaluation layer assumes the one below it, and the base is a blocking prerequisite.",
-      concrete: "Select a layer in the figure to see what it measures, which product has it, and what signal it emits."
+      concrete: "Each layer of the figure shows what it measures, which product has it, and what signal it emits."
     },
     {
       kind: "p",
