@@ -467,7 +467,7 @@ SECTION_PROMPTS["/journal/harnesses-graders-closed-loops"] = {
     EV("What comes before any measure?", "what has to exist before anything can be measured?"),
     EV("What is still not measured?", "what is still not measured, and why does it matter?"),
   ],
-  // The pyramid's layers, one scroll step each in the figure (LayerStack). Read from the base up.
+  // The pyramid's layers, one scroll step each in the figure (LayerStack), read from the top layer down.
   [layerStepId("Base")]: [
     EV("What is a case set?", "what is a case set, and why can nothing above the base be measured without it?"),
     EV("What counts as a bad output?", "how is a bad output defined before any test runs?"),
@@ -481,8 +481,8 @@ SECTION_PROMPTS["/journal/harnesses-graders-closed-loops"] = {
     EV("When should the agent refuse?", "when should the agent refuse to answer, and how is that checked?"),
   ],
   [layerStepId("Layer 3")]: [
-    EV("Why read the manager's replies?", "why does parsing the manager's free-text reply matter for the whole loop?"),
-    EV("Why isn't the model measured yet?", "why is the reply parser's model not measured yet?"),
+    EV("Why parse the manager's reply?", "why does parsing the manager's free-text reply matter for the whole loop?"),
+    EV("Why isn't it measured yet?", "why is the reply parser's model not measured yet?"),
   ],
   [layerStepId("Layer 4")]: [
     EV("What makes a passage relevant?", "how is it measured whether the passages handed to the model were relevant?"),

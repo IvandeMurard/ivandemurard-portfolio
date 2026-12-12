@@ -540,7 +540,7 @@ const JournalEntry = () => {
         // The stack needs the width of the whole article: a band, like a peak, over the contents rail.
         flush();
         out.push(
-          <section key={`stack-${i}`} aria-label="The reliability pyramid, from the foundation up" className="relative my-16 ml-[calc(50%-50vw)] w-screen max-w-none bg-surface px-6 md:px-12">
+          <section key={`stack-${i}`} aria-label="The reliability pyramid, from the top layer to the foundation" className="relative my-16 ml-[calc(50%-50vw)] w-screen max-w-none bg-surface px-6 md:px-12">
             <div className="mx-auto w-full max-w-[61rem]"><LayerStack layers={block.layers} /></div>
           </section>,
         );
