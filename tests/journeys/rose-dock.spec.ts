@@ -12,6 +12,27 @@ const PREFILL = ROSE_HOME_PREFILL;
 const COMPASS = "Open Rose, the same compass as the dock below";
 const panel = (page: import("@playwright/test").Page) => page.locator("[data-rose-panel]");
 
+// The pulse lasts 400 ms. Polling data-pulse from the test can miss that window on a loaded runner, so the page records
+// it instead: a MutationObserver gets every change of the attribute, including one that has already gone back to
+// "false" by the time the test looks. Call watchPulse before the click, then expectPulsed after it. (A dock that was
+// never open does not pulse at all: openDock now waits for the open dock, see helpers.ts.)
+type PulseWindow = Window & { __rosePulsed?: boolean };
+const watchPulse = async (page: import("@playwright/test").Page) => {
+  await expect(panel(page)).toHaveAttribute("data-pulse", "false"); // a pulse seen next comes from the click
+  await page.evaluate(() => {
+    const w = window as PulseWindow;
+    w.__rosePulsed = false;
+    new MutationObserver((records) => {
+      // oldValue "true": the pulse was on, even if it is already off. The query covers a panel that is on right now.
+      if (records.some((r) => r.oldValue === "true") || document.querySelector('[data-rose-panel][data-pulse="true"]')) {
+        w.__rosePulsed = true;
+      }
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-pulse"], attributeOldValue: true });
+  });
+};
+const expectPulsed = (page: import("@playwright/test").Page) =>
+  expect.poll(() => page.evaluate(() => (window as PulseWindow).__rosePulsed), { message: "the dock pulsed" }).toBe(true);
+
 test("homepage card, dock open: Ask Rose puts the prefill in the input, selected, and sends nothing", async ({ page, backendCalls }) => {
   test.skip(isPhone(page), "an open dock covers the page on a phone");
   await page.goto("/");
@@ -61,8 +82,9 @@ test("homepage compass, dock open: Open Rose pulses the dock and puts focus in t
   await openDock(page);
   const compass = page.getByRole("button", { name: COMPASS });
   await scrollClearOfDock(compass);
+  await watchPulse(page);
   await compass.click(); // focus moves to the compass button
-  await expect(panel(page)).toHaveAttribute("data-pulse", "true");
+  await expectPulsed(page);
   await expect(dockInput(page)).toBeFocused();
   // The pulse is short: gone within about a second.
   await expect(panel(page)).toHaveAttribute("data-pulse", "false", { timeout: 1500 });
@@ -103,9 +125,10 @@ for (const [route, name] of [["/rose", "Ask Rose anything"], ["/rose/lab?concept
     await openDock(page);
     const button = page.getByRole("button", { name, exact: true }).first();
     await expect(button).toBeAttached();
+    await watchPulse(page);
     // dispatchEvent: the same click, without the dock covering the button at the bottom of the page
     await button.dispatchEvent("click");
-    await expect(panel(page)).toHaveAttribute("data-pulse", "true");
+    await expectPulsed(page);
     await expect(dockInput(page)).toBeFocused();
     await expect(panel(page)).toHaveAttribute("data-pulse", "false", { timeout: 1500 });
   });
