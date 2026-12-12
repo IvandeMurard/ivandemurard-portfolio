@@ -99,3 +99,12 @@ Header on phones (decided by Ivan, 12 Dec 2026): with a conversation and its men
 - **Two per section.** Utility sections (FAQ, sources, contact, education, "Apply this") keep the page's top starters. So does a section too short to ever be the one in view.
 - **No repeats** of a page's own "Ask Rose" block.
 - **"You" means Rose.** A starter never says "you" for Ivan.
+
+## 13. The dock at a case opening (decided by Ivan, 12 Dec 2026)
+
+A case study opens on one deep panel: the hero, the TL;DR and the product beside them (Aetherix first; then Rose, Lore and Tacet). On a computer the panel ends above the dock.
+
+- **At least 860 px tall.** The composer keeps the chapter's two starters. The panel is sized on the dock as it stands at the opening.
+- **750 to 859 px tall (most laptops).** While the opening fills the upper half of the window, the composer at rest shows the field only, without starters. They come back once the opening has scrolled up, or when the visitor puts focus in the field. The panel tightens its spacing to fit.
+- **Under 750 px tall.** The panel keeps its natural height and the dock overlaps it, as everywhere else.
+- **The panel never resizes under the reader.** It is sized on the dock as it stood at the opening (`--rose-dock-opening`), so the starters' return, or a later chapter's two rows of starters, never move the page.

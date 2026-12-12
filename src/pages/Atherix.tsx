@@ -112,29 +112,35 @@ const TLDR_ICON: Record<string, string> = { "The problem": "help", "The bet": "l
  * The opening: hero and TL;DR in one panel, the product beside them. On a computer tall enough for it (case-opening
  * in index.css), the panel fills the first screen and ends above the Rose dock; the WhatsApp loop then takes the
  * panel's height and its chat scrolls inside the phone. The lead and the status line follow the panel. Elsewhere the
- * panel keeps its natural height. "Still open" is the one tinted card.
+ * panel keeps its natural height. The panel is deep, in the case's colour (case-opening in index.css), so it reads
+ * apart from the chapters below; "Still open" is the one tinted card.
  */
 const Hero = () => (
   <header aria-labelledby="aetherix-hero-h" className="px-4 pb-12 pt-[6.5rem] md:px-6">
-    <div data-case-opening className="case-opening case-opening-aetherix mx-auto grid max-w-[88rem] gap-10 rounded-[2rem] p-6 md:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12">
-      <div className="flex min-h-0 min-w-0 flex-col gap-4">
+    <div data-case-opening className="case-opening case-opening-aetherix mx-auto grid max-w-[88rem] gap-10 rounded-[2rem] p-6 md:p-9 laptop:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12">
+      <div className="flex min-h-0 min-w-0 flex-col gap-4 laptop:gap-3">
         <p className={cn("flex flex-wrap items-center gap-3", KICKER)}>
           {HERO.label}
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 font-body text-[13px] normal-case tracking-normal text-primary">
             <span aria-hidden="true" className="block h-[7px] w-[7px] rounded-full bg-signal-warn" />{STATUSES.aetherix.word}
           </span>
         </p>
-        <h1 id="aetherix-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px]">
+        <h1 id="aetherix-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
         <p className="font-body text-sm text-on-surface-variant"><span className="text-secondary">Role</span> · {HERO.role}</p>
         <section aria-labelledby="aetherix-tldr" className="mt-1">
-          <h2 id="aetherix-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
-          <dl className="mt-2.5 grid gap-3 sm:grid-cols-2">
+          <h2 id="aetherix-tldr" className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 font-label text-[13px] font-semibold uppercase tracking-[0.16em] text-on-secondary">
+              <Icon name="bolt" className="text-[16px] leading-none" />TL;DR
+            </span>
+            <span aria-hidden="true" className="h-px flex-1 bg-outline-variant/40" />
+          </h2>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2 laptop:mt-2.5 laptop:gap-2.5">
             {TLDR.map(([t, d]) => (
-              <div key={t} className={cn("rounded-2xl px-4 py-3.5", t === "Still open" ? "border border-secondary/50 bg-secondary/[0.07]" : "bg-surface-container-lowest/85")}>
-                <dt className="flex items-center gap-2 font-body text-[14px] text-secondary">
-                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-secondary/10"><Icon name={TLDR_ICON[t] ?? "info"} className="text-[18px] leading-none" /></span>
+              <div key={t} className={cn("rounded-2xl border px-4 py-3.5 laptop:py-2.5", t === "Still open" ? "border-secondary/70 bg-secondary/[0.12]" : "border-white/10 bg-white/[0.06]")}>
+                <dt className="flex items-center gap-2 font-body text-[14px] font-medium text-secondary">
+                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-secondary/15"><Icon name={TLDR_ICON[t] ?? "info"} className="text-[18px] leading-none" /></span>
                   {t}
                 </dt>
                 <dd className="mt-1.5 font-body text-[14px] leading-snug text-on-surface">{d}</dd>
@@ -143,7 +149,7 @@ const Hero = () => (
           </dl>
         </section>
         <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button asChild variant="outline" className="min-h-11"><a href={`#${INSIDE.anchor}`}>{HERO.primary}</a></Button>
+          <a href={`#${INSIDE.anchor}`} className="inline-flex min-h-11 items-center rounded-md bg-secondary px-5 font-body text-sm font-medium text-on-secondary transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">{HERO.primary}</a>
           <a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>Book a call</ExternalMark></a>
           <a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>GitHub</ExternalMark></a>
         </div>

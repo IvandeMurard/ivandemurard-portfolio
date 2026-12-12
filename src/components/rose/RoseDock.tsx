@@ -220,6 +220,21 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const [minimised, setMinimisedState] = useState(getRoseMinimised);
   const setMinimised = (v: boolean) => { setRoseMinimised(v); setMinimisedState(v); };
   const composer = !open && isDesktop && !minimised && !paused && !miniView && !welcome.candidate;
+  // A case study's opening (data-case-opening) is composed above the dock. On a laptop screen, under 860 px tall, there
+  // is room for the field only: while the opening fills the upper half of the window, the composer at rest leaves out
+  // its starters (docs/rose-composer-ux.md, section 13). They come back once the opening has scrolled up.
+  const shortScreen = useMediaQuery("(max-height: 859px)");
+  const [openingInView, setOpeningInView] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("[data-case-opening]");
+    if (!el || typeof IntersectionObserver === "undefined") { setOpeningInView(false); return; }
+    const io = new IntersectionObserver(([e]) => setOpeningInView(e.isIntersecting), { rootMargin: "0px 0px -50% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+  const quietOpening = composer && openingInView && shortScreen;
+  const openingInViewRef = useRef(openingInView);
+  openingInViewRef.current = openingInView;
   // The field in its well: the open dock, and the composer at rest.
   const fieldOpen = open || composer;
   // The field in its well grows with what is typed or dictated (a long dictated sentence), up to ROSE_FIELD_MAX_PX, then scrolls.
@@ -327,7 +342,11 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
       // Hidden on the homepage until the hero is past (the same rule as `hidden` below): nothing to clear then.
       if (!pastHero) { root.style.removeProperty("--rose-dock-reserve"); return; }
       const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
-      root.style.setProperty("--rose-dock-reserve", `${Math.ceil(el.offsetHeight + bottom + 16)}px`);
+      const reserve = `${Math.ceil(el.offsetHeight + bottom + 16)}px`;
+      root.style.setProperty("--rose-dock-reserve", reserve);
+      // The opening is sized on the dock as it stands at the opening, and keeps that size: a later chapter's two rows of
+      // starters, or their return, never resize the panel above the reader.
+      if (openingInViewRef.current) root.style.setProperty("--rose-dock-opening", reserve);
     };
     measure();
     const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -338,7 +357,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
       window.removeEventListener("resize", measure);
       root.style.removeProperty("--rose-dock-reserve");
     };
-  }, [open, pastHero]);
+  }, [open, pastHero, openingInView]);
+  useEffect(() => () => { document.documentElement.style.removeProperty("--rose-dock-opening"); }, [pathname]);
 
   const wasOpen = useRef(open);
   useEffect(() => {
@@ -565,7 +585,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // On the homepage the dock waits for the hero to scroll away, except while its welcome bar is shown.
   const hidden = !open && messages.length === 0 && !pastHero && !welcome.visible && !listenActive;
   // Minimised on a computer, the bar stays a bar: no starters on focus.
-  const showChips = open ? messages.length === 0 : composer || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
+  const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-rose-restore]")?.focus());

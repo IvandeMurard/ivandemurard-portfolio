@@ -37,6 +37,7 @@
     --case-tint-lore: 208 21% 88%;            /* #d9e0e6, steel */
     --case-tint-compass: 40 52% 88%;          /* #f0e5cf, Paris limestone */
     --case-tint-sonor: 255 19% 92%;           /* #e8e6ee, dusk sky */
+    --case-deep-aetherix: 22 46% 27%;         /* #644024, the case opening's deep panel: roasted umber */
     --surface-bright: 42 41% 97%;
     --surface-dim: 45 7% 85%;                 /* #dbdad5 */
     --surface-container-lowest: 0 0% 100%;    /* #ffffff */
@@ -205,6 +206,7 @@
     --case-tint-lore: 208 30% 12%;            /* #162029 */
     --case-tint-compass: 36 26% 11%;          /* #241e15 */
     --case-tint-sonor: 257 11% 13%;           /* #1f1d24 */
+    --case-deep-aetherix: 24 38% 19%;         /* #43301e, lighter than the night page so the panel still stands apart */
     --surface-bright: 32 14% 14%;
     --surface-dim: 32 14% 8%;
     --surface-container-lowest: 32 14% 9%;
@@ -586,12 +588,30 @@
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
 
-  /* Case opening: hero and TL;DR in one panel (Aetherix first). On a computer tall enough for it, the panel fills the
-     first screen and ends above the Rose dock (--rose-dock-reserve, measured by the dock); below that height it keeps
-     its natural height, since nothing can shrink under 13 px. */
-  .case-opening-aetherix { background: linear-gradient(160deg, hsl(var(--case-tint-aetherix)) 0%, hsl(var(--surface-container-low)) 72%); }
-  @media (min-width: 1024px) and (min-height: 860px) and (hover: hover) and (pointer: fine) {
-    .case-opening { height: max(34rem, calc(100svh - 6.5rem - var(--rose-dock-reserve, 0px))); }
+  /* Case opening: hero and TL;DR in one panel (Aetherix first). It is set apart from the rest of the case study the
+     way userose.ai sets its hero apart: a deep panel in the case's own colour, light ink, a faint grain. The tokens are
+     re-scoped, as in .section-inverse, so what sits inside keeps its semantic classes. The WhatsApp phone keeps its
+     own --wa-* colours. On a computer the panel fills the first screen and ends above the Rose dock, sized on the dock
+     as it stood at the opening (--rose-dock-opening, set by the dock). Under 860 px tall the dock leaves out its
+     starters while the opening is in view (docs/rose-composer-ux.md, section 13). */
+  .case-opening {
+    position: relative; isolation: isolate; overflow: hidden;
+    --heading: 40 45% 97%; --primary: 40 45% 97%;
+    --primary-container: 39 92% 81%; --secondary: 39 92% 81%; --on-secondary: 22 46% 16%;
+    --on-surface: 36 30% 94%; --on-surface-variant: 36 30% 89%;
+    --outline-variant: 30 22% 60%; --outline: 30 22% 66%;
+    --surface: 22 40% 18%; --surface-container: 22 38% 21%;
+    color: hsl(var(--on-surface));
+    background: linear-gradient(155deg, color-mix(in oklab, hsl(var(--case-deep)) 90%, white) 0%, hsl(var(--case-deep)) 45%, color-mix(in oklab, hsl(var(--case-deep)) 70%, black) 100%);
+  }
+  .case-opening::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.14; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }
+  .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
+  @media (min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) {
+    .case-opening { height: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); }
   }
 
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.
