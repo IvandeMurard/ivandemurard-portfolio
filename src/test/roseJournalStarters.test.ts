@@ -2,6 +2,10 @@ import { describe, it, expect } from "vitest";
 import { SECTION_PROMPTS, getRosePrompts } from "@/content/rosePrompts";
 import { SECTION_INDEX } from "@/content/sectionIndex.generated";
 
+/** Starters stay short and plain: a visitor reads them at a glance, before knowing the note's vocabulary. */
+const MAX_LABEL = 36;
+const JARGON = /\b(?:grader|baseline|calibrat|canary|regression|threshold|tier|counterfactual|markdown|curl|api|mcp|arm|closed loop|declared truth|benchmark|surface)/i;
+
 const notes = Object.keys(SECTION_PROMPTS).filter((route) => route.startsWith("/journal/"));
 
 /**
@@ -27,21 +31,25 @@ describe("Field Note dock starters", () => {
       for (const id of Object.keys(SECTION_PROMPTS[route])) expect(ids.has(id), `${route}#${id}`).toBe(true);
     }
   });
-  it("offer two short starters per section, without em-dashes", () => {
+  it("offer two short, plain starters per section, without em-dashes", () => {
     for (const route of notes)
       for (const list of Object.values(SECTION_PROMPTS[route])) {
         expect(list).toHaveLength(2);
         for (const q of list) {
           expect(JSON.stringify(q)).not.toContain("—");
-          expect(q.label.length, q.label).toBeLessThanOrEqual(47);
+          expect(q.label.length, q.label).toBeLessThanOrEqual(MAX_LABEL);
+          expect(q.label, q.label).not.toMatch(JARGON);
         }
       }
   });
-  it("give every note its own short top-of-page starters", () => {
+  it("give every note its own short, plain top-of-page starters", () => {
     const fallback = getRosePrompts("/journal/a-future-note");
     for (const route of notes) {
       expect(getRosePrompts(route), route).not.toEqual(fallback);
-      for (const q of getRosePrompts(route)) expect(q.label.length, q.label).toBeLessThanOrEqual(47);
+      for (const q of getRosePrompts(route)) {
+        expect(q.label.length, q.label).toBeLessThanOrEqual(MAX_LABEL);
+        expect(q.label, q.label).not.toMatch(JARGON);
+      }
     }
   });
   it("leave utility sections on the note's route starters", () => {

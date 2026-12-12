@@ -45,8 +45,8 @@ describe("Rose starters per route", () => {
   it.each([
     ["/journal", "Which Field Note should I read?"],
     ["/journal/harnesses-graders-closed-loops", "Why fail a run with 61 of 64 right?"],
-    ["/journal/agent-boundaries-aetherix", "Why not let one model predict and act?"],
-    ["/journal/whose-truth-is-the-ground-truth", "Isn't the real guest count the truth?"],
+    ["/journal/agent-boundaries-aetherix", "Why not one model for everything?"],
+    ["/journal/whose-truth-is-the-ground-truth", "Isn't the guest count the truth?"],
     ["/journal/one-text-three-readers", "What does each reader of a page get?"],
     ["/journal/decision-ledger", "Why isn't a recommendation a result?"],
     ["/aetherix", "What has actually been built?"],
