@@ -1345,7 +1345,7 @@ main .reading-prose,
 }
 .rose-bar { transition: box-shadow 150ms ease; }
 .rose-bar:focus-within { box-shadow: inset 0 -2px 0 hsl(var(--secondary) / 0.7); }
-.rose-field::placeholder { color: hsl(var(--on-surface-variant)); opacity: 1; }
+.rose-field::placeholder { color: hsl(var(--outline)); opacity: 1; }
 /* A phone's row of starters scrolls sideways, without a scrollbar, and slides in when the reader stops. */
 .rose-chip-row { scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; }
 .rose-chip-row::-webkit-scrollbar { display: none; }
