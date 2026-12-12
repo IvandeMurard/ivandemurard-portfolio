@@ -75,3 +75,16 @@ Ivan's observation after #96: the well showed on phones but not on a computer, b
 - **Continuity:** opening the dock (Ctrl+K, the compass, a starter, Enter) keeps the same field, its text and its focus; folding the dock returns to the composer.
 - **Height, measured at 1440 px:** 144 px with one row of starters, 184 px with two (long starters), against 78 px for the bar. The page reserves the measured height under its last line, as before.
 - **Not done here:** starters for the Field Notes, /architecture and /cv chapters (steps 3 and 4), and the case tints on the dock (step 5).
+
+## 9. Keep the conversation, and Book a call during it (12 Dec 2026)
+
+From userose.ai's menu (New conversation, Copy transcript) and its persistent "Book a demo". Decided by Ivan: copy as Markdown, a quiet Book a call; the side panel goes on the list (section 10).
+
+- **Menu ≡** in the open dock's header, once a conversation exists: "Copy conversation", "Download as Markdown", then "New conversation", which replaces "Clear". Escape closes the menu only.
+- **The Markdown** (`src/components/rose/roseTranscript.ts`): a title, then "Rose, Ivan's site agent · page address · date", then each turn ("You", "Rose") with Rose's formatting kept. Site links become absolute. Left out: the site commands (lights, record), tool calls, and calendar links that the booking card replaces. Built in the browser: nothing is stored or sent, so /privacy does not change. File name `rose-conversation-YYYY-MM-DD.md`.
+- **New conversation** asks first, on its own row under the header ("Start a new conversation? This one will be cleared."), focus on Cancel. On a phone the header has no room for it.
+- **Book a call**, a quiet underlined link just above the field, once the starters are gone (from the first question on). Its click logs the same `booking_clicked` event as the chip and the booking line (`booking_source: "chip"`): a separate source needs a `rose-event` deploy.
+
+## 10. On the list: the open dock as a side panel
+
+On screens of 1280 px and more, the open conversation as a full-height panel on the right, so the page Rose cites stays readable beside it. To weigh before building: the right-hand rails of the case pages, the page's bottom reserve, focus and the Listen player. Worth it if conversations are often long (questions per session in Rose's events).
