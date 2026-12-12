@@ -112,3 +112,11 @@ describe("Case opening: one question per TL;DR card", () => {
     expect(css).toMatch(/main p:not\([^)]*\):not\(:where\([^)]*\.wa p\)\)/);
   });
 });
+
+describe("Tailwind screens", () => {
+  it("stay plain min-widths, so max-md: and the other max-* variants exist; laptop: is a variant, not a screen", () => {
+    const cfg = readFileSync("tailwind.config.ts", "utf8");
+    expect(cfg).not.toMatch(/raw:/);
+    expect(cfg).toContain('addVariant("laptop"');
+  });
+});

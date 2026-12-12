@@ -237,6 +237,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // On a computer, at rest, the dock is the composer itself (docs/rose-composer-ux.md, section 8): the starters of the
   // chapter being read, the field in its well, the microphone. "–" minimises it to the bar for this tab; phones keep the bar.
   const isDesktop = useMediaQuery("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+  const isPhone = useMediaQuery("(max-width: 767px)");
   const [minimised, setMinimisedState] = useState(getRoseMinimised);
   const setMinimised = (v: boolean) => { setRoseMinimised(v); setMinimisedState(v); };
   const composer = !open && isDesktop && !minimised && !paused && !miniView && !welcome.candidate;
@@ -1112,7 +1113,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
           <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : fieldOpen ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">
-              {ROSE_DATA_SHORT.text} ·{" "}
+              {isPhone ? ROSE_DATA_SHORT.phoneText : ROSE_DATA_SHORT.text} ·{" "}
               <Link
                 to={ROSE_DATA_SHORT.href}
                 tabIndex={hidden ? -1 : undefined}

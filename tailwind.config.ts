@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -11,8 +12,6 @@ export default {
       screens: { "2xl": "1400px" },
     },
     extend: {
-      // A computer screen under 860 px tall (most laptops): the case opening tightens to stay above the Rose dock.
-      screens: { laptop: { raw: "(min-width: 1024px) and (min-height: 750px) and (max-height: 859px) and (hover: hover) and (pointer: fine)" } },
       // One floor for text on the site (board N, 19 Nov 2026; scripts/check-text-size.ts fails below it).
       // meta: running text, captions, table cells, figure labels, meta lines. kicker: uppercase tracked labels.
       // text-xs is the same 13px as meta, so a plain text-xs is never below the floor. Size only: no line-height, as text-[Npx] had none.
@@ -171,5 +170,13 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // laptop: a computer screen 750 to 859 px tall, where the case opening tightens to stay above the Rose dock. A
+    // variant, not a screen: a raw screen would switch off Tailwind's max-* variants (max-md:) site-wide.
+    plugin(({ addVariant }) => {
+      // Plugin variants come before md: and lg: in the CSS, so :not(.no-laptop) adds one class of weight to win over them.
+      addVariant("laptop", "@media (min-width: 1024px) and (min-height: 750px) and (max-height: 859px) and (hover: hover) and (pointer: fine) { &:not(.no-laptop) }");
+    }),
+  ],
 } satisfies Config;
