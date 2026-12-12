@@ -366,3 +366,28 @@ SECTION_PROMPTS["/lore"] = {
     LO("Is the hackathon build still what runs?", "is the hackathon build what runs today?"),
   ],
 };
+
+/** Field Notes: starters drawn from the note's own text, keyed by its h2 ids. */
+const DL = (label: string, message: string): RosePrompt => p(label, `On the Decision Ledger note: ${message}`, "technical");
+SECTION_PROMPTS["/journal/decision-ledger"] = {
+  "one-service": [
+    DL("What does each of the three numbers tell me?", "in the breakfast example, what does each of the three numbers tell me?"),
+    DL("Does a closer forecast mean better staffing?", "the forecast was closer than the manager, so did the hotel put the right team on shift?"),
+  ],
+  "feedback-loops": [
+    DL("Why keep feedback and outcomes apart?", "why keep a manager's feedback separate from the measured outcome?"),
+    DL("Where should the guest count come from?", "where should the observed guest count come from?"),
+  ],
+  "record-contract": [
+    DL("How is this different from a chat log?", "how is a Decision Ledger different from a conversation log?"),
+    DL("Why record what the team actually did?", "why record the team and hours actually worked?"),
+  ],
+  evaluation: [
+    DL("How does a correction become a test?", "how does a manager's correction become a test case?"),
+    DL("What if two tour groups eat at once?", "if two tour groups eat at once before an excursion, how would the manager's explanation be handled?"),
+  ],
+  evidence: [
+    DL("What is built, what is design?", "what is built today, and what is still design?"),
+    DL("What has not been proven?", "what has not been proven yet?"),
+  ],
+};
