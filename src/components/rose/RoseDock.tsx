@@ -646,7 +646,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                 <CompassMark className="h-7 w-7 text-primary" />
                 <div className="flex flex-col">
                   <span className="font-headline italic text-base text-heading leading-none">Rose</span>
-                  <span className="text-kicker uppercase tracking-[0.18em] text-on-surface-variant">Ivan's site agent</span>
+                  <span className="text-kicker uppercase tracking-[0.18em] text-on-surface-variant">Ivan's contextual agent</span>
                 </div>
               </div>
               <div className="flex items-center gap-1">

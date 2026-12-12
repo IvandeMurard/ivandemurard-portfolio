@@ -35,7 +35,7 @@ describe("Rose dock: the composer at rest, on a computer", () => {
     expect(field().closest("form")?.className).toContain("rose-well");
     for (const s of starters.slice(0, 2)) expect(screen.getByRole("button", { name: s.ariaLabel ?? s.label }).textContent).toContain("→");
     expect(screen.queryByText("Book a call")).toBeNull();
-    expect(screen.queryByText("Ivan's site agent")).toBeNull();
+    expect(screen.queryByText("Ivan's contextual agent")).toBeNull();
     expect(screen.queryByText("Ctrl+K")).toBeNull();
     expect(screen.getByRole("button", { name: "Minimise Rose to the bar" })).toBeInTheDocument();
   });
@@ -70,7 +70,7 @@ describe("Rose dock: the composer at rest, on a computer", () => {
     fireEvent.change(before, { target: { value: "Lore et Anima" } });
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     await frame();
-    expect(screen.getByText("Ivan's site agent")).toBeInTheDocument();
+    expect(screen.getByText("Ivan's contextual agent")).toBeInTheDocument();
     expect(field()).toBe(before);
     expect((field() as HTMLTextAreaElement).value).toBe("Lore et Anima");
     expect(document.activeElement).toBe(before);
