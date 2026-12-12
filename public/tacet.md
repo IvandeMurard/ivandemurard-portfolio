@@ -11,6 +11,13 @@ Status: Built - maintenance mode since July 2026.
 - Context: Headless Environmental Twin for hospitality, exposed via MCP, complement to Aetherix
 - Stack: Python 3.12, FastAPI, Anthropic MCP SDK, OSMnx and Shapely ray-tracing, SQLAlchemy dual-memory store, Mews and Apaleo connectors
 
+## TL;DR
+
+- The problem: Hotel pricing and operations run on past bookings. A strike, street works or a heatwave around the building is not in that data.
+- The bet: Read the street, the weather and events, work out their effect on each room, and publish pricing rules for a revenue manager to approve.
+- Today: Built, with an MCP server that Aetherix reads directly. In maintenance mode since July 2026.
+- Still open: Paused to focus on Aetherix, which has more potential and meets a more pressing operational need. Not yet tested in the field or on real bookings.
+
 ## 1. The Problem
 
 Revenue Management Systems and Property Management Systems run on historical booking data. They are blind to the physical and contextual future of the property's surroundings. A transport strike, an unannounced street excavation, a sudden heatwave: none of it is in the data. That blindness shows up as mispriced inventory, operational friction and avoidable refunds.

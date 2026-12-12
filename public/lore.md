@@ -12,6 +12,13 @@ The knowledge retiring technicians carry isn't in any manual.
 - Repository: https://github.com/IvandeMurard/Lore (tag v0.1-hackathon for the V1 build)
 - Stack: Speechmatics real-time STT, OpenAI GPT-4o, Backboard (thread per aircraft and per technician), OpenAI TTS, Next.js 14, TypeScript, Tailwind, Vercel
 
+## TL;DR
+
+- The problem: When a senior technician retires, what they never wrote down leaves with them. Existing tools search manuals and procedures; none capture the rest.
+- The bet: Capture that knowledge by voice after each job, and give it back to a junior on the shop floor. Lore completes the procedure and never contradicts it.
+- Today: A prototype on synthetic procedures and mock aircraft data. Every change runs 64 cases, and one safety miss blocks the merge.
+- Still open: No real technicians, documents or aircraft yet. No authentication, and no monitoring in production: if the model degrades, nothing would notice before a user did.
+
 ## Three figures
 
 | Figure | What it measures | Source |
