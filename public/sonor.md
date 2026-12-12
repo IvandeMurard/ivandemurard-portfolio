@@ -9,6 +9,13 @@ B2G SaaS that turned acoustic open data into a decision tool for cities. Taken f
 - Funding: €20k in grants
 - Outcome: MVP shipped, commercial discussions with municipalities, no contract
 
+## TL;DR
+
+- The problem: Cities hold open noise data but few tools to act on it: map exposure, choose interventions, justify a policy.
+- The bet: A SaaS that turns that data into maps and recommendations for city teams, with a loop between the city and its residents.
+- Today: Stopped in 2022. Four co-founders took it from discovery to an MVP, with €20k in grants and talks with several cities; no contract.
+- Looking back: Each city asked for something different, and we answered every need. One use case, delivered and repeated, would have had a better chance. I cannot prove it.
+
 ## What it is
 A SaaS platform built to turn open noise data into cartography and recommendations for city teams: map exposure, prioritise interventions, justify policy with evidence.
 
