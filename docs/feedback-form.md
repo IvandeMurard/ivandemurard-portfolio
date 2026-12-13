@@ -35,11 +35,20 @@ empty for a person). Qualification fields, with no personal content:
 - At most 3 sends per browser session (`sessionStorage`, key `feedback_sends`).
 - The email is optional ("Leave your email if you'd like a reply"); if filled, its format is checked.
 
-## Two settings for Ivan, in the Formspree dashboard
+## Formspree dashboard settings
 
-1. Restrict the form to the domain `ivandemurard.com` (form settings, allowed domains), so submissions from any other
-   origin are refused by Formspree itself.
-2. Leave reCAPTCHA off for now. Turn it on only if spam arrives: the form posts JSON with `Accept: application/json`, and
-   Formspree's reCAPTCHA then needs a token the form does not send yet, so enabling it means a code change too.
+State checked by Ivan on 13 December 2026, form "Portfolio feedback":
 
+- CAPTCHA: disabled. Turn it on only if spam arrives: the form posts JSON with `Accept: application/json`, and
+  Formspree's CAPTCHA then needs a token the form does not send yet, so enabling it means a code change too.
+- Formshield (Formspree's machine-learning spam filter): on. A message it flags may be missing from the inbox; check
+  the Submissions tab.
+- Domain restriction: not available on the current plan (the Rules tab is paid). Until then the limits are the site's
+  own: real sends only from the production hosts, the hidden field, no send under 2 s, 3 sends per browser session.
+  A script that posts to the endpoint directly is not stopped by these; Formshield is the only filter on that path.
+
+## Checking site_version
+
+Send one message from https://ivandemurard.com and read `site_version` in the Formspree Submissions tab. A 7-character
+hash is the build's commit.
 The site version is `unknown` if the host builds without `.git`; set `SITE_VERSION` in the build environment then.
