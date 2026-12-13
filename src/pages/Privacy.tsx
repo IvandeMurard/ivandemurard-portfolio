@@ -103,6 +103,9 @@ const Privacy = () => (
         language, the theme, your browser, and these signals to Formspree: whether the browser reports automation,
         how long the form was open before sending, whether you typed or moved the pointer in it, the referring site's
         domain, and the site version. Formspree keeps submissions under its own rules.
+        Formspree, a US company, hosts submissions with Amazon Web Services in the United States, so your message
+        is processed outside the European Union. Formspree states that it relies on the European Commission's
+        standard contractual clauses for these transfers.
       </P>
       <P>
         Ivan receives each message by email and deletes it, from Formspree and from his inbox, within 30 days. Your
