@@ -129,7 +129,7 @@ const ChapterTrust = ({ ask, compass, reduced, trustRef, trustIndex }: { ask: As
 
         <div className="mt-14 max-w-4xl">
           <p className="font-label text-kicker uppercase tracking-[0.2em] text-secondary">Epistemic integrity · assert and infer</p>
-          <p className="mt-3 font-body text-base leading-relaxed text-on-surface">Rose can ground an answer in published pages, the page address and an optional selected starter. She cannot turn hidden browser state into knowledge, or turn a plausible paraphrase into an established fact.</p>
+          <p className="mt-3 font-body text-base leading-relaxed text-on-surface">Rose can ground an answer in published pages, the page address, an optional selected starter and a passage the visitor selected and asked about. She cannot turn hidden browser state into knowledge, or turn a plausible paraphrase into an established fact.</p>
         </div>
         <div className="mt-8 grid max-w-5xl gap-8 lg:grid-cols-3">
           <p className="font-body text-base leading-relaxed text-on-surface">

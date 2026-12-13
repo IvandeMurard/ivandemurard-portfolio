@@ -148,3 +148,15 @@ On a phone the opening's TL;DR fills the first screen, and the dock at rest, eve
 - A tap opens the full dock with the keyboard up, the same as a tap on the field.
 - The well comes back once the opening has scrolled up. It stays if the reader has typed something, or if focus is in the dock.
 - Phones only, under 768 px: a tablet keeps the well.
+
+## 16. Ask Rose about a selected passage (decided by Ivan, 13 Dec 2026)
+
+A website cannot add an entry to the browser's own context menu, and replacing that menu would take copy, translate and accessibility tools away from the reader. So Rose appears next to the selection instead, and the native menu stays as it is.
+
+- On a computer only (the dock's `isDesktop`: 768 px and up, a fine pointer). On a phone the system's selection menu is left alone.
+- Selecting text in the page's main content shows a small bar above it: Rose's mark, "Ask Rose", then **Explain** and **Rephrase**. Below the selection when it sits under the sticky header. Never in a field, the dock, or a part marked `data-rose-no-select`.
+- A click sends one ordinary question: `Explain this passage from the page: "…"` or `Rephrase this passage in plain words: "…"`. A drag that stops inside a word sends the whole word. The passage is cut at 500 characters, at a word, with an ellipsis.
+- Data contract: the passage is part of the question, so it is stored and masked like any typed question (/privacy, "Asking about a passage"). It is logged as a `question` event: no new event kind, so no change to rose-event or rose-chat.
+- Hidden while Rose is paused or answering. Escape closes the bar and keeps the selection. The bar keeps the selection while it is pressed.
+- No "Visualise": the Sketch format is at status Design, not Built.
+- Measure: questions that start with "Explain this passage" or "Rephrase this passage" in the interaction records.
