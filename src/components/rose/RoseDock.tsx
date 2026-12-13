@@ -436,7 +436,9 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     log(kind, suggested?.label ?? trimmed, !!suggested || kind === "followup");
     startRoseRequest(sessionId, pathname, activeChat.id);
     void activeChat.sendMessage(
-      { text: trimmed },
+      // The page the question is asked on travels with it and stays in the tab's history, so a later question can be
+      // related to it (docs/rose-context-graph.md). A path only.
+      { text: trimmed, metadata: { rose_page: pathname } },
       {
         body: {
           page: {

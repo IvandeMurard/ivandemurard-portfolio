@@ -3,6 +3,7 @@
 // from the same public/*.md files that MCP get_case_study reads, so the
 // mirrors stay the single source of truth.
 import { roseLanguageRule } from "./rose-language.ts";
+import { roseGraphLayer } from "./rose-graph.ts";
 import { ROSE_PERSONA,ROSE_SELF_CONTRACT, roseHistoryLayer, selectRoseHistory } from "./rose-self-context.ts";
 import { aetherixEvidenceRegistryMatches, aetherixMeasurementEvidenceContext } from "./rose-aetherix-evidence.ts";
 import { isRoseCareerQuestion, isRoseCodeAccessRequest, isRoseExplicitMeetingRequest, isRoseTechnicalEvaluationQuestion, ROSE_NO_BOOKING_NOTICE, ROSE_NO_FOLLOWUPS_NOTICE, roseRegisterLine, shouldSuppressRoseFollowups } from "./rose-tool-contract.ts";
@@ -426,6 +427,21 @@ export type RoseTurnContext = {
   question?: string;
   /** Validated user turns only, bounded to preserve self-knowledge across navigation. */
   previousQuestions?: string[];
+  /** The page each earlier visitor question was asked on, in order, as the browser recorded it (untrusted paths). */
+  previousPages?: string[];
+};
+
+/** The distinct pages of earlier questions, other than the current one, most recent last, at most three. */
+export const earlierQuestionPages = (ctx?: RoseTurnContext): string[] => {
+  const current = safePath(ctx?.page?.path).replace(/\/+$/, "") || "/";
+  const seen: string[] = [];
+  for (const raw of [...(ctx?.previousPages ?? [])].reverse()) {
+    const p = safePath(raw).replace(/\/+$/, "") || "";
+    if (!p || p === current || seen.includes(p)) continue;
+    seen.unshift(p);
+    if (seen.length === 3) break;
+  }
+  return seen;
 };
 
 /** Sanitise: page and chip data come from the browser, so they are quoted, never trusted as instructions. */
@@ -533,6 +549,12 @@ function contextLayer(ctx?: RoseTurnContext): string {
       "Page and section help resolve ambiguous questions, but the subject explicitly named by the visitor and recent conversation take precedence. Do not make page location a rigid answer rule.",
     );
   }
+  const earlier = earlierQuestionPages(ctx);
+  if (earlier.length) {
+    lines.push(
+      `Earlier in this conversation the visitor asked questions on ${earlier.join(", ")} (most recent last). This is where they asked, not proof of what they read. Use it to relate the current question to those pages only when the question invites it.`,
+    );
+  }
   const label = clean(ctx.suggested?.label, 120);
   if (label) {
     const intent = safeToken(ctx.suggested?.intent, 20);
@@ -586,7 +608,8 @@ export async function getRoseSystemPrompt(ctx?: RoseTurnContext): Promise<string
   const career = roseCareerGuidance(ctx?.question ?? "");
   const language = roseLanguageRule(ctx?.question ?? "");
   const contract = `${TURN_CONTRACT}${aetherixGuard}${self ? `\n\n${ROSE_SELF_CONTRACT}` : ""}${REFERENT_GUIDANCE}${scopedSubject ? `\n\n${scopedSubject}` : ""}${career ? `\n\n${career}` : ""}${measurementEvidence ? `\n\n${measurementEvidence}` : ""}${technicalAnswerAnchor}${noFollowups}${language ? `\n\n${language}` : ""}\n\n${roseRegisterLine({ question: ctx?.question ?? "", pagePath: ctx?.page?.path })}`;
-  const reference = [self, assembleReference(selectedStudies), notes.length ? await noteReference(notes) : "",
+  const graph = roseGraphLayer(safePath(ctx?.page?.path), safeToken(ctx?.page?.section_id, 80), earlierQuestionPages(ctx));
+  const reference = [self, assembleReference(selectedStudies), notes.length ? await noteReference(notes) : "", graph,
     missing.length ? `References unavailable right now: ${missing.join(", ")}. Do not describe their details; link to their pages.` : ""]
     .filter(Boolean).join("\n\n");
   if (!reference) return `${ROSE_BASE_PROMPT}${context}\n\n${supportingGuidance}\n\n${contract}`;

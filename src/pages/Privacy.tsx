@@ -31,6 +31,11 @@ const Privacy = () => (
         discards session storage when the tab closes, though some browsers restore it with the tab. Clearing the conversation does not remove copies the AI provider may keep to process
         requests, or the interaction records described below.
       </P>
+      <P>
+        Each question carries the address of the page you asked it on, and keeps it in the conversation in this tab.
+        That way Rose can relate a later question to the pages where you asked before. Rose does not receive the pages
+        you read without asking.
+      </P>
 
       <H2 id="listen">Listen</H2>
       <P>
