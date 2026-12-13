@@ -29,6 +29,7 @@ import { AetherixLedger } from "@/components/atherix/AetherixLedger";
 import { AetherixAgentAccordion } from "@/components/atherix/AetherixAgentAccordion";
 import { AetherixArchitectureFigure } from "@/components/atherix/AetherixArchitectureFigure";
 import { ARCH, INSIDE, LEDGER, METHOD, NEXT } from "@/content/aetherixInside";
+import { FeedbackLink } from "@/components/feedback/FeedbackDialog";
 
 const DESCRIPTION = `Aetherix is an F&B agent for boutique hotels: one WhatsApp message a day, the manager's reply, and the outcome recorded next to it. ${STATUSES.aetherix.note}`;
 
@@ -396,6 +397,9 @@ const Close = () => (
         <Button asChild><a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer"><Icon name="event" /><ExternalMark>Book a call</ExternalMark></a></Button>
         <Button asChild variant="outline"><a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer"><Icon name="hub" /><ExternalMark>Architecture repo</ExternalMark></a></Button>
       </div>
+      <p className="mt-6 font-body text-sm text-on-surface-variant">
+        <FeedbackLink prompt="aetherix" className="border-b border-outline-variant hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary rounded-sm" />
+      </p>
     </section>
   </>
 );

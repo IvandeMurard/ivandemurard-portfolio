@@ -6,10 +6,13 @@ import { useTrackClick } from "@/hooks/useTrackClick";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import { AskAiMenu } from "@/components/AskAiMenu";
 import { Blend } from "@/components/layout/Blend";
+import { FeedbackLink } from "@/components/feedback/FeedbackDialog";
+import type { FeedbackPrompt } from "@/content/feedback";
 
 /** The one Contact block, used on the homepage ("04 · Contact") and on /rose ("Contact"). Copy lives in src/content/site.ts. */
 /** blendFrom: the ground above, faded into the navy (null when the page draws its own passage). */
-export const ContactBlock = ({ number, after, blendFrom = "surface" }: { number?: string; after?: ReactNode; blendFrom?: string | null }) => {
+/** feedback: the question the "Send feedback" dialog asks on this page. */
+export const ContactBlock = ({ number, after, blendFrom = "surface", feedback = "general" }: { number?: string; after?: ReactNode; blendFrom?: string | null; feedback?: FeedbackPrompt }) => {
   const track = useTrackClick();
   return (
     <>
@@ -37,6 +40,7 @@ export const ContactBlock = ({ number, after, blendFrom = "surface" }: { number?
         </div>
         <p className="mt-10 font-mono text-meta text-on-surface-variant flex flex-wrap items-center gap-x-3 gap-y-2" data-reveal-child>
           <Link to="/contact" className="text-primary border-b border-primary/40 hover:border-primary">{CONTACT.allWays} →</Link>
+          <FeedbackLink prompt={feedback} className="text-on-surface-variant border-b border-outline-variant hover:text-primary hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary rounded-sm" />
         </p>
         {/* A line only some pages add under the shared block (the Field Notes index). */}
         {after && <p className="mt-7 text-[15px] text-on-surface-variant" data-reveal-child>{after}</p>}

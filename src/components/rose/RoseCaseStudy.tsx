@@ -687,7 +687,7 @@ const RoseClose = () => (
     <div aria-hidden="true" className="section-inverse relative h-16 md:h-20">
       <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, hsl(var(--case-tint)), hsl(var(--case-tint) / 0))" }} />
     </div>
-    <ContactBlock blendFrom={null} />
+    <ContactBlock blendFrom={null} feedback="rose" />
   </>
 );
 

@@ -1,7 +1,16 @@
 # Feedback form
 
-The footer link "Help improve the portfolio, leave a feedback" opens a dialog that posts to Formspree
-(`https://formspree.io/f/mqaywvpg`). Code: `src/lib/feedback.ts` (logic) and `src/components/feedback/FeedbackDialog.tsx`
+A "Send feedback" link opens a dialog that posts to Formspree (`https://formspree.io/f/mqaywvpg`). The link sits in
+the footer, in the shared Contact block (`src/components/case/ContactBlock.tsx`) and under the buttons at the end of the
+Aetherix case. Each entry point asks its own question, used as the dialog title (`src/content/feedback.ts`):
+
+| Entry point | Question |
+|---|---|
+| Footer, Contact block (home, /case-studies, /journal) | What was unclear, missing, or worth discussing? |
+| End of the Aetherix case | What would you need to see before trying this in a hotel? |
+| Contact block on /rose | Did Rose's answers help you understand the work? What was missing? |
+
+The Rose question feeds the "Value" signal of open question 01 in `docs/rose-case-study.md`. Code: `src/lib/feedback.ts` (logic) and `src/components/feedback/FeedbackDialog.tsx`
 (dialog). What it sends is stated on `/privacy#feedback`.
 
 ## Where a message goes
@@ -15,27 +24,34 @@ The footer link "Help improve the portfolio, leave a feedback" opens a dialog th
 
 ## What travels with a message
 
-`message`, then `name` and `email` only if given (with `keep_in_touch`, the consent box, only when an email is given), and `page`, `lang`, `theme`, `ua`, `_human_check` (the hidden field,
-empty for a person). Qualification fields, with no personal content:
+`message`, masked in the browser before sending with `maskPii` (`supabase/functions/_shared/mask-pii.ts`, the masking
+of Rose's stored questions): emails, phone numbers, postal addresses, links, card and bank numbers and IP addresses
+become `[... masked]`. Names are not masked. A reader who quotes a link loses it; they can ask for a reply instead.
+`email` and `keep_in_touch` only when "I'd like a reply" is ticked; the email is not masked. Then context and anti-spam
+fields, with no personal content:
 
 | Field | Value |
 |---|---|
-| `env` | `production`, `preview` or `local`, from the host |
+| `page` | the path the form was sent from |
+| `referrer_host` | the referring site's host only, never the full URL |
 | `site_version` | the build's version (scripts/site-version.ts): a short commit hash where the build can read git, else `build-<UTC time>`. Lovable builds have no git history, so production messages carry `build-<UTC time>` (see below) |
+| `env` | `production`, `preview` or `local`, from the host |
+| `_human_check` | the hidden field, empty for a person |
 | `webdriver` | `navigator.webdriver` |
 | `time_to_submit_ms` | from the form appearing to the send |
-| `interacted` | true after at least one key press or pointer move inside the form |
-| `referrer_host` | the referring site's host only, never the full URL |
-| `client_kind` | `likely automated` if `webdriver` is true, or under 3 s with no interaction; `likely human` with interaction and more than 3 s; otherwise `unknown` |
+
+No name, user agent, theme, language or typing signal is sent, and no "likely human" verdict: the three anti-spam
+fields are raw signals to read, not a classification.
 
 ## Client-side guards (no tracker)
 
-- The hidden `_human_check` field: if filled, the form shows success and sends nothing.
+- The hidden `_human_check` field: if filled, the form shows success and sends nothing. It is `inert` and
+  `aria-hidden`, so it is out of the tab order and the accessibility tree.
 - A send under 2 s after the form appeared is refused.
 - At most 3 sends per browser session (`sessionStorage`, key `feedback_sends`).
-- The email is optional ("Leave your email if you'd like a reply"); if filled, its format is checked.
-- A separate box, unticked by default and usable only once an email is typed, asks consent to keep the email in Ivan's
-  contacts (`keep_in_touch`).
+- No name field. The email field appears only after "I'd like a reply"; it is then required and its format checked.
+- Under it, a separate box, unticked by default, asks consent to keep the email in Ivan's contacts (`keep_in_touch`).
+- The link is the dialog's trigger, so closing the dialog (Escape included) returns focus to it.
 
 ## Retention and legal basis
 

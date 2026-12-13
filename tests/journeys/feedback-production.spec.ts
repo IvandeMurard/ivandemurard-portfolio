@@ -28,16 +28,16 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("feedback, on the production host: one POST to Formspree, intercepted, with the qualification fields", async ({ page, formspreeCalls }) => {
+test("feedback, on the production host: one POST to Formspree, intercepted, with the context and anti-spam fields", async ({ page, formspreeCalls }) => {
   const logged = simulatedPayloads(page);
   await page.goto("https://ivandemurard.com/privacy");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await openFeedback(page);
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Message").pressSequentially("Typed by a journey");
-  await dialog.getByLabel("Name (optional)").fill("Journey");
-  await dialog.getByLabel("Email (optional)").fill("journey@example.org");
-  await dialog.getByRole("checkbox", { name: /keep my email in his contacts/ }).check();
+  await dialog.getByRole("checkbox", { name: "I'd like a reply" }).check();
+  await dialog.getByLabel("Email", { exact: true }).fill("journey@example.org");
+  await dialog.getByRole("checkbox", { name: /stay in touch/ }).check();
   await page.waitForTimeout(3100);
   await dialog.getByRole("button", { name: "Send" }).click();
   await expect(dialog.getByRole("status")).toHaveText("Thank you, your feedback was sent.");
@@ -47,17 +47,14 @@ test("feedback, on the production host: one POST to Formspree, intercepted, with
   expect(call.url).toBe("https://formspree.io/f/mqaywvpg");
   expect(call.method).toBe("POST");
   const body = call.body as Record<string, unknown>;
-  expect(Object.keys(body).sort()).toEqual([...FEEDBACK_FIELDS, "name", "email", "keep_in_touch"].sort());
+  expect(Object.keys(body).sort()).toEqual([...FEEDBACK_FIELDS, "email", "keep_in_touch"].sort());
   expect(body).toMatchObject({
     message: "Typed by a journey",
-    name: "Journey",
     email: "journey@example.org",
     keep_in_touch: true,
     page: "/privacy",
     env: "production",
     webdriver: true,
-    interacted: true,
-    client_kind: "likely automated",
     referrer_host: "",
     _human_check: "",
   });

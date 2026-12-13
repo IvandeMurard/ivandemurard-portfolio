@@ -1,27 +1,33 @@
 import { FEEDBACK_FIELDS, expect, openFeedback, simulatedPayloads, test } from "./helpers";
 
-// The footer's feedback form, served from 127.0.0.1: the send is simulated, so nothing may reach Formspree.
+// The feedback form, served from 127.0.0.1: the send is simulated, so nothing may reach Formspree.
 // Its production twin (feedback-production.spec.ts) checks the payload Formspree would receive, intercepted.
 
-test("feedback, off production: the send is simulated, logged, and no request to Formspree starts", async ({ page, formspreeCalls }) => {
+test("feedback, off production: the send is simulated, logged, masked, and no request to Formspree starts", async ({ page, formspreeCalls }) => {
   const logged = simulatedPayloads(page);
   await page.goto("/privacy");
   await openFeedback(page);
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText("Leave your email if you'd like a reply")).toBeVisible();
+  // No name, and no email until a reply is asked for.
+  await expect(dialog.getByLabel(/name/i)).toHaveCount(0);
+  await expect(dialog.getByLabel("Email", { exact: true })).toHaveCount(0);
 
   // Under 2 s: refused.
-  await dialog.getByLabel("Message").fill("Journey test, never sent");
+  await dialog.getByLabel("Message").fill("Journey test, never sent. Reach me at judge@example.org");
   await dialog.getByRole("button", { name: "Send" }).click();
   await expect(dialog.getByRole("alert")).toContainText("Take a moment");
 
-  // A malformed optional email: refused.
-  await dialog.getByLabel("Email (optional)").fill("judge@");
+  // A reply asked for: the email is then required, and its format checked.
+  await dialog.getByRole("checkbox", { name: "I'd like a reply" }).check();
   await page.waitForTimeout(2100);
+  await dialog.getByRole("button", { name: "Send" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("Add your email");
+  await dialog.getByLabel("Email", { exact: true }).fill("judge@");
   await dialog.getByRole("button", { name: "Send" }).click();
   await expect(dialog.getByRole("alert")).toContainText("looks incomplete");
 
-  await dialog.getByLabel("Email (optional)").fill("");
+  // No reply after all: the email goes away with the box.
+  await dialog.getByRole("checkbox", { name: "I'd like a reply" }).uncheck();
   await dialog.getByRole("button", { name: "Send" }).click();
   await expect(dialog.getByRole("status")).toHaveText("Thank you, your feedback was sent.");
   // The request that must never leave during tests: none was even attempted.
@@ -31,15 +37,38 @@ test("feedback, off production: the send is simulated, logged, and no request to
   const p = logged[0];
   expect(Object.keys(p).sort()).toEqual([...FEEDBACK_FIELDS].sort());
   expect(p).toMatchObject({
-    message: "Journey test, never sent",
+    message: "Journey test, never sent. Reach me at [email masked]",
     page: "/privacy",
     env: "local",
     webdriver: true,
-    client_kind: "likely automated",
     referrer_host: "",
     _human_check: "",
   });
   expect(p.time_to_submit_ms as number).toBeGreaterThanOrEqual(2000);
+});
+
+test("feedback by keyboard: Escape returns focus to the link, and the hidden field is not in the accessibility tree", async ({ page }) => {
+  await page.goto("/privacy");
+  const link = await openFeedback(page);
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("textbox")).toHaveCount(1);
+  const tree = await dialog.ariaSnapshot();
+  expect(tree).not.toMatch(/Leave this field empty|_human_check/);
+  expect(tree).toContain('textbox "Message"');
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
+});
+
+test("feedback: each entry point asks its own question", async ({ page }) => {
+  await page.goto("/aetherix");
+  await openFeedback(page, { from: page.locator("#talk"), question: "What would you need to see before trying this in a hotel?" });
+  await page.keyboard.press("Escape");
+  await page.goto("/rose");
+  await openFeedback(page, { from: page.locator("#contact"), question: "Did Rose's answers help you understand the work? What was missing?" });
+  await page.keyboard.press("Escape");
+  await page.goto("/case-studies");
+  await openFeedback(page, { from: page.locator("#contact") });
 });
 
 test("feedback: a fourth send in the same browser session is refused", async ({ page, formspreeCalls }) => {
