@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { preloadRoute } from "./routes";
+import "./assets/fonts/fonts.css";
 import "./index.css";
 
 // A chunk that no longer exists (a deploy replaced it while this tab was open): reload once to get the new build.

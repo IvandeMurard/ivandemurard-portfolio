@@ -11,6 +11,7 @@ import type React from "react";
 import { CaseAnchors } from "@/components/case/CaseAnchors";
 import { Seo } from "@/components/Seo";
 import { Icon } from "@/components/ui/Icon";
+import { ClickToLoadEmbed } from "@/components/ClickToLoadEmbed";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import { Reveal } from "@/components/Reveal";
 import { Blend } from "@/components/layout/Blend";
@@ -191,12 +192,13 @@ const Sonor = () => {
             Our first 2020 prototype
           </h2>
           <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
-            <iframe
+            <ClickToLoadEmbed
               title="Sonor 2020 prototype"
+              host="Figma"
+              action="Open the prototype"
+              noun="prototype"
+              icon="touch_app"
               src={FIGMA_PROTOTYPE_URL}
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 w-full h-full"
             />
           </div>
           <p className="font-headline italic text-on-surface-variant text-lg md:text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
@@ -297,10 +299,10 @@ const Sonor = () => {
           </div>
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
-              <iframe
+              <ClickToLoadEmbed
                 title="Sonor walkthrough"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
+                host="Loom"
+                action="Play the walkthrough"
                 src="https://www.loom.com/embed/80aea87ed30245bdb4a0847abbda7aae"
               />
             </div>
