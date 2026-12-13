@@ -22,7 +22,7 @@ import { isRoseFollowupAllowed, shouldSuppressRoseFollowups } from "../../../sup
 import { logRoseEvent } from "./roseEvents";
 import { finishRoseRequest, startRoseRequest } from "./roseMeasurement";
 import { CompassMark } from "./CompassMark";
-import { RoseSelectionAsk } from "./RoseSelectionAsk";
+import { RoseSelectionAsk, passageQuestion } from "./RoseSelectionAsk";
 import { expireIfIdle, getRoseChat, getRoseMinimised, getRoseOpen, getSessionId, resetRoseChat, saveMessages, setRoseMinimised, setRoseOpen } from "./roseSession";
 import { ROSE_DATA_SHORT } from "@/content/roseDataContract";
 import { useIsTouch } from "@/hooks/useIsTouch";
@@ -193,6 +193,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
     "product" | "technical" | "culture" | "exploring" | null
   >(null);
   const [inputValue, setInputValue] = useState("");
+  // A passage the visitor selected and attached with "Ask Rose": it goes with the next typed question, then clears.
+  const [quote, setQuote] = useState<string | null>(null);
   const [focusWithin, setFocusWithin] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const dockRef = useRef<HTMLDivElement>(null);
@@ -220,6 +222,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const sessionId = useMemo(() => getSessionId(), []);
   const { pathname, search } = useLocation();
+  // A passage belongs to its page: leaving the page drops it.
+  useEffect(() => { setQuote(null); }, [pathname]);
   // Only a chapter change re-renders: setState with the same id is a no-op.
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const prompts = useMemo(
@@ -506,7 +510,21 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
 
   const onFree = () => {
     if (!inputValue.trim() || isLoading) return;
+    if (quote) {
+      submit(passageQuestion(inputValue, quote));
+      setQuote(null);
+      return;
+    }
     submit(inputValue);
+  };
+
+  // "Ask Rose" on a selection: the passage is attached above the field, and the caret waits for the question.
+  const attachPassage = (passage: string) => {
+    setQuote(passage);
+    setPromptOverride(null);
+    if (!open) returnFocusRef.current = (document.activeElement as HTMLElement | null) ?? null;
+    setOpen(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => expandedInputRef.current?.focus()));
   };
 
   useEffect(() => {
@@ -645,7 +663,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
 
   return (
     <>
-      <RoseSelectionAsk enabled={isDesktop && !paused && !isLoading} onAsk={(question) => submit(question)} />
+      <RoseSelectionAsk enabled={isDesktop && !paused && !isLoading} onAsk={(question) => submit(question)} onAttach={attachPassage} />
       {open ? (
         <button
           aria-label="Close Rose"
@@ -815,7 +833,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                   if (m.role === "user") {
                     return (
                       <div key={m.id} className="ml-auto max-w-[85%]">
-                        <div className="rounded-2xl bg-secondary/10 px-4 py-2.5 text-sm text-on-surface">{text}</div>
+                        <div className="whitespace-pre-line rounded-2xl bg-secondary/10 px-4 py-2.5 text-sm text-on-surface">{text}</div>
                       </div>
                     );
                   }
@@ -984,6 +1002,23 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           {paused && open ? null : welcome.candidate ? (
             <RoseWelcome welcome={welcome} onOpen={() => setOpen(true)} />
           ) : (
+          <>
+          {quote && open ? (
+            <div data-rose-quote className="mx-3 mt-3 flex items-start gap-2 rounded-lg border-l-2 border-secondary bg-secondary/5 py-1.5 pl-3 pr-1">
+              <p className="min-w-0 flex-1 font-label text-[13px] leading-snug text-on-surface-variant">
+                <span className="sr-only">Attached passage: </span>
+                <span className="line-clamp-2">“{quote}”</span>
+              </p>
+              <button
+                type="button"
+                aria-label="Remove the attached passage"
+                onClick={() => { setQuote(null); expandedInputRef.current?.focus(); }}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-on-surface-variant hover:bg-secondary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              >
+                <Icon name="close" className="text-[18px]" />
+              </button>
+            </div>
+          ) : null}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -1039,7 +1074,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                     onFree();
                   }
                 }}
-                placeholder={composer ? restingPlaceholder : isTouch ? "Ask, or use your keyboard's mic" : "Ask Rose anything"}
+                placeholder={quote && open ? "Ask about this passage" : composer ? restingPlaceholder : isTouch ? "Ask, or use your keyboard's mic" : "Ask Rose anything"}
                 rows={1}
                 aria-label="Message Rose"
                 className="rose-field min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-base md:text-sm text-on-surface focus:outline-none"
@@ -1141,6 +1176,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               </kbd>
             ) : null}
           </form>
+          </>
           )}
           {fieldOpen && (dictation.message || notice) ? (
             <p role="status" className="rose-legal px-4 pb-1 text-meta md:px-5">{dictation.message ?? notice}</p>

@@ -4,18 +4,20 @@ import { useLocation } from "react-router-dom";
 import { CompassMark } from "./CompassMark";
 
 /**
- * Ask Rose about a passage: on a computer, selecting text in the page shows a small toolbar above it, "Explain" and
- * "Rephrase". A click sends one ordinary question to the dock, with the passage quoted inside it, so it is stored and
- * masked like any typed question (docs/rose-composer-ux.md, section 16). The browser's own context menu is untouched.
+ * Ask Rose about a passage: on a computer, selecting text in the page shows a small toolbar above it. "Ask Rose" attaches
+ * the passage to the dock's field, for the visitor's own question; "Explain" and "Rephrase" send at once. Either way the
+ * passage travels inside one ordinary question, so it is stored and masked like any typed question
+ * (docs/rose-composer-ux.md, section 16). The browser's own context menu is untouched.
  */
 
 /** The longest passage sent, in characters: longer selections are cut at a word and end with an ellipsis. */
 export const SELECTION_MAX_CHARS = 500;
 const SELECTION_MIN_CHARS = 2;
 
-export type SelectionAction = "explain" | "rephrase";
+export type SelectionAction = "ask" | "explain" | "rephrase";
 
 export const SELECTION_ACTIONS: { action: SelectionAction; label: string }[] = [
+  { action: "ask", label: "Ask Rose" },
   { action: "explain", label: "Explain" },
   { action: "rephrase", label: "Rephrase" },
 ];
@@ -29,13 +31,17 @@ export const selectionPassage = (raw: string): string => {
   return `${(space > SELECTION_MAX_CHARS * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
 };
 
-/** The question the dock sends and shows: the request, then the passage in quotes. */
-export const selectionQuestion = (action: SelectionAction, raw: string): string => {
+/** The question the dock sends and shows for a one-click action: the request, then the passage in quotes. */
+export const selectionQuestion = (action: Exclude<SelectionAction, "ask">, raw: string): string => {
   const passage = selectionPassage(raw);
   return action === "explain"
     ? `Explain this passage from the page: “${passage}”`
     : `Rephrase this passage in plain words: “${passage}”`;
 };
+
+/** A typed question with a passage attached: the question first, then the passage on its own line. */
+export const passageQuestion = (question: string, passage: string): string =>
+  `${question.trim()}\n\nAbout this passage from the page: “${passage}”`;
 
 /** Where a selection counts: the page's main content, never a field, the dock, or a part that opts out. */
 const EXCLUDED = "input, textarea, select, [contenteditable=''], [contenteditable='true'], [data-rose-dock], [data-rose-selection], [data-rose-no-select]";
@@ -104,7 +110,13 @@ const spotFor = (text: string, range: Range): Spot | null => {
   };
 };
 
-export const RoseSelectionAsk = ({ enabled, onAsk }: { enabled: boolean; onAsk: (question: string) => void }) => {
+export const RoseSelectionAsk = ({ enabled, onAsk, onAttach }: {
+  enabled: boolean;
+  /** Explain or Rephrase: the full question, sent at once. */
+  onAsk: (question: string) => void;
+  /** Ask Rose: the passage, attached to the field for the visitor's own question. */
+  onAttach: (passage: string) => void;
+}) => {
   const { pathname } = useLocation();
   const [spot, setSpot] = useState<Spot | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -156,10 +168,11 @@ export const RoseSelectionAsk = ({ enabled, onAsk }: { enabled: boolean; onAsk: 
   if (!spot || typeof document === "undefined") return null;
 
   const ask = (action: SelectionAction) => {
-    const question = selectionQuestion(action, spot.text);
+    const text = spot.text;
     window.getSelection()?.removeAllRanges();
     setSpot(null);
-    onAsk(question);
+    if (action === "ask") onAttach(selectionPassage(text));
+    else onAsk(selectionQuestion(action, text));
   };
 
   return createPortal(
@@ -177,11 +190,11 @@ export const RoseSelectionAsk = ({ enabled, onAsk }: { enabled: boolean; onAsk: 
         aria-label="Ask Rose about the selected passage"
         className="rose-chips-in flex h-11 items-center gap-0.5 rounded-full border border-outline-variant bg-surface-container-lowest py-1 pl-3 pr-1 text-on-surface shadow-lg shadow-primary/10"
       >
-        <CompassMark className="h-4 w-4 shrink-0 text-secondary" />
-        <span className="ml-1.5 mr-1 font-label text-[13px] text-on-surface-variant">Ask Rose</span>
-        {SELECTION_ACTIONS.map(({ action, label }) => (
+        <CompassMark className="mr-0.5 h-4 w-4 shrink-0 text-secondary" />
+        {SELECTION_ACTIONS.map(({ action, label }, i) => (
+          <span key={action} className="flex items-center">
+          {i === 1 ? <span aria-hidden="true" className="mx-1 h-5 w-px bg-outline-variant" /> : null}
           <button
-            key={action}
             type="button"
             data-rose-selection-action={action}
             onClick={() => ask(action)}
@@ -189,6 +202,7 @@ export const RoseSelectionAsk = ({ enabled, onAsk }: { enabled: boolean; onAsk: 
           >
             {label}
           </button>
+          </span>
         ))}
       </div>
     </div>,

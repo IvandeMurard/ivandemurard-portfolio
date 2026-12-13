@@ -57,9 +57,11 @@ const Privacy = () => (
 
       <H2 id="selection">Asking about a passage</H2>
       <P>
-        On a computer, selecting text in a page shows a small Ask Rose bar with Explain and Rephrase. Nothing is sent
-        until you click one. Then the passage, up to 500 characters, is sent inside your question and handled like a
-        typed question. Your browser's own menu is unchanged, and on a phone the bar does not appear.
+        On a computer, selecting text in a page shows a small bar: Ask Rose attaches the passage to the question you
+        then type, while Explain and Rephrase ask at once.
+        Nothing is sent until you send a question or click Explain or Rephrase.
+        Then the passage, up to 500 characters, is sent inside your question and handled like a typed question.
+        Your browser's own menu is unchanged, and on a phone the bar does not appear.
       </P>
 
       <H2 id="events">Interaction records</H2>
