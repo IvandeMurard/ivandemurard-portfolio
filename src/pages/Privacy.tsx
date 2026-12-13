@@ -118,21 +118,31 @@ const Privacy = () => (
       <H2 id="providers">Who handles the data</H2>
       <P>
         Ivan de Murard runs this site and decides how its records are used. The site, its functions and its records
-        are hosted by Lovable (Lovable Cloud). Rose's answers are written by Google's Gemini model, reached either
-        directly or through Lovable's AI gateway. Listen uses ElevenLabs, and booking uses Cal.com, as described above.
+        are hosted by Lovable (Lovable Cloud), which states that the database is in Frankfurt, Germany. Listen uses
+        ElevenLabs, and booking uses Cal.com, as described above.
       </P>
       <P>
-        Interaction and link-click records are kept on the basis of Ivan's legitimate interest in understanding how the
-        site and Rose are used and where Rose fails, with the limits described on this page: masking, no IP address,
-        a random tab session number, and deletion after 90 days.
+        Rose's answers are written by Google's Gemini model, through Google's paid API. On that service Google does
+        not use questions or answers to improve its products, and keeps them for a limited period to detect abuse.
+        Lovable's AI gateway, which reaches the same model, is kept as a backup. The model runs on the providers'
+        infrastructure around the world, so your questions can be processed outside the European Union. For these
+        transfers Google relies on the EU-US Data Privacy Framework and on the European Commission's standard
+        contractual clauses.
+      </P>
+      <P>
+        Answering your questions, keeping interaction records and keeping link-click records all rest on Ivan's
+        legitimate interest: offering a guide to this portfolio, understanding how the site and Rose are used, and
+        seeing where Rose fails. The limits described on this page keep that interest in balance with yours: masking,
+        no IP address, a random tab session number, and deletion after 90 days. The reasoning is written up in the
+        site's public repository, in docs/privacy-legitimate-interest.md.
       </P>
 
       <H2 id="rights">Your rights</H2>
       <P>
         You can ask to access, correct or delete records about you, or object to their use, by writing to
-        ivandemurard@gmail.com. Records carry no name and only a random tab session number, so to find yours Ivan
-        needs details such as the question you asked and roughly when. You can also complain to the CNIL, the French
-        data protection authority, at cnil.fr.
+        hello@ivandemurard.com. Records carry no name and only a random tab session number, so to find yours Ivan
+        needs details such as the question you asked and roughly when. Requests are answered within one month. You
+        can also complain to the CNIL, the French data protection authority, at cnil.fr.
       </P>
     </div>
   </SiteLayout>

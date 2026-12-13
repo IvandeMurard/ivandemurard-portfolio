@@ -1,0 +1,67 @@
+# Legitimate interest assessment
+
+Site: ivandemurard.com. Controller: Ivan de Murard, hello@ivandemurard.com.
+Written on 13 December 2026. Review it whenever a processing below changes, and at least once a year.
+
+This note records why the processing described on [/privacy](https://ivandemurard.com/privacy) rests on Ivan's legitimate
+interest (GDPR article 6(1)(f)), using the three usual tests: purpose, necessity, balance. It is a working
+document, not legal advice. Requests from visitors (access, deletion, objection) are handled under Ivan's legal
+obligation to answer them (article 6(1)(c)).
+
+## 1. What is processed
+
+| Processing | Data | Where | Kept |
+|---|---|---|---|
+| Answering a question | The question; the page address, title and section; the addresses of pages where earlier questions were asked in the same conversation; a selected passage when the visitor asks about one; earlier turns of the conversation, sent back from the visitor's tab; the random tab session number, used to verify the signatures of earlier answers | `rose-chat` function, then Google's Gemini model through Google's paid API. Lovable's AI gateway reaches the same model as a backup | Not stored by the site. Google keeps paid-API requests for a limited period to detect abuse and does not use them to improve its products |
+| Interaction records (`rose_events`) | Kind of event, page address and section, the question text with contact details masked by pattern, whether a suggestion was used, a random tab session number. No IP address, no device details | Lovable Cloud database (Frankfurt, as stated by Lovable) | Deleted after 90 days by a nightly job |
+| Link-click records (`link_clicks`) | Link label and address, kind of link, page, the referring site as the browser reports it, a separate random tab session number | Same database | Deleted after 90 days by a nightly job (migration 0015) |
+| Listen caps (`rose_listen_usage`) | Tab session number, number of characters read, whether the audio came from the cache | Same database | Deleted after 7 days |
+
+## 2. Purpose test: is the interest legitimate?
+
+- Offering visitors a guide that answers questions about the portfolio, with the page they are reading as context.
+- Understanding how the site and Rose are used: which topics come up, which answers fail, which links are followed.
+- Keeping costs and abuse under control (event and Listen caps).
+
+These are ordinary interests of a site owner, stated to visitors, and they serve visitors too: answers that fail
+can only be fixed if they are seen.
+
+## 3. Necessity test: is the processing needed for that purpose?
+
+- An answer cannot be written without sending the question and its context to a language model.
+- Seeing where Rose fails needs the question text: counts alone do not show what was asked. Masking removes contact
+  details before storage; names are not masked, which the privacy page says.
+- A tab session number is the least identifying way to group the events of one visit. It is random, lives in the
+  tab's session storage, and is not linked to a name, an account, an IP address or a device fingerprint.
+- 90 days covers several releases of Rose, long enough to compare answers before and after a change.
+
+Less intrusive options considered: aggregated counters only (rejected: they cannot show failed answers); asking for
+consent before any record (rejected for now: most visitors would not answer, and the records would no longer show how
+Rose is used; the privacy page and the dock footer state the records instead).
+
+## 4. Balance test: do the visitor's interests override?
+
+In favour of the visitor:
+- The visitor is told where it matters: the dock footer reads "Questions are stored for 90 days" with a link to
+  /privacy, and /privacy describes each record.
+- Using Rose is optional. Reading the site sends no question and no answer.
+- Records carry no name, no IP address and no device details, and are read only by Ivan through a signed-in view.
+- No advertising, no profiling, no sale or sharing beyond the providers named on /privacy.
+- Short retention, enforced by scheduled jobs in the database.
+
+Risks that remain:
+- A visitor can type personal details that the pattern masking misses, such as a name. Mitigation: the privacy page
+  asks visitors not to, and the text is deleted after 90 days.
+- The model runs on the providers' infrastructure around the world, so questions can be processed outside the EU.
+  Google relies on the EU-US Data Privacy Framework and standard contractual clauses for these transfers.
+- The tab session number of Rose is created when the dock appears on a page, before the visitor uses Rose. It is sent
+  only with a Rose or Listen request. Creating it on first use would be stricter (open item).
+
+Conclusion: the interest is legitimate, the processing is limited to what it needs, and the safeguards keep the impact
+on visitors low. Legitimate interest is retained for the four processings above.
+
+## 5. Objection and other rights
+
+A visitor can object, or ask for access or deletion, by writing to hello@ivandemurard.com. Records carry no name, so
+Ivan finds them from what the visitor gives (the question asked and roughly when) and deletes the matching rows. The
+answer is sent within one month. Visitors can also complain to the CNIL.

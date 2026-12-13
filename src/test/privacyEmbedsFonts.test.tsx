@@ -71,6 +71,12 @@ describe("self-hosted fonts", () => {
 });
 
 describe("link-click retention and privacy notice", () => {
+  it("the legitimate-interest note the privacy page cites exists", () => {
+    const note = read("docs/privacy-legitimate-interest.md");
+    expect(note).toContain("Legitimate interest assessment");
+    expect(note).toContain("hello@ivandemurard.com");
+  });
+
   it("a migration purges link clicks after 90 days", () => {
     const sql = read("drizzle/migrations/0015_link_clicks_retention.sql");
     expect(sql).toContain("cron.schedule('purge-old-link-clicks'");
@@ -81,8 +87,13 @@ describe("link-click retention and privacy notice", () => {
     const privacy = flat("src/pages/Privacy.tsx");
     expect(privacy).toContain("These link-click records are deleted automatically after 90 days too.");
     expect(privacy).toContain("Each loads only when you press its button, and Loom or Figma may then set its own cookies under its own terms.");
-    expect(privacy).toContain("Rose's answers are written by Google's Gemini model");
-    expect(privacy).toContain("by writing to ivandemurard@gmail.com");
+    expect(privacy).toContain("Rose's answers are written by Google's Gemini model, through Google's paid API.");
+    expect(privacy).toContain("Lovable's AI gateway, which reaches the same model, is kept as a backup.");
+    expect(privacy).toContain("your questions can be processed outside the European Union");
+    expect(privacy).toContain("all rest on Ivan's legitimate interest");
+    expect(privacy).toContain("docs/privacy-legitimate-interest.md");
+    expect(privacy).toContain("by writing to hello@ivandemurard.com");
+    expect(privacy).not.toContain("ivandemurard@gmail.com");
     expect(privacy).toContain("You can also complain to the CNIL");
   });
 });
