@@ -150,6 +150,15 @@ export const resetRoseChat = (id: string): Chat<UIMessage> => {
 export const getRoseOpen = () => openState;
 export const setRoseOpen = (v: boolean) => { openState = v; };
 
+/** On a computer, the visitor minimised the resting composer to the bar: kept for this tab (sessionStorage). */
+export const MINIMISED_KEY = "rose_minimised";
+export const getRoseMinimised = (): boolean => {
+  try { return storage()?.getItem(MINIMISED_KEY) === "1"; } catch { return false; }
+};
+export const setRoseMinimised = (v: boolean) => {
+  try { if (v) storage()?.setItem(MINIMISED_KEY, "1"); else storage()?.removeItem(MINIMISED_KEY); } catch { /* ignore */ }
+};
+
 
 export const SESSION_KEY = "rose_session";
 

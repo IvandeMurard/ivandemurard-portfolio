@@ -1,4 +1,4 @@
-<!-- Generated. Private review artifact, excluded from public content. v1 sha256:321c898bae6c8dfd6e34f6dfcc42351b6e926a3e3506c80926e2ab88891e072f -->
+<!-- Generated. Private review artifact, excluded from public content. v1 sha256:144967b3a5bb190e351739a486de313687e9d59a51a2f0b924b449e6fe67f99d -->
 
 Rose historical reference, v1. Repository evidence, not verified deployment parity. No measured visitor-value claim is established. Source paths and commit IDs are provenance, not public reading URLs. Do not invent a public Rose history page or link to the private reference.
 
@@ -7,10 +7,13 @@ Rose is the conversational guide embedded in Ivan de Murard's portfolio. She hel
 Current repository capabilities:
 - Answer questions about the projects, Field Notes, CV and architecture published on the site.
 - Use the page address, title and section heading the visitor is on to ground an answer.
+- Relate the page in view to other pages with Ivan's hand-written map of relations (/rose#ch-06): only the relations that touch that page, each quoted with Ivan's reason and its status, first those that join it to a page where the visitor asked earlier in the same conversation. Each question carries the page it was asked on; Rose does not receive pages read without a question.
 - Load a Field Note on demand when the visitor is reading it or names it.
 - Link to the relevant pages of the site and suggest follow-up questions.
 - Show a booking card that opens Ivan's calendar, without sending the conversation.
 - Keep the conversation across pages within one tab, and let the visitor clear it.
+- Let the visitor dictate a question on a computer, where the browser recognises speech on the device (Chrome 139 and later): a microphone in the dock, French or English, nothing sent until the visitor sends it. On a phone, the keyboard's own microphone.
+- Answer about a passage on a computer: the visitor selects text in the page, then chooses Ask Rose (a field opens under the passage for their own question; Cmd or Ctrl+K does the same), Explain or Rephrase. The answer comes in the dock. The passage, up to 500 characters, is sent inside the question, stored and masked like any typed question. Nothing is sent until the visitor sends; the browser's own context menu is unchanged. On a phone, the system's selection menu stays as it is.
 - Carry out short, explicit site commands typed in the chat, in English or French, without a model call: the lights (Day or Dusk mode) and the header record (play, pause, next record, volume).
 - Offer a recorded summary, written by Ivan and validated on 21 Nov 2026, on three pages: the Field Notes /journal/harnesses-graders-closed-loops and /journal/one-text-three-readers, and the Rose case study /rose. On those pages the dock proposes "Listen to a summary of this page", and the page carries a "Listen summary" block with the full text. Rose reads page summaries aloud; reading her own answers aloud is paused for now.
 
@@ -55,7 +58,7 @@ Opening the booking link navigates to Ivan's calendar and records a bounded clic
 Provenance: 12c03fb; src/components/rose/RoseBookingCard.tsx; supabase/functions/rose-booking-notify/index.ts; src/test/roseBookingPrivacy.test.tsx
 
 ## question-logging (2026-10-24, implemented)
-Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage. Typed questions and selected chip labels are both stored, so Ivan can see how visitors use Rose, which topics they ask about and where her answers fail. Links and IP addresses are masked too; masking works by pattern, so names are not masked and unusual formats can slip through. Rose application event records do not include IP addresses or user agents, but providers and hosting may process separate network data. Generated answers are not saved in the current application event table; request-lifecycle events are content-free. Deprecated booking-transcript rows may remain until the scheduled 90-day purge. Access to Rose event records is restricted to the site admin.
+Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage. Typed questions and selected chip labels are both stored, so Ivan can see how visitors use Rose, which topics they ask about and where her answers fail. Links and IP addresses are masked too; masking works by pattern, so names are not masked and unusual formats can slip through. Rose application event records do not include IP addresses or user agents, but providers and hosting may process separate network data. Generated answers are not saved in the current application event table; request-lifecycle events are content-free. Deprecated booking-transcript rows may remain until the scheduled 90-day purge. Access to Rose event records is restricted to the site admin.
 Provenance: ccad61e; 475b2ed; supabase/functions/rose-event/index.ts; supabase/functions/_shared/mask-pii.ts; drizzle/migrations/0004_rose_retention_cron.sql; src/components/rose/roseEvents.ts; drizzle/migrations/0002_rose_sessions_retention.sql; src/pages/Privacy.tsx
 Unsupported wording: Nothing you type is stored.
 

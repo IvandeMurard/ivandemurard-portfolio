@@ -37,6 +37,10 @@
     --case-tint-lore: 208 21% 88%;            /* #d9e0e6, steel */
     --case-tint-compass: 40 52% 88%;          /* #f0e5cf, Paris limestone */
     --case-tint-sonor: 255 19% 92%;           /* #e8e6ee, dusk sky */
+    --case-deep-aetherix: 22 46% 27%;         /* #644024, the case opening's deep panel: roasted umber */
+    --case-deep-rose: 10 40% 27%;             /* #612f29, Rose's copper, burnt */
+    --case-deep-lore: 208 32% 24%;            /* #29405a, Lore's steel, deep */
+    --case-deep-tacet: 88 18% 22%;            /* #384230, Tacet's sage, dark */
     --surface-bright: 42 41% 97%;
     --surface-dim: 45 7% 85%;                 /* #dbdad5 */
     --surface-container-lowest: 0 0% 100%;    /* #ffffff */
@@ -109,6 +113,14 @@
     --signal-stop: 4 65% 47%;
     --signal-dark: 228 6% 53%;                /* Stopped: neutral grey, never a colour of alarm */
     --inverse-ground: 215 100% 11%;           /* the navy of the inverted rooms; the ramps of a note's peak moment end on it */
+    /* The evaluation note's layer stack (LayerStack), top layer to base. Hues kept away from the signal colours
+       (go green, warn amber, stop red), which carry a status on this site: a layer's colour says nothing about it. */
+    --stack-0: 258 38% 52%;                   /* layer 5, dusk violet */
+    --stack-1: 196 46% 36%;                   /* layer 4, deep teal */
+    --stack-2: 330 32% 44%;                   /* layer 3, plum */
+    --stack-3: 72 34% 34%;                    /* layer 2, olive */
+    --stack-4: 210 38% 44%;                   /* layer 1, steel blue */
+    --stack-5: 215 62% 24%;                   /* base, navy */
 
     /* Case cards (/case-studies, reusable by case pages): a dark card in both moods, so the ink is fixed too. */
     --case-card: 30 24% 7%;
@@ -205,6 +217,10 @@
     --case-tint-lore: 208 30% 12%;            /* #162029 */
     --case-tint-compass: 36 26% 11%;          /* #241e15 */
     --case-tint-sonor: 257 11% 13%;           /* #1f1d24 */
+    --case-deep-aetherix: 24 38% 19%;         /* #43301e, lighter than the night page so the panel still stands apart */
+    --case-deep-rose: 10 32% 19%;             /* #402521 */
+    --case-deep-lore: 208 28% 18%;            /* #212f3b */
+    --case-deep-tacet: 88 15% 17%;            /* #2b3225 */
     --surface-bright: 32 14% 14%;
     --surface-dim: 32 14% 8%;
     --surface-container-lowest: 32 14% 9%;
@@ -249,6 +265,12 @@
     --signal-stop: 4 85% 65%;
     --signal-dark: 225 7% 62%;
     --inverse-ground: 32 14% 7%;              /* Night: the dark of the inverted rooms */
+    --stack-0: 258 48% 74%;
+    --stack-1: 194 44% 62%;
+    --stack-2: 330 40% 70%;
+    --stack-3: 72 36% 60%;
+    --stack-4: 210 44% 70%;
+    --stack-5: 214 58% 76%;
     --tint-aetherix-hi: 31 58% 58%;
     --tint-aetherix-lo: 28 42% 28%;
     --tint-tacet-hi: 108 18% 52%;
@@ -585,6 +607,53 @@
   /* One italic accent phrase per heading. Day: primary-container ink; Dusk: primary. */
   .accent-ink { font-style: italic; color: hsl(var(--primary-container)); }
   [data-mood="dusk"] .accent-ink { color: hsl(var(--primary)); }
+  /* Rose's one bold phrase: at night, cream at 600 read too close to the cream body text. Gold at 700 (Ivan, 12 Dec 2026). */
+  [data-mood="dusk"] .rose-strong { color: hsl(var(--secondary)); font-weight: 700; }
+
+  /* A TL;DR's cards swipe sideways on a phone, without a scrollbar. */
+  .tldr-swipe { scrollbar-width: none; scroll-padding-inline: 1.5rem; }
+  .tldr-swipe::-webkit-scrollbar { display: none; }
+
+  /* Case opening: hero and TL;DR in one panel (Aetherix first). It is set apart from the rest of the case study the
+     way userose.ai sets its hero apart: a deep panel in the case's own colour, light ink, a faint grain. The tokens are
+     re-scoped, as in .section-inverse, so what sits inside keeps its semantic classes. The WhatsApp phone keeps its
+     own --wa-* colours. On a computer the panel fills the first screen and ends above the Rose dock, sized on the dock
+     as it stood at the opening (--rose-dock-opening, set by the dock). Under 860 px tall the dock leaves out its
+     starters while the opening is in view (docs/rose-composer-ux.md, section 13). */
+  .case-opening {
+    position: relative; isolation: isolate; overflow: hidden;
+    --heading: 40 45% 97%; --primary: 40 45% 97%;
+    --primary-container: 39 92% 81%; --secondary: 39 92% 81%; --on-secondary: 22 46% 16%;
+    --on-surface: 36 30% 94%; --on-surface-variant: 36 30% 89%;
+    --outline-variant: 30 22% 60%; --outline: 30 22% 66%;
+    --surface: 22 40% 18%; --surface-container: 22 38% 21%;
+    /* Quiet controls inside (Read with AI, Share, a glossary term) sit on the panel's own colour, not on white. */
+    --surface-container-lowest: var(--case-deep); --surface-container-low: var(--case-deep);
+    color: hsl(var(--on-surface));
+    background: linear-gradient(155deg, color-mix(in oklab, hsl(var(--case-deep)) 90%, white) 0%, hsl(var(--case-deep)) 45%, color-mix(in oklab, hsl(var(--case-deep)) 70%, black) 100%);
+  }
+  .case-opening::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.14; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .case-opening-aetherix { --case-deep: var(--case-deep-aetherix); }
+  .case-opening-rose { --case-deep: var(--case-deep-rose); }
+  .case-opening-lore { --case-deep: var(--case-deep-lore); }
+  .case-opening-tacet { --case-deep: var(--case-deep-tacet); }
+  /* Rose's dock demo keeps its light card in Day (bg-primary, re-scoped light here), its ink in the panel's colour. */
+  .case-opening [data-rose-hero] { --on-primary: var(--case-deep); }
+  /* At night the demo took the navy inverse-primary inside Rose's copper panel. It takes the cards' translucent surface
+     instead (Ivan, 12 Dec 2026); its ink is already the panel's light on-surface. */
+  [data-mood="dusk"] .case-opening [data-rose-hero] { background-color: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.12); }
+  .case-opening .accent-ink, .case-opening em { color: hsl(var(--secondary)); }
+  /* Aetherix's opening is held to that height, because its demo fills the column. The others grow past it if their
+     content needs more, rather than being cut: there the dock overlaps the panel's foot, as it does everywhere else. */
+  @media (min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) {
+    .case-opening { --case-opening-h: max(32rem, calc(100svh - 6.5rem - var(--rose-dock-opening, var(--rose-dock-reserve, 0px)))); min-height: var(--case-opening-h); }
+    .case-opening-aetherix { height: var(--case-opening-h); }
+    /* On /rose the dock waits for the hero's own dock demo to scroll away: nothing to end above, so natural height. */
+    .case-opening-rose { min-height: 0; }
+  }
 
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.
      Tokens are re-scoped locally so children keep using semantic classes. */
@@ -1278,8 +1347,8 @@
 .field-card { background-color: hsl(var(--surface-container-lowest) / 0.6); }
 [data-mood="dusk"] .field-card { background-color: hsl(var(--on-surface) / 0.04); }
 
-/* Running prose site-wide. Labels, captions, figures and controls retain their interface type. */
-main p:not(.font-mono, .font-label, .font-headline, .text-sm, .text-xs, .text-meta, .text-kicker):not(:where(figure p, table p, [role="tablist"] p)),
+/* Running prose site-wide. Labels, captions, figures, controls and the WhatsApp mock (.wa) retain their interface type. */
+main p:not(.font-mono, .font-label, .font-headline, .text-sm, .text-xs, .text-meta, .text-kicker):not(:where(figure p, table p, [role="tablist"] p, .wa p)),
 main .reading-prose,
 .case-bg ul.font-body.text-base,
 .case-bg ul.font-body.text-lg {
@@ -1290,3 +1359,55 @@ main .reading-prose,
   font-optical-sizing: auto;
   letter-spacing: 0;
 }
+
+/* Rose's composer (docs/rose-composer-ux.md). The field sits in a well whose border, in --outline, identifies it
+   (AA on the card in both moods) and takes the accent on focus. The placeholder stays readable but clearly lighter than ink.
+   Dusk keeps the focus border at 70 % lamplight, without a halo: full strength read too bright. */
+.rose-well {
+  /* The field's affordance (Ivan, 12 Dec 2026): a carved well, a firmer border, a text cursor over all of it. */
+  border: 1.5px solid hsl(var(--outline));
+  border-radius: 18px;
+  background-color: hsl(var(--surface-container-low));
+  box-shadow: inset 0 1px 3px hsl(var(--primary) / 0.08);
+  cursor: text;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.rose-well button { cursor: pointer; }
+.rose-well:hover:not(:focus-within) { border-color: hsl(var(--on-surface-variant)); }
+.rose-well:focus-within {
+  border-color: hsl(var(--secondary));
+  box-shadow: 0 0 0 2px hsl(var(--secondary) / 0.1);
+}
+[data-mood="dusk"] .rose-well:focus-within {
+  border-color: hsl(var(--secondary) / 0.7);
+  box-shadow: none;
+}
+.rose-bar { transition: box-shadow 150ms ease; }
+.rose-bar:focus-within { box-shadow: inset 0 -2px 0 hsl(var(--secondary) / 0.7); }
+.rose-field::placeholder { color: hsl(var(--outline)); opacity: 1; }
+/* A phone's row of starters scrolls sideways, without a scrollbar, and slides in when the reader stops. */
+.rose-chip-row { scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; }
+.rose-chip-row::-webkit-scrollbar { display: none; }
+.rose-chip-row > * { scroll-snap-align: start; }
+@keyframes rose-chips-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rose-chips-in { animation: rose-chips-in 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rose-chips-in { animation: none; } }
+[data-mood="dusk"] .rose-field::placeholder { color: hsl(var(--on-surface-variant) / 0.85); }
+.rose-legal { color: hsl(var(--outline)); }
+[data-mood="dusk"] .rose-legal { color: hsl(var(--on-surface-variant)); }
+@media (prefers-reduced-motion: reduce) {
+  .rose-well, .rose-bar { transition: none; }
+}
+.rose-interim { color: hsl(var(--outline)); }
+[data-mood="dusk"] .rose-interim { color: hsl(var(--on-surface-variant) / 0.85); }
+
+/* The reading rail scrolls on its own on a short window. Its scrollbar is thin, in the line colour, on a clear track,
+   and shows only while the pointer is over the rail (Ivan, 12 Dec 2026). */
+.rail-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.rail-scroll:hover, .rail-scroll:focus-within { scrollbar-color: hsl(var(--outline-variant)) transparent; }
+.rail-scroll::-webkit-scrollbar { width: 6px; }
+.rail-scroll::-webkit-scrollbar-track { background: transparent; }
+.rail-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
+.rail-scroll:hover::-webkit-scrollbar-thumb, .rail-scroll:focus-within::-webkit-scrollbar-thumb { background: hsl(var(--outline-variant)); }
+/* A passage asked about from a selection keeps its mark while the field under it is open (RoseSelectionAsk). */
+::highlight(rose-passage) { background-color: hsl(var(--secondary) / 0.22); }

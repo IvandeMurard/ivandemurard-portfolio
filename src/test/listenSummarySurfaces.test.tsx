@@ -14,6 +14,7 @@ import { JOURNAL_ENTRIES } from "@/content/journal";
 import {
   LISTEN_SECTION_HEADING, LISTEN_SUMMARIES, formatRecordedLength, formatValidatedOn, listenSummaryBySlug, listenSummaryFor, listenSummaryNotice, listenSummarySection,
 } from "@/content/listenSummaries";
+import { displayParagraphs } from "@/content/listenParagraphs";
 import getJournalEntry from "../lib/mcp/tools/get-journal-entry";
 import listJournal from "../lib/mcp/tools/list-journal";
 import getCaseStudy from "../lib/mcp/tools/get-case-study";
@@ -103,7 +104,8 @@ describe("Every summary is said word for word on its page", () => {
       expect(block!.querySelector("h2")?.textContent).toBe("Listen summary");
       expect(block!.querySelector("[data-listen-notice]")?.textContent).toBe(listenSummaryNotice(s));
       const shown = [...block!.querySelectorAll("[data-listen-text] p")].map((p) => norm(p.textContent ?? ""));
-      expect(shown).toEqual(paragraphs(s.text));
+      expect(shown).toEqual(displayParagraphs(slug, s).map(norm));
+      expect(shown.join(" ")).toBe(norm(s.text));
       // Closed by default; a plain <details>, so "Transcript" opens it with no JavaScript. The audio file is linked inside.
       const details = block!.querySelector("details");
       expect(details?.hasAttribute("open")).toBe(false);
@@ -127,6 +129,20 @@ describe("Every summary is said word for word on its page", () => {
       await vi.waitFor(() => expect(spoken.length).toBeGreaterThan(0));
     });
   }
+
+  // Ivan, 12 Dec 2026: Listen moved from beside the TL;DR pill to under the title and subtitle. The expectation follows.
+  it("on /rose, the row sits in the case opening under the title and subtitle, before the TL;DR, compact, and only once", () => {
+    const { container } = renderPage("rose");
+    const blocks = container.querySelectorAll('[data-listen-summary="rose"]');
+    expect(blocks.length).toBe(1);
+    const block = blocks[0];
+    expect(block.closest("[data-case-opening]"), "inside the deep panel").not.toBeNull();
+    expect(block.getAttribute("data-compact")).toBe("true");
+    const subtitle = container.querySelector("[data-hero-subtitle]")!;
+    const tldr = container.querySelector("#rose-tldr")!;
+    expect(subtitle.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(block.compareDocumentPosition(tldr) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 
   it("a page without a summary has no block", () => {
     const other = JOURNAL_ENTRIES.find((e) => !listenSummaryFor(`/journal/${e.slug}`))!;

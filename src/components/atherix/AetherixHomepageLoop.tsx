@@ -61,7 +61,11 @@ const Bubble = ({ who, time, children, mine = false, visible }: { who: string; t
   </div>
 );
 
-export const AetherixHomepageLoop = ({ initialTab = 0 }: { initialTab?: number }) => {
+/**
+ * `fill`: the loop takes the height of its parent (the Aetherix case opening) and the chat wall scrolls inside the
+ * phone, as a phone does. Without it, the loop keeps its natural height (homepage).
+ */
+export const AetherixHomepageLoop = ({ initialTab = 0, fill = false }: { initialTab?: number; fill?: boolean }) => {
   const [tab, setTab] = useState(initialTab);
   const [step, setStep] = useState(() => (reducedMotion() ? 3 : 0));
   const [run, setRun] = useState(0);
@@ -75,7 +79,7 @@ export const AetherixHomepageLoop = ({ initialTab = 0 }: { initialTab?: number }
   }, [tab, run]);
 
   return (
-    <div className="w-full">
+    <div className={cn("w-full", fill && "flex h-full min-h-0 flex-col")}>
       <div role="tablist" aria-label="Three days at Maison Lumen, a fictional hotel in the Apaleo sandbox"
         className="grid grid-cols-3 gap-1 p-1 mb-5 rounded-md bg-surface-container border border-outline-variant">
         {LOOP_TABS.map((label, i) => {
@@ -106,7 +110,7 @@ export const AetherixHomepageLoop = ({ initialTab = 0 }: { initialTab?: number }
         })}
       </div>
 
-      <div className="wa rounded-xl overflow-hidden border border-outline-variant shadow-md">
+      <div className={cn("wa rounded-xl overflow-hidden border border-outline-variant shadow-md", fill && "flex min-h-0 flex-1 flex-col")}>
       <div className="wa-head flex items-center gap-3 px-3 py-2.5">
         <span aria-hidden className="text-[18px] leading-none opacity-90">‹</span>
         <span aria-hidden className="grid place-items-center h-9 w-9 rounded-full bg-[hsl(0_0%_100%/0.12)] font-display text-[15px]">A</span>
@@ -118,7 +122,7 @@ export const AetherixHomepageLoop = ({ initialTab = 0 }: { initialTab?: number }
         <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="opacity-90"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
         <span aria-hidden className="text-lg leading-none opacity-90">⋮</span>
       </div>
-      <div role="tabpanel" aria-label={LOOP_TABS[tab]} aria-live="polite" className="flex flex-col gap-2 min-h-[380px] px-4 py-4 wa-wall">
+      <div role="tabpanel" aria-label={LOOP_TABS[tab]} aria-live="polite" tabIndex={fill ? 0 : undefined} className={cn("flex flex-col gap-2 px-4 py-4 wa-wall", fill ? "min-h-0 flex-1 overflow-y-auto" : "min-h-[380px]")}>
         <span className="self-center mb-1 px-2.5 py-0.5 rounded-md text-meta wa-date shadow-sm">{d.date}</span>
         <Bubble who="Aetherix" time={`${d.date} · evening before`} visible={step >= 1}>
           <p className="text-[13.5px] leading-[1.55] whitespace-pre-wrap">{eveningText(d)}</p>

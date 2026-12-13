@@ -7,6 +7,13 @@ Keeps what a guest said and what happened, so nobody asks twice, without watchin
 Status: Synthetic PoC. Production gated behind a data-protection assessment.
 URL: https://ivandemurard.com/anima
 
+## TL;DR
+
+- The problem: Hotels have amnesia. What they know about a guest sits in one person's head or in scattered tools; a guest asked for a quiet room three stays running and had to ask again on the fourth.
+- The bet: Keep only what guests chose to share, with consent per purpose, and let it expire, so teams can prepare the stay without watching anyone.
+- Today: A synthetic proof of concept, replayed on 28 fictional guests and 11 events. No real guest.
+- Still open: Deployment stays frozen until the data-protection impact assessment clears. Nothing has run on a real stay.
+
 ## October 2026 synthetic replay
 
 28 fictional guests, 11 events, deterministic reference planner. At 07:00 an inferred high-floor preference is refused; at 08:15 room 206 becomes available earlier; at 08:40 the guest declares an 11:15 arrival and cleaning is prioritised (10:30 instead of 11:50). Declared-only claims, consent per purpose. The earlier synthetic PoC documents four memory layers. October’s reference planner exercises declared claims, consent and expiry in this specific replay. No real guests. [Reference replay](https://github.com/IvandeMurard/Anima/blob/main/reference/replay.py).

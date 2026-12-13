@@ -10,8 +10,8 @@ import {
 } from "npm:ai@5.0.217";
 import { z } from "npm:zod@^3.25.76";
 import { createGoogleAiProvider, createLovableAiGatewayProvider } from "../_shared/ai-gateway.ts";
-import { chooseRoseProvider, isQuotaRefusal, ROSE_MAX_RETRIES, ROSE_UNAVAILABLE, roseStreamErrorText } from "../_shared/rose-provider.ts";
-import { createRoseTools, roseHistoryQuestions } from "../_shared/rose-tools.ts";
+import { isQuotaRefusal, providerErrorStatus, ROSE_MAX_RETRIES, ROSE_UNAVAILABLE, roseProviderOrder, roseStreamErrorText, withBackupModel, type RoseProviderChoice } from "../_shared/rose-provider.ts";
+import { createRoseTools, roseHistoryPages, roseHistoryQuestions } from "../_shared/rose-tools.ts";
 import { getRoseSystemPrompt, shouldShowRoseBookingLine } from "../_shared/rose-context.ts";
 import { withRoseBookingLine } from "../_shared/rose-booking-line.ts";
 import { withRoseRegister } from "../_shared/rose-register.ts";
@@ -101,9 +101,9 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Google directly when GOOGLE_GENERATIVE_AI_API_KEY is set, the Lovable gateway otherwise.
-  const choice = chooseRoseProvider(Deno.env);
-  if (!choice) {
+  // Google directly when GOOGLE_GENERATIVE_AI_API_KEY is set, with the Lovable gateway as backup; the gateway alone otherwise.
+  const [primaryChoice, backupChoice] = roseProviderOrder(Deno.env);
+  if (!primaryChoice) {
     return new Response(
       JSON.stringify({ error: "AI provider key missing" }),
       {
@@ -146,8 +146,9 @@ Deno.serve(async (req) => {
         role: z.enum(["user", "assistant"]),
         // Only the signature fields are read; anything else in metadata is discarded.
         metadata: z.preprocess(
-          (v) => (v && typeof v === "object" ? { rose_sig: (v as Record<string, unknown>).rose_sig, rose_issued_at: (v as Record<string, unknown>).rose_issued_at } : undefined),
-          z.object({ rose_sig: z.string().max(200).optional(), rose_issued_at: z.number().optional() }).optional(),
+          (v) => (v && typeof v === "object" ? { rose_sig: (v as Record<string, unknown>).rose_sig, rose_issued_at: (v as Record<string, unknown>).rose_issued_at, rose_page: (v as Record<string, unknown>).rose_page } : undefined),
+          // rose_page: the page a visitor turn was asked on (docs/rose-context-graph.md). A path only, re-checked before use.
+          z.object({ rose_sig: z.string().max(200).optional(), rose_issued_at: z.number().optional(), rose_page: z.string().max(200).optional().catch(undefined) }).optional(),
         ),
         // Earlier assistant turns also carry tool and step parts (suggest_followups,
         // propose_booking, step-start). Drop them and keep only text, so tool output
@@ -187,7 +188,7 @@ Deno.serve(async (req) => {
   // Every assistant turn must carry a valid rose-chat signature less than 60 minutes old; others are dropped.
   const historyKey = Deno.env.get("ROSE_HISTORY_KEY");
   const sessionId = typeof body.session_id === "string" ? body.session_id.slice(0, 64) : "";
-  const { kept, rejected } = await filterSignedHistory(historyKey, sessionId, boundedMessages);
+  const { kept, rejected } = await filterSignedHistory(historyKey, sessionId, boundedMessages as Parameters<typeof filterSignedHistory>[2]);
   if (rejected > 0) logHistoryRejected(req, body, rejected);
   // Signature metadata never reaches the model.
   const safeMessages = kept.map(({ metadata: _m, ...m }) => m) as unknown as UIMessage[];
@@ -200,10 +201,11 @@ Deno.serve(async (req) => {
   }
 
 
-  const provider = choice.kind === "google"
-    ? createGoogleAiProvider(choice.apiKey)
-    : createLovableAiGatewayProvider(choice.apiKey);
-  const model = provider(choice.modelId);
+  const modelFor = (choice: RoseProviderChoice) =>
+    (choice.kind === "google" ? createGoogleAiProvider(choice.apiKey) : createLovableAiGatewayProvider(choice.apiKey))(choice.modelId);
+  // A call that fails on Google before any text is made once on the gateway. The log line carries no content.
+  const model = withBackupModel(modelFor(primaryChoice), backupChoice ? modelFor(backupChoice) : null, (error) =>
+    console.warn("[rose-chat] primary provider failed, answering through the backup", providerErrorStatus(error) ?? "no status"));
 
   try {
     const last = safeMessages[safeMessages.length - 1] as unknown as { parts: { text: string }[] };
@@ -211,7 +213,9 @@ Deno.serve(async (req) => {
     const curatedAnswer = getRoseCuratedAnswer({ question, pagePath: body?.page?.path });
     if (curatedAnswer) return curatedRoseResponse(curatedAnswer, sign);
     const previousQuestions = roseHistoryQuestions(safeMessages);
-    const baseSystem = await getRoseSystemPrompt({ page: body?.page, suggested: body?.suggested, question, previousQuestions });
+    // Read from the kept turns, before their metadata is dropped below.
+    const previousPages = roseHistoryPages(kept);
+    const baseSystem = await getRoseSystemPrompt({ page: body?.page, suggested: body?.suggested, question, previousQuestions, previousPages });
     // History is held only in the visitor's browser, so earlier assistant turns are unverified.
     const system = `${baseSystem}\n\n${UNVERIFIED_HISTORY_RULE}`;
     const followupContext = { question, pagePath: body?.page?.path };

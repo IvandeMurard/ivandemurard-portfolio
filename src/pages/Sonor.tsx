@@ -1,3 +1,5 @@
+import { CaseTldr } from "@/components/case/CaseTldr";
+import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 // Source of truth for facts (dates, stack, metrics, status).
 // If you change facts here, also update public/sonor.md and public/llms-full.txt.
@@ -9,6 +11,7 @@ import type React from "react";
 import { CaseAnchors } from "@/components/case/CaseAnchors";
 import { Seo } from "@/components/Seo";
 import { Icon } from "@/components/ui/Icon";
+import { ClickToLoadEmbed } from "@/components/ClickToLoadEmbed";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import { Reveal } from "@/components/Reveal";
 import { Blend } from "@/components/layout/Blend";
@@ -178,6 +181,7 @@ const Sonor = () => {
         </div>
       </Reveal>
 
+      <CaseTldr id="sonor-tldr" cards={CASE_TLDR.sonor} className="mb-12 md:mb-16" />
       {/* The Hypothesis (Figma prototype) */}
       <section id="hypothesis" className="py-16 md:py-28 bg-surface scroll-mt-24">
         <div className="px-6 md:px-12 max-w-4xl mx-auto text-center">
@@ -188,12 +192,13 @@ const Sonor = () => {
             Our first 2020 prototype
           </h2>
           <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
-            <iframe
+            <ClickToLoadEmbed
               title="Sonor 2020 prototype"
+              host="Figma"
+              action="Open the prototype"
+              noun="prototype"
+              icon="touch_app"
               src={FIGMA_PROTOTYPE_URL}
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 w-full h-full"
             />
           </div>
           <p className="font-headline italic text-on-surface-variant text-lg md:text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
@@ -290,14 +295,14 @@ const Sonor = () => {
       <section id="platform" className="py-16 md:py-28 bg-surface-container-low scroll-mt-24">
         <div className="px-6 md:px-12 max-w-screen-2xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-4xl md:text-5xl font-headline italic text-heading">Explore the Platform</h2>
+            <h2 id="platform-heading" className="text-4xl md:text-5xl font-headline italic text-heading">Explore the Platform</h2>
           </div>
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="relative w-full pt-[56.25%] bg-surface-container-high rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
-              <iframe
+              <ClickToLoadEmbed
                 title="Sonor walkthrough"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
+                host="Loom"
+                action="Play the walkthrough"
                 src="https://www.loom.com/embed/80aea87ed30245bdb4a0847abbda7aae"
               />
             </div>
@@ -319,7 +324,7 @@ const Sonor = () => {
       <Blend from="surface-container-low" to="surface" />
       <section className="py-16 md:py-28 bg-surface">
         <div className="px-6 md:px-12 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-headline italic text-heading mb-12">Acknowledgments</h2>
+          <h2 id="acknowledgments-heading" className="text-4xl md:text-5xl font-headline italic text-heading mb-12">Acknowledgments</h2>
           <p className="text-xl md:text-2xl font-headline text-on-surface-variant leading-relaxed mb-12 md:mb-20 max-w-3xl mx-auto">
             This project would not have been possible without the support of Banque des Territoires and Matrice
             association, and the collaboration of my three co-founders: Émilie, Majda and Benjamin.
@@ -355,7 +360,7 @@ const Sonor = () => {
             <p className="font-label uppercase tracking-[0.3em] text-kicker text-secondary mb-4">
               Further Reading
             </p>
-            <h2 className="text-4xl md:text-5xl font-headline italic text-heading">Go Further</h2>
+            <h2 id="go-further-heading" className="text-4xl md:text-5xl font-headline italic text-heading">Go Further</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-20">
             {GO_FURTHER.map((item) => (

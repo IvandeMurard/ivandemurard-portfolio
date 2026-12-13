@@ -239,11 +239,10 @@ Replaces "Open questions" at Ivan's request. Kicker "11 · FAQ", heading "Freque
 
 ## Close and contact
 
-The contact block is one shared component, written once in site.ts and used on the homepage and here. Its copy follows the homepage hero chosen on 3 Nov: "Product manager and co-founder, at home on the hospitality floor. Now I build AI services for operations." The Ask Rose block above it stays specific to this page.
+The contact block is one shared component, written once in site.ts and used on the homepage and here. Its copy follows the homepage hero chosen on 3 Nov: "Product manager and co-founder, at home on the hospitality floor. Now I build AI services for operations." The Ask Rose block that stood above it was removed on 12 Dec 2026 (Ivan): the dock is on every screen, and the page now ends with Contact, then the site footer.
 
 | Element | v2 copy |
 |---|---|
-| Ask block | Label: Ask Rose. Link: What has Ivan actually built? Line: Start with the evidence. A human conversation is available when it adds context Rose cannot. |
 | Contact kicker | Contact |
 | Heading | I design, build and evaluate AI services for operations. |
 | Subline | Open to AI Deployment Strategist, AI Implementation and Customer Success roles. |

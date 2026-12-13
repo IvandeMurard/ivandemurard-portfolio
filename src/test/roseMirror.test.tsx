@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { readFileSync } from "node:fs";
 import {
-  CLOSE, GOT_WRONG, HERO, HERO_LEAD, IDEA, MILESTONES, NEXT, FAQ, ROSE_CHAPTERS, RoseCaseStudy, SIX, TLDR, TRUST, CHAPTER_MARK, CHAPTER_MARK_QUALIFIER,
+  GOT_WRONG, HERO, HERO_LEAD, IDEA, MILESTONES, NEXT, FAQ, ROSE_CHAPTERS, RoseCaseStudy, SIX, TLDR, TRUST, CHAPTER_MARK, CHAPTER_MARK_QUALIFIER,
 } from "@/components/rose/RoseCaseStudy";
 import { DESIGN_EXCHANGES, HERO_EXCHANGES, PASSAGE_QUESTIONS } from "@/components/rose/roseDemoData";
 import { CONTACT } from "@/content/site";
@@ -110,7 +110,7 @@ describe("Rose mirror: what it contains", () => {
     expect(md).toContain(NEXT.intro);
     expect(md).toContain(NEXT.transfers);
     for (const f of FAQ) { expect(md).toContain(`### ${f.q}`); expect(md).toContain(f.a); }
-    for (const t of [CLOSE.askQuestion, CLOSE.line, CONTACT.heading, CONTACT.subline, SIX.intro]) expect(md).toContain(t);
+    for (const t of [CONTACT.heading, CONTACT.subline, SIX.intro]) expect(md).toContain(t);
   });
 });
 

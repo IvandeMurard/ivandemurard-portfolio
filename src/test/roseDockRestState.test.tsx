@@ -88,8 +88,8 @@ describe("Rose dock: open state", () => {
     mount();
     fireEvent.click(screen.getByRole("button", { name: "Open Rose" }));
     expect(opened()).toBe(true);
-    expect(screen.getByRole("button", { name: "What has actually been built?" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "What happens when it's wrong?" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Would this work in my hotel?" })).toBeTruthy();
     expect(screen.getByRole("button", { name: /^Book a call/ })).toBeTruthy();
     expect(screen.getByRole("textbox", { name: "Message Rose" })).toBeTruthy();
     expect(screen.queryByText(/Explore Ivan's work/)).toBeNull();

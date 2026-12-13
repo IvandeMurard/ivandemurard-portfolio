@@ -12,13 +12,63 @@ export const ROSE_MAX_RETRIES = 2;
 
 export type RoseProviderChoice = { kind: "google" | "lovable"; apiKey: string; modelId: string };
 
-/** Google directly when its secret is set, the Lovable gateway otherwise. Never logs a key. */
-export function chooseRoseProvider(env: { get(name: string): string | undefined }): RoseProviderChoice | null {
+/**
+ * The providers rose-chat can use, in the order it tries them: Google directly when its secret is set, then the
+ * Lovable gateway (same model) when its secret is set. Never logs a key.
+ */
+export function roseProviderOrder(env: { get(name: string): string | undefined }): RoseProviderChoice[] {
+  const order: RoseProviderChoice[] = [];
   const google = env.get("GOOGLE_GENERATIVE_AI_API_KEY")?.trim();
-  if (google) return { kind: "google", apiKey: google, modelId: GOOGLE_MODEL };
+  if (google) order.push({ kind: "google", apiKey: google, modelId: GOOGLE_MODEL });
   const lovable = env.get("LOVABLE_API_KEY")?.trim();
-  if (lovable) return { kind: "lovable", apiKey: lovable, modelId: GATEWAY_MODEL };
-  return null;
+  if (lovable) order.push({ kind: "lovable", apiKey: lovable, modelId: GATEWAY_MODEL });
+  return order;
+}
+
+/** The first provider: Google directly when its secret is set, the Lovable gateway otherwise. */
+export function chooseRoseProvider(env: { get(name: string): string | undefined }): RoseProviderChoice | null {
+  return roseProviderOrder(env)[0] ?? null;
+}
+
+/** A failed call goes to the backup, except when the visitor left (the request was aborted). */
+export function shouldUseBackup(error: unknown, abortSignal?: AbortSignal): boolean {
+  if (abortSignal?.aborted) return false;
+  return !(error && typeof error === "object" && (error as { name?: unknown }).name === "AbortError");
+}
+
+/** The HTTP status of a provider error, if it has one, for a log line that carries no content. */
+export const providerErrorStatus = (error: unknown): number | undefined => {
+  if (!error || typeof error !== "object") return undefined;
+  const e = error as { statusCode?: unknown; status?: unknown };
+  return typeof e.statusCode === "number" ? e.statusCode : typeof e.status === "number" ? e.status : undefined;
+};
+
+type CallableModel = {
+  doGenerate(options: { abortSignal?: AbortSignal }): PromiseLike<unknown>;
+  doStream(options: { abortSignal?: AbortSignal }): PromiseLike<unknown>;
+};
+
+/**
+ * The primary model, with a backup for calls that fail before any text arrives: a refusal (quota, credits, key),
+ * a server error or a network error makes the same call on the backup, once. A failure in the middle of a stream
+ * is not retried there, so the visitor never gets two answers mixed. Without a backup, the primary is returned as is.
+ * The wrapper keeps the primary's identity (provider, model id, supported URLs) through its prototype.
+ */
+export function withBackupModel<M extends CallableModel>(primary: M, backup: M | null, onBackup?: (error: unknown) => void): M {
+  if (!backup) return primary;
+  const tryBoth = (method: "doGenerate" | "doStream") => async (options: { abortSignal?: AbortSignal }) => {
+    try {
+      return await primary[method](options);
+    } catch (error) {
+      if (!shouldUseBackup(error, options?.abortSignal)) throw error;
+      onBackup?.(error);
+      return await backup[method](options);
+    }
+  };
+  return Object.create(primary, {
+    doGenerate: { value: tryBoth("doGenerate") },
+    doStream: { value: tryBoth("doStream") },
+  }) as M;
 }
 
 const QUOTA_STATUSES = [402, 429];

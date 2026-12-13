@@ -12,11 +12,15 @@ import { registerRail } from "@/lib/railRegistry";
 import {
   AETHERIX_CHAPTERS, CLOSE, HERO, HOW, LEGEND, PROBLEM, PROVEN, STRATEGY, TECH_LABEL, TLDR, type AetherixChapter, type Mark,
 } from "@/content/aetherixCase";
-import { ChapterBar, ChapterRail, KICKER, LABEL, LEGEND_TONE, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
+import { ChapterBar, ChapterRail, KICKER, LABEL, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
 import { Term } from "@/components/Term";
 import { AetherixArchitectureDiagram } from "@/components/atherix/AetherixArchitectureDiagram";
 import { AetherixDisclosure } from "@/components/atherix/AetherixDisclosure";
 import { AetherixHomepageLoop } from "@/components/atherix/AetherixHomepageLoop";
+import { LOOP_TABS } from "@/components/atherix/AetherixHomepageLoop";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { CARD_PROMPTS } from "@/content/rosePrompts";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { AetherixStackChips } from "@/components/atherix/AetherixStackChips";
 import { AetherixWhatRemainsPrivate } from "@/components/atherix/AetherixWhatRemainsPrivate";
 import { AetherixWhoFigure } from "@/components/atherix/AetherixWhoFigure";
@@ -106,48 +110,81 @@ const Chapter = ({ c, i, children }: { c: AetherixChapter; i: number; children?:
   </section>
 );
 
+const LOOP_DOT = ["bg-signal-go", "bg-signal-stop", "bg-signal-warn"];
+
+/**
+ * Under lg (a phone, a tablet), the loop does not sit inline: three rows, one per day, open it full screen on that
+ * day, as a WhatsApp chat opens on a phone. On a computer it stays in the panel.
+ */
+const PhoneDemo = () => {
+  const [day, setDay] = useState<number | null>(null);
+  return (
+    <div className="lg:hidden">
+      <p className="font-label text-[13px] uppercase tracking-[0.16em] text-secondary">The demo, in WhatsApp</p>
+      <ul className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06]">
+        {LOOP_TABS.map((label, i) => {
+          const [d, title] = label.split(" · ");
+          return (
+            <li key={label} className="border-b border-white/10 last:border-b-0">
+              <button type="button" onClick={() => setDay(i)} aria-label={`Open the demo: ${label}`}
+                className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary">
+                <span aria-hidden="true" className={cn("h-2 w-2 shrink-0 rounded-full", LOOP_DOT[i])} />
+                <span className="font-mono text-kicker uppercase tracking-wider text-on-surface-variant">{d}</span>
+                <span className="flex-1 font-body text-[15px] text-on-surface">{title}</span>
+                <Icon name="open_in_full" className="text-[18px] text-secondary" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <Dialog open={day !== null} onOpenChange={(o) => { if (!o) setDay(null); }}>
+        <DialogContent className="flex h-[100dvh] w-screen max-w-none flex-col gap-0 rounded-none border-0 p-0 sm:rounded-none">
+          <div className="border-b border-outline-variant px-4 py-3 pr-12">
+            <DialogTitle className="font-body text-base font-medium text-heading">Aetherix · sandbox demo</DialogTitle>
+            <DialogDescription className="font-body text-meta text-on-surface-variant">Maison Lumen, a fictional hotel · synthetic data</DialogDescription>
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col p-4">{day !== null ? <AetherixHomepageLoop fill initialTab={day} /> : null}</div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+/**
+ * The opening: hero and TL;DR in one panel, the product beside them. On a computer tall enough for it (case-opening
+ * in index.css), the panel fills the first screen and ends above the Rose dock; the WhatsApp loop then takes the
+ * panel's height and its chat scrolls inside the phone. The lead and the status line follow the panel. Elsewhere the
+ * panel keeps its natural height. The panel is deep, in the case's colour (case-opening in index.css), so it reads
+ * apart from the chapters below; "Still open" is the one tinted card.
+ */
 const Hero = () => (
-  <header aria-labelledby="aetherix-hero-h" className="px-8 pb-12 pt-32 md:px-12">
-    <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start lg:gap-16">
-      <div className="flex min-w-0 flex-col gap-5">
+  <header aria-labelledby="aetherix-hero-h" className="px-4 pb-12 pt-[6.5rem] md:px-6">
+    <div data-case-opening className="case-opening case-opening-aetherix mx-auto grid max-w-[88rem] gap-10 rounded-[2rem] p-6 md:p-9 laptop:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12">
+      <div className="flex min-h-0 min-w-0 flex-col gap-4 laptop:gap-3">
         <p className={cn("flex flex-wrap items-center gap-3", KICKER)}>
           {HERO.label}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 font-body text-xs normal-case tracking-normal text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-2.5 py-0.5 font-body text-[13px] normal-case tracking-normal text-primary">
             <span aria-hidden="true" className="block h-[7px] w-[7px] rounded-full bg-signal-warn" />{STATUSES.aetherix.word}
           </span>
         </p>
-        <h1 id="aetherix-hero-h" className="font-headline text-5xl leading-[1.02] tracking-tight text-heading md:text-6xl lg:text-[64px]">
+        <h1 id="aetherix-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <p className="max-w-xl font-body text-lg leading-relaxed text-on-surface-variant md:text-[19px]">{HERO.lead}</p>
-        <dl className="mt-2 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 font-body text-sm text-on-surface-variant">
-          <dt className="text-secondary">Role</dt><dd>{HERO.role}</dd>
-          <dt className="text-secondary">Status</dt><dd>{HERO.status}</dd>
-        </dl>
-        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button asChild variant="outline" className="min-h-12"><a href={`#${INSIDE.anchor}`}>{HERO.primary}</a></Button>
+        <p className="font-body text-sm text-on-surface-variant"><span className="text-secondary">Role</span> · {HERO.role}</p>
+        <CaseOpeningTldr id="aetherix-tldr" cards={TLDR} asks={CARD_PROMPTS["/aetherix"]} />
+        <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={`#${INSIDE.anchor}`} className="inline-flex min-h-11 items-center rounded-md bg-secondary px-5 font-body text-sm font-medium text-on-secondary transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">{HERO.primary}</a>
           <a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>Book a call</ExternalMark></a>
           <a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>GitHub</ExternalMark></a>
         </div>
       </div>
-      <div className="min-w-0 max-w-[30rem]"><AetherixHomepageLoop /></div>
+      <div className="hidden min-h-0 min-w-0 max-w-[30rem] lg:block"><AetherixHomepageLoop fill /></div>
+      <PhoneDemo />
     </div>
-    <section aria-labelledby="aetherix-tldr" className="mx-auto mt-14 max-w-7xl border-t border-primary pt-4">
-      <h2 id="aetherix-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
-      <dl className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {TLDR.map(([t, d]) => (
-          <div key={t} className="border-b border-primary pb-4">
-            <dt className="font-body text-[13px] text-secondary">{t}</dt>
-            <dd className="mt-1.5 font-body text-[15px] text-on-surface">{d}</dd>
-          </div>
-        ))}
-      </dl>
-      <dl className="mt-7 max-w-3xl space-y-1 font-body text-sm text-on-surface">
-        {LEGEND.map(([term, def]) => (
-          <div key={term} className="flex gap-2"><dt className={cn("w-28 shrink-0 font-label text-xs", LEGEND_TONE[term])}><span aria-hidden="true">{MARK_GLYPH[term]} </span>{term}</dt><dd>{def}</dd></div>
-        ))}
-      </dl>
-    </section>
+    <div className="mx-auto mt-8 max-w-7xl px-4 md:px-6">
+      <p className="max-w-3xl font-body text-lg leading-relaxed text-on-surface-variant">{HERO.lead}</p>
+      <p className="mt-3 max-w-3xl font-body text-sm text-on-surface-variant"><span className="text-secondary">Status</span> · {HERO.status}</p>
+    </div>
   </header>
 );
 
@@ -404,10 +441,10 @@ const Atherix = () => {
     />
     <div ref={root} className="case-bg relative" data-case="aetherix">
       <ReadingThread rootRef={root} reduced={reduced} tone="bg-secondary" />
-      <ChapterBar chapters={AETHERIX_CHAPTERS} active={active} />
+      <ChapterBar chapters={AETHERIX_CHAPTERS} active={active} legend={LEGEND} />
       <Hero />
       <div className="mx-auto grid max-w-7xl gap-12 px-8 pb-24 pt-8 md:px-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <ChapterRail chapters={AETHERIX_CHAPTERS} active={active} reduced={reduced} />
+        <ChapterRail chapters={AETHERIX_CHAPTERS} active={active} reduced={reduced} legend={LEGEND} />
         <div className="min-w-0 max-w-[56rem]">
           {AETHERIX_CHAPTERS.map((c, i) => {
             const Body = BODIES[c.id];

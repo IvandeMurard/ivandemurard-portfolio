@@ -1,3 +1,5 @@
+import { CaseTldr } from "@/components/case/CaseTldr";
+import { CASE_TLDR } from "@/content/caseTldr";
 import { ClosingContact } from "@/components/case/ClosingContact";
 import { useRef } from "react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -94,6 +96,7 @@ const Compass = () => {
             <div data-reveal-child className="mt-12 md:mt-14"><EntryActions title="Compass" markdownPath="/compass.md" variant="case" /></div>
           </div>
         </Reveal>
+        <CaseTldr id="compass-tldr" cards={CASE_TLDR.compass} className="mb-12 md:mb-16" />
         <div className="px-6 md:px-12">
           <div className="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_14rem] gap-12">
             <article ref={articleRef} className="min-w-0 -mx-6 md:-mx-12">

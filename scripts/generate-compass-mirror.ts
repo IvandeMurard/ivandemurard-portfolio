@@ -1,10 +1,13 @@
 import { writeFileSync } from "node:fs";
+import { CASE_TLDR } from "../src/content/caseTldr";
 import { COMPASS, COMPASS_CONFIDENCE, COMPASS_SECTIONS, COMPASS_TIMELINE, type CompassBlock } from "../src/content/compass";
 
 const lines = [
   "# Compass", "", `Case study · ${COMPASS.classification}`, "", COMPASS.headline, "", COMPASS.subhead, "",
   `Type: ${COMPASS.label}`, "", `Role: ${COMPASS.role}`, "", `Status: ${COMPASS.status}`, "",
   `[Open the demo](${COMPASS.demo}) · [GitHub](${COMPASS.repo}) · [Live MCP](${COMPASS.mcp})`, "",
+  // The page's TL;DR (src/content/caseTldr.ts), so Rose and AI readers have it too.
+  "## TL;DR", "", ...CASE_TLDR.compass.map(([title, text]) => `- ${title}: ${text}`), "",
 ];
 const renderBlocks = (blocks: CompassBlock[], sectionNumber: number) => {
   blocks.forEach((block) => {

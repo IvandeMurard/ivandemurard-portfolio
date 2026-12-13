@@ -81,7 +81,7 @@ export const ROSE_HISTORY: RoseHistoryEntry[] = [
   },
   {
     id: "question-logging", date: "2026-10-24", claim: "implemented",
-    text: "Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage. Typed questions and selected chip labels are both stored, so Ivan can see how visitors use Rose, which topics they ask about and where her answers fail. Links and IP addresses are masked too; masking works by pattern, so names are not masked and unusual formats can slip through. Rose application event records do not include IP addresses or user agents, but providers and hosting may process separate network data. Generated answers are not saved in the current application event table; request-lifecycle events are content-free. Deprecated booking-transcript rows may remain until the scheduled 90-day purge. Access to Rose event records is restricted to the site admin.",
+    text: "Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage. Typed questions and selected chip labels are both stored, so Ivan can see how visitors use Rose, which topics they ask about and where her answers fail. Links and IP addresses are masked too; masking works by pattern, so names are not masked and unusual formats can slip through. Rose application event records do not include IP addresses or user agents, but providers and hosting may process separate network data. Generated answers are not saved in the current application event table; request-lifecycle events are content-free. Deprecated booking-transcript rows may remain until the scheduled 90-day purge. Access to Rose event records is restricted to the site admin.",
     provenance: { commits: ["ccad61e", "475b2ed"], plans: [], files: ["supabase/functions/rose-event/index.ts", "supabase/functions/_shared/mask-pii.ts", "drizzle/migrations/0004_rose_retention_cron.sql", "src/components/rose/roseEvents.ts", "drizzle/migrations/0002_rose_sessions_retention.sql", "src/pages/Privacy.tsx"] },
     notThis: "Nothing you type is stored.",
   },
@@ -144,10 +144,13 @@ export const ROSE_HISTORY: RoseHistoryEntry[] = [
 export const ROSE_CAPABILITIES = [
   "Answer questions about the projects, Field Notes, CV and architecture published on the site.",
   "Use the page address, title and section heading the visitor is on to ground an answer.",
+  "Relate the page in view to other pages with Ivan's hand-written map of relations (/rose#ch-06): only the relations that touch that page, each quoted with Ivan's reason and its status, first those that join it to a page where the visitor asked earlier in the same conversation. Each question carries the page it was asked on; Rose does not receive pages read without a question.",
   "Load a Field Note on demand when the visitor is reading it or names it.",
   "Link to the relevant pages of the site and suggest follow-up questions.",
   "Show a booking card that opens Ivan's calendar, without sending the conversation.",
   "Keep the conversation across pages within one tab, and let the visitor clear it.",
+  "Let the visitor dictate a question on a computer, where the browser recognises speech on the device (Chrome 139 and later): a microphone in the dock, French or English, nothing sent until the visitor sends it. On a phone, the keyboard's own microphone.",
+  "Answer about a passage on a computer: the visitor selects text in the page, then chooses Ask Rose (a field opens under the passage for their own question; Cmd or Ctrl+K does the same), Explain or Rephrase. The answer comes in the dock. The passage, up to 500 characters, is sent inside the question, stored and masked like any typed question. Nothing is sent until the visitor sends; the browser's own context menu is unchanged. On a phone, the system's selection menu stays as it is.",
   "Carry out short, explicit site commands typed in the chat, in English or French, without a model call: the lights (Day or Dusk mode) and the header record (play, pause, next record, volume).",
   "Offer a recorded summary, written by Ivan and validated on 21 Nov 2026, on three pages: the Field Notes /journal/harnesses-graders-closed-loops and /journal/one-text-three-readers, and the Rose case study /rose. On those pages the dock proposes \"Listen to a summary of this page\", and the page carries a \"Listen summary\" block with the full text. Rose reads page summaries aloud; reading her own answers aloud is paused for now.",
 ];

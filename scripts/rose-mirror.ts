@@ -6,7 +6,7 @@
 // "Status:", "Last updated", "Marker:", "Scripted demo", and the label that marks Rose's notes.
 // Labels sit on a line of their own (bold), so no "Label: text" line reads like a colon reveal.
 import {
-  CHAPTER_MARK, CHAPTER_MARK_QUALIFIER, CLOSE, GOT_WRONG, HERO, HERO_LEAD, IDEA, LEGEND, LEGEND_NOTE, MILESTONES, NEXT, FAQ,
+  CHAPTER_MARK, CHAPTER_MARK_QUALIFIER, GOT_WRONG, HERO, HERO_LEAD, IDEA, LEGEND, LEGEND_NOTE, MILESTONES, NEXT, FAQ,
   REPO_FILE, REPO_URL, ROSE_CHAPTERS, SIX, TLDR, TRUST,
 } from "../src/components/rose/RoseCaseStudy";
 import { DESIGN_CAPTION, DESIGN_EXCHANGES, HERO_EXCHANGES, PASSAGE_QUESTIONS } from "../src/components/rose/roseDemoData";
@@ -153,7 +153,6 @@ export function renderRoseMirror(date: string): string {
 
   blocks.push(
     "## Contact",
-    label(CLOSE.askLabel), CLOSE.askQuestion, CLOSE.line,
     label(CONTACT.kicker), CONTACT.heading, CONTACT.subline,
     bullets([
       link(CONTACT.buttons.book, SOCIAL_LINKS.schedule),

@@ -12,6 +12,8 @@ describe("Rose data contract, short form", () => {
     expect(ROSE_DATA_SHORT.text).toBe("Questions are stored for 90 days");
     expect(ROSE_DATA_SHORT.linkLabel).toBe("Privacy");
     expect(ROSE_DATA_SHORT.href).toBe("/privacy");
+    // A phone's dock says the same in fewer words (Ivan, 12 Dec 2026): 90 days, still linking to /privacy.
+    expect(ROSE_DATA_SHORT.phoneText).toBe("Questions stored 90 days");
   });
   it("is registered in the copy deck", () => {
     expect(flat("docs/rose-case-study-copy.md")).toContain(`"${ROSE_DATA_SHORT.line}"`);

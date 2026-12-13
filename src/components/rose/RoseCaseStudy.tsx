@@ -9,7 +9,9 @@ import { ContactBlock } from "@/components/case/ContactBlock";
 import { AnswerFormats, HeroDock, TestLoop } from "@/components/rose/RoseDemos";
 import { HowRoseWorks } from "@/components/rose/HowRoseWorks";
 import { ExternalMark } from "@/components/ui/ExternalMark";
+import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { ListenRow } from "@/components/listen/ListenRow";
+import { CARD_PROMPTS } from "@/content/rosePrompts";
 
 /**
  * Rose case study, single page (docs/rose-case-study.md §6). Only §6.0
@@ -55,12 +57,17 @@ export const LEGEND = [
   ["◐", "Validation", "A bounded test, audit or measurement. It does not prove every visitor outcome."],
   ["○", "Design", "A proposed direction or a prototype."],
 ] as const;
+/** The same legend, as the rail's key takes it. */
+const ROSE_LEGEND_KEY = LEGEND.map(([, term, def]) => [term, def] as const);
 
 /* §6.1 Hero. Copy verbatim from docs/rose-case-study-copy-v2.md. The demo is in RoseDemos.tsx. */
 export const HERO = { label: "Case study · Rose", status: "Live, voice in pilot", headline: ["A portfolio ", "you can question."] } as const;
-/** The sentence under the legend; the repository is linked. */
+/** The method note at the end of the chapters; the repository is linked. */
 export const LEGEND_NOTE = { before: "Milestones come from ", link: "the repository", after: ": commit dates, archived plans, the original prompt. Readings of the design are mine." } as const;
-export const HERO_LEAD = "Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.";
+/** The opening's subtitle, under the title (Ivan, 12 Dec 2026: shortened from the lead that followed the panel). */
+export const HERO_LEAD = "How I designed her, the six decisions that changed her, and what I still need to learn.";
+/** The page's search description keeps the full sentence, which names Rose. */
+export const HERO_SEO_DESCRIPTION = "Rose answers visitors' questions from the site's own pages. This is how I designed her, the six decisions that changed her, and what I still need to learn.";
 export const TLDR = [
   ["The problem", "A case study shows the work, but it cannot answer a visitor's own question."],
   ["Six decisions", "Between July and November 2026, I made Rose qualify visitors, then listen to the page, know the section in view, live in one dock, earn trust and read aloud."],
@@ -307,32 +314,26 @@ const MilestoneBody = ({ id, m, reduced }: { id: string; m: Milestone; reduced: 
   </div>
 );
 
+/* The opening (docs/rose-composer-ux.md, section 13): hero, TL;DR and the dock demo in one deep panel in Rose's copper,
+   above the Rose dock on a computer. The subtitle and Listen sit under the title, then the TL;DR. */
 const RoseHero = memo(({ reduced }: { reduced: boolean }) => (
   <header aria-labelledby="rose-hero-h">
-    <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-      <div>
+    <div data-case-opening className="case-opening case-opening-rose -mx-4 grid gap-10 rounded-[2rem] p-6 md:-mx-6 md:p-9 laptop:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:content-center lg:gap-12">
+      <div className="flex min-w-0 flex-col gap-4 laptop:gap-3">
         <p className={cn("flex flex-wrap items-center gap-3", KICKER)}>
           {HERO.label}
-          <span className="rounded-full border border-outline-variant px-2 py-0.5 font-body text-xs normal-case tracking-normal text-on-surface">● {HERO.status}</span>
+          <span className="rounded-full border border-primary px-2.5 py-0.5 font-body text-[13px] normal-case tracking-normal text-primary">● {HERO.status}</span>
         </p>
-        <h1 id="rose-hero-h" className="mt-5 font-headline text-5xl leading-[1.05] text-heading [[data-mood=dusk]_&]:text-on-surface md:text-7xl">
+        <h1 id="rose-hero-h" className="font-headline text-[40px] leading-[1.04] tracking-tight text-heading md:text-5xl lg:text-[52px] laptop:text-[46px]">
           {HERO.headline[0]}<em className="text-secondary">{HERO.headline[1]}</em>
         </h1>
-        <p className="mt-6 max-w-xl font-body text-lg text-on-surface">{HERO_LEAD}</p>
+        <p data-hero-subtitle className="-mt-1 max-w-2xl font-headline text-xl leading-snug text-on-surface-variant md:text-2xl laptop:text-xl">{HERO_LEAD}</p>
+        {/* Listen sits with the title, as the other way into the page; the TL;DR follows (Ivan, 12 Dec 2026). */}
+        <ListenRow slug="rose" compact className="mt-1" />
+        <CaseOpeningTldr id="rose-tldr" cards={TLDR} asks={CARD_PROMPTS["/rose"]} className="mt-2" />
       </div>
-      <HeroDock reduced={reduced} />
+      <div className="min-w-0 lg:self-center"><HeroDock reduced={reduced} /></div>
     </div>
-    <section aria-labelledby="rose-tldr" className="mt-14 border-t border-outline-variant pt-4">
-      <h2 id="rose-tldr" className={cn(LABEL, "text-on-surface-variant")}>TL;DR</h2>
-      <dl className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {TLDR.map(([t, d]) => (
-          <div key={t} className="border-b border-outline-variant pb-4">
-            <dt className={cn(LABEL, "text-secondary")}>{t}</dt>
-            <dd className="mt-2 font-body text-sm text-on-surface">{d}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
   </header>
 ));
 
@@ -346,7 +347,7 @@ export const TRUST = {
       title: "What is kept and sent",
       items: [
         { mark: "Built", parts: ["Your conversation stays in this tab for 60 minutes, or until you reload the page."] },
-        { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage."] },
+        { mark: "Built", parts: ["Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage."] },
         { mark: "Built", parts: ["Booking opens the calendar and nothing else. No transcript travels with it."] },
         // Listen (voice). Wording given by Ivan on 21 Nov 2026, changed on 11 Dec 2026 when answers read aloud were paused; keep it identical on /privacy (first paragraph of Listen) and in docs/rose-case-study-copy-v2.md.
         { mark: "Built", parts: ["For now, Rose's answers are not read aloud: Listen reads only the page summaries, and sends no answer to ElevenLabs. Page summaries are recorded once and served as files."] },
@@ -659,7 +660,7 @@ const NextBody = () => (
 export const FAQ = [
   { q: "What does Rose answer from?", a: "Rose answers from the same Markdown pages the MCP server reads, with one or two links to them." },
   { q: "What can Rose do today?", a: "Rose is live. She answers in text and, in pilot, reads three page summaries aloud. She sends nothing when you book." },
-  { q: "Is my conversation kept?", a: "Your conversation stays in this tab for 60 minutes, or until you reload the page. Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage." },
+  { q: "Is my conversation kept?", a: "Your conversation stays in this tab for 60 minutes, or until you reload the page. Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage." },
   { q: "What happens when I book a call?", a: "Booking opens the calendar and nothing else. No transcript travels with it." },
   { q: "Can Rose overstate a project?", a: "Rose keeps each project's delivery status: she never turns planned into done, or sandbox into production." },
   { q: "What is still unproven?", a: "Whether an answer that stays faithful to the sources helps each reader understand the work from their own angle." },
@@ -678,30 +679,14 @@ const FaqBody = () => (
   </div>
 );
 
-/* §6.9 Close. Copy verbatim from docs/rose-case-study-copy-v2.md. The Contact block is shared (src/components/case/ContactBlock.tsx). */
-export const CLOSE = {
-  askLabel: "Ask Rose",
-  askQuestion: "What has Ivan actually built?",
-  line: "Start with the evidence. A human conversation is available when it adds context Rose cannot.",
-};
-
-const CLOSE_RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
-
-/* The Ask Rose block and the Contact block share the section-inverse background, so Day and Night have no seam. */
+/* §6.9 Close: the shared Contact block (src/components/case/ContactBlock.tsx), straight after the chapters. The Ask Rose
+   block that stood before it was removed (Ivan, 12 Dec 2026): the dock is on every screen already. */
 const RoseClose = () => (
   <>
     {/* The gradient fades from the page into the section-inverse colour, which this band supplies underneath. */}
-    <div aria-hidden="true" className="section-inverse relative h-32 md:h-40">
+    <div aria-hidden="true" className="section-inverse relative h-16 md:h-20">
       <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, hsl(var(--case-tint)), hsl(var(--case-tint) / 0))" }} />
     </div>
-    <section aria-label={CLOSE.askLabel} className="section-inverse px-8 pb-0 pt-4 text-center md:px-12">
-      <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-        <span className="border-b border-primary/30 pb-0.5 font-label text-kicker uppercase tracking-[0.12em] text-secondary">{CLOSE.askLabel}</span>
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("rose:ask", { detail: { text: CLOSE.askQuestion } }))}
-          className={cn("font-headline text-xl text-primary underline underline-offset-4 hover:opacity-80", CLOSE_RING)}>{CLOSE.askQuestion}</button>
-      </p>
-      <p className="mt-6 font-body text-[15px] text-on-surface-variant">{CLOSE.line}</p>
-    </section>
     <ContactBlock blendFrom={null} />
   </>
 );
@@ -742,27 +727,19 @@ export const RoseCaseStudy = ({ reduced }: { reduced: boolean }) => {
     <div ref={root} className="case-bg relative" data-case="rose">
       <ReadingThread rootRef={root} reduced={reduced} />
 
-      <ChapterBar chapters={ROSE_CHAPTERS} active={active} />
+      <ChapterBar chapters={ROSE_CHAPTERS} active={active} legend={ROSE_LEGEND_KEY} />
 
       <div className="mx-auto max-w-7xl px-8 pt-16 md:px-12">
         <RoseHero reduced={reduced} />
-        <ListenRow slug="rose" className="mt-10 max-w-3xl" />
-        <section aria-labelledby="rose-legend" className="mt-16 max-w-3xl">
-          <h2 id="rose-legend" className={cn(LABEL, "text-on-surface-variant")}>How to read this case study</h2>
-          <dl className="mt-3 space-y-1 font-body text-sm text-on-surface">
-            {LEGEND.map(([mark, term, def]) => (
-              <div key={term} className="flex gap-2"><dt className={cn("w-28 shrink-0 font-label text-xs", LEGEND_TONE[term])}><span aria-hidden="true">{mark} </span>{term}</dt><dd>{def}</dd></div>
-            ))}
-          </dl>
-          <p className="mt-3 font-body text-xs text-on-surface-variant">{LEGEND_NOTE.before}<ExternalLink href={REPO_URL}>{LEGEND_NOTE.link}</ExternalLink>{LEGEND_NOTE.after}</p>
-        </section>
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-8 pb-16 md:px-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <ChapterRail chapters={ROSE_CHAPTERS} active={active} reduced={reduced} listenSlug="rose" />
+        <ChapterRail chapters={ROSE_CHAPTERS} active={active} reduced={reduced} legend={ROSE_LEGEND_KEY} className="lg:mt-32" />
 
         <div className="min-w-0">
           <Chapters reduced={reduced} />
+          {/* A method note for whoever checks the sources, so it closes the chapters rather than opening them (Ivan, 12 Dec 2026). */}
+          <p data-legend-note className="mt-20 max-w-2xl border-t border-outline-variant/60 pt-6 font-body text-meta text-on-surface-variant">{LEGEND_NOTE.before}<ExternalLink href={REPO_URL}>{LEGEND_NOTE.link}</ExternalLink>{LEGEND_NOTE.after}</p>
         </div>
       </div>
 

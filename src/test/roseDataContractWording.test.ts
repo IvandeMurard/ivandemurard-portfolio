@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 // One fact, one wording: every surface that states the Rose data contract uses these sentences.
 const CONVERSATION = "Your conversation stays in this tab for 60 minutes, or until you reload the page.";
-const QUESTIONS = "Questions are stored, then purged after 90 days. Emails, phone numbers, addresses, card and bank numbers are masked before storage.";
+const QUESTIONS = "Questions are stored, then purged after 90 days. Emails, phone numbers and addresses are masked before storage.";
 
 const flat = (file: string) => readFileSync(file, "utf8").replace(/\s+/g, " ");
 const surfaces = {

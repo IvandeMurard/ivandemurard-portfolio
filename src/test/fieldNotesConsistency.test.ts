@@ -44,12 +44,13 @@ describe("Rose starters per route", () => {
   const labels = (p: string) => getRosePrompts(p).map((x) => x.label);
   it.each([
     ["/journal", "Which Field Note should I read?"],
-    ["/journal/harnesses-graders-closed-loops", "What should block an agent release?"],
-    ["/journal/agent-boundaries-aetherix", "Where should human approval sit?"],
-    ["/journal/whose-truth-is-the-ground-truth", "Why isn't approval ground truth?"],
+    ["/journal/harnesses-graders-closed-loops", "Why fail a run with 61 of 64 right?"],
+    ["/journal/agent-boundaries-aetherix", "Why not one model for everything?"],
+    ["/journal/whose-truth-is-the-ground-truth", "Isn't the guest count the truth?"],
     ["/journal/one-text-three-readers", "What does each reader of a page get?"],
-    ["/aetherix", "What has actually been built?"],
-    ["/lore", "What does the voice mentor actually do?"],
+    ["/journal/decision-ledger", "Why isn't a recommendation a result?"],
+    ["/aetherix", "What happens when it's wrong?"],
+    ["/lore", "What does Lore actually do?"],
   ])("%s", (path, first) => {
     expect(labels(path)[0]).toBe(first);
     expect(labels(path).at(-1)).toBe("Book a call");

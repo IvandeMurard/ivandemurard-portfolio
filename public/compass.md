@@ -14,6 +14,13 @@ Status: Corpus and MCP server live. Web demo on a frozen sample (17th arrondisse
 
 [Open the demo](https://paris-compass.lovable.app) · [GitHub](https://github.com/IvandeMurard/paris-compass) · [Live MCP](https://www.npmjs.com/package/paris-compass-mcp)
 
+## TL;DR
+
+- The problem: An entrepreneur chooses a shopfront on one visit and a hunch. Listings describe the unit; nothing describes the street.
+- The bet: Join three public sources at the address (the APUR shopfront census, BODACC legal notices, INSEE Sirene) and give every figure its source, licence and date.
+- Today: The corpus of 85,418 units and its MCP server are live. The web demo runs on a frozen sample of the 17th arrondissement.
+- Still open: Earlier census records stay withheld until their licence clears. The demo on the live corpus is in progress, and the AI layer is still a design.
+
 ## 1. One address, read in context
 
 **10 rue Mandar, Paris 2e. What public data says about it, exactly as the Compass server returned it on 7 October 2026.**

@@ -12,7 +12,7 @@ CV: https://ivandemurard.com/cv. PDF: https://ivandemurard.com/Ivan_de_Murard_CV
 
 ## Convictions
 
-1. Human interactions first. Technology should give time back to people, not pull them deeper into screens. The best automation is the one that lets a host be more present.
+1. Human interactions first. The best automation is the one that lets a host be more present, without pulling people deeper into screens. It has to give back more time than it takes: a tool that asks too often spends the attention it was meant to save.
 2. Real business value. Reducing operational costs, freeing capacity, sharpening decisions. Every product has to move a number that matters to the business.
 3. Full-stack 0 to 1 craft. From insight to shipped product, bridging digital interfaces and physical operations, so the experience holds together end to end.
 
