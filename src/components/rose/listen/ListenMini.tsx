@@ -5,10 +5,11 @@ import { useListen, useListenPosition } from "@/components/listen/ListenProvider
 const BTN = "flex shrink-0 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--listen-kicker)]";
 
 /**
- * The dock at rest while Rose reads: the bar becomes the mini-player. Pause (40 px), "Rose · title", a thin progress
- * line, the time, ⌃ to open the player, "Ask" to go back to the chat. One object at the bottom of the screen.
+ * The player strip at the top of the dock while Rose reads: Pause (40 px), "Rose · title", a thin progress line, the time,
+ * ⌃ to open the player. The field stays under it, so Rose can be asked anything while she reads (Ivan, 13 Dec 2026).
+ * "Ask" shows only when a caller passes onAsk, for a place where no field is shown.
  */
-export const ListenMini = ({ onAsk, tabIndex }: { onAsk: () => void; tabIndex?: number }) => {
+export const ListenMini = ({ onAsk, tabIndex }: { onAsk?: () => void; tabIndex?: number }) => {
   const L = useListen();
   const positionMs = useListenPosition();
   const ready = L.phase === "ready";
@@ -40,14 +41,14 @@ export const ListenMini = ({ onAsk, tabIndex }: { onAsk: () => void; tabIndex?: 
       <button type="button" tabIndex={tabIndex} onClick={() => L.setPlayerOpen(true)} aria-label="Open the player" className={`${BTN} h-11 w-11 hover:bg-[var(--listen-row)]`}>
         <Icon name="expand_less" className="text-[24px]" />
       </button>
-      <button
+      {onAsk ? <button
         type="button"
         tabIndex={tabIndex}
         onClick={onAsk}
         className="min-h-11 shrink-0 rounded-full border border-[var(--listen-line)] px-3.5 text-meta hover:bg-[var(--listen-row)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--listen-kicker)]"
       >
         Ask
-      </button>
+      </button> : null}
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px]" style={{ background: "var(--listen-unplayed)" }}>
         <span className="block h-full" style={{ width: `${fraction * 100}%`, background: "var(--listen-played)" }} />
       </span>
