@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
+import { Icon } from "@/components/ui/Icon";
 import { CompassMark } from "./CompassMark";
 
 /**
- * Ask Rose about a passage: on a computer, selecting text in the page shows a small toolbar above it. "Ask Rose" attaches
- * the passage to the dock's field, for the visitor's own question; "Explain" and "Rephrase" send at once. Either way the
- * passage travels inside one ordinary question, so it is stored and masked like any typed question
- * (docs/rose-composer-ux.md, section 16). The browser's own context menu is untouched.
+ * Ask Rose about a passage: on a computer, selecting text in the page shows a small toolbar above it. "Ask Rose" (or
+ * Cmd/Ctrl+K with a selection) turns it into a field under the passage, which stays highlighted, for the visitor's own
+ * question; "Explain" and "Rephrase" send at once. The answer comes in the dock. Either way the passage travels inside
+ * one ordinary question, so it is stored and masked like any typed question (docs/rose-composer-ux.md, section 16).
+ * The browser's own context menu is untouched.
  */
 
 /** The longest passage sent, in characters: longer selections are cut at a word and end with an ellipsis. */
@@ -42,6 +44,49 @@ export const selectionQuestion = (action: Exclude<SelectionAction, "ask">, raw: 
 /** A typed question with a passage attached: the question first, then the passage on its own line. */
 export const passageQuestion = (question: string, passage: string): string =>
   `${question.trim()}\n\nAbout this passage from the page: “${passage}”`;
+
+const ABOUT = "About this passage from the page: ";
+const ONE_CLICK: { prefix: string; question: string }[] = [
+  { prefix: "Explain this passage from the page: ", question: "Explain this passage" },
+  { prefix: "Rephrase this passage in plain words: ", question: "Rephrase this passage in plain words" },
+];
+
+/**
+ * A question sent from a selection, read back for display: the request, and the passage apart, so the visitor's bubble
+ * can show the question with a short excerpt that opens on click. Null for any other message.
+ */
+export const splitPassageQuestion = (text: string): { question: string; passage: string } | null => {
+  const quoted = (s: string) => (s.startsWith("“") && s.endsWith("”") && s.length > 2 ? s.slice(1, -1) : null);
+  const at = text.lastIndexOf(`\n\n${ABOUT}`);
+  if (at > 0) {
+    const passage = quoted(text.slice(at + 2 + ABOUT.length));
+    return passage ? { question: text.slice(0, at), passage } : null;
+  }
+  for (const { prefix, question } of ONE_CLICK) {
+    if (!text.startsWith(prefix)) continue;
+    const passage = quoted(text.slice(prefix.length));
+    return passage ? { question, passage } : null;
+  }
+  return null;
+};
+
+/** The visitor's bubble for a message: plain text, or the question with its passage folded under a short excerpt. */
+export const PassageBubbleText = ({ text }: { text: string }) => {
+  const split = splitPassageQuestion(text);
+  if (!split) return <>{text}</>;
+  const excerpt = split.passage.length > 60 ? `${split.passage.slice(0, 60).replace(/\s+\S*$/, "")}…` : split.passage;
+  return (
+    <>
+      {split.question}
+      <details data-rose-passage className="mt-1.5 font-label text-[13px] text-on-surface-variant">
+        <summary className="cursor-pointer rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          Passage: “{excerpt}”
+        </summary>
+        <p className="mt-1 whitespace-normal">“{split.passage}”</p>
+      </details>
+    </>
+  );
+};
 
 /** Where a selection counts: the page's main content, never a field, the dock, or a part that opts out. */
 const EXCLUDED = "input, textarea, select, [contenteditable=''], [contenteditable='true'], [data-rose-dock], [data-rose-selection], [data-rose-no-select]";
@@ -84,13 +129,14 @@ export const eligibleSelection = (sel: Selection | null): { text: string; range:
   return { text, range };
 };
 
-type Spot = { text: string; top: number; left: number; below: boolean };
+type Spot = { text: string; range: Range; top: number; left: number; below: boolean; fieldTop: number; fieldLeft: number };
 
 /** The sticky header covers the top of the viewport: below this line the toolbar goes under the selection instead. */
 const TOP_CLEARANCE = 96;
 const TOOLBAR_HEIGHT = 44;
 const GAP = 8;
 const EDGE = 12;
+const FIELD_HALF = 220;
 
 const spotFor = (text: string, range: Range): Spot | null => {
   const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 || r.height > 0);
@@ -100,31 +146,62 @@ const spotFor = (text: string, range: Range): Spot | null => {
   const below = first.top - TOOLBAR_HEIGHT - GAP < TOP_CLEARANCE;
   const last = rects[rects.length - 1] ?? box;
   const anchor = below ? last : first;
-  const half = 100;
-  const centre = Math.min(Math.max(anchor.left + anchor.width / 2, EDGE + half), window.innerWidth - EDGE - half);
+  const clamp = (x: number, half: number) => Math.min(Math.max(x, EDGE + half), window.innerWidth - EDGE - half);
   return {
     text,
+    range: range.cloneRange(),
     below,
     top: (below ? anchor.bottom + GAP : anchor.top - TOOLBAR_HEIGHT - GAP) + window.scrollY,
-    left: centre + window.scrollX,
+    left: clamp(anchor.left + anchor.width / 2, 100) + window.scrollX,
+    // The field always sits under the passage, where the eye finishes reading it.
+    fieldTop: last.bottom + GAP + window.scrollY,
+    fieldLeft: clamp(last.left + last.width / 2, Math.min(FIELD_HALF, window.innerWidth / 2 - EDGE)) + window.scrollX,
   };
 };
 
-export const RoseSelectionAsk = ({ enabled, onAsk, onAttach }: {
+/** The passage stays marked while the field has the focus (a selection cannot survive focus moving into a field). */
+const HIGHLIGHT = "rose-passage";
+type HighlightRegistry = { set: (name: string, h: unknown) => void; delete: (name: string) => void };
+const registry = (): HighlightRegistry | null =>
+  typeof CSS !== "undefined" ? ((CSS as unknown as { highlights?: HighlightRegistry }).highlights ?? null) : null;
+const mark = (range: Range | null) => {
+  const r = registry();
+  const H = (window as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+  if (!r) return;
+  if (range && H) r.set(HIGHLIGHT, new H(range));
+  else r.delete(HIGHLIGHT);
+};
+
+export const RoseSelectionAsk = ({ enabled, onAsk }: {
   enabled: boolean;
-  /** Explain or Rephrase: the full question, sent at once. */
+  /** The full question, passage included, sent at once to the dock. */
   onAsk: (question: string) => void;
-  /** Ask Rose: the passage, attached to the field for the visitor's own question. */
-  onAttach: (passage: string) => void;
 }) => {
   const { pathname } = useLocation();
   const [spot, setSpot] = useState<Spot | null>(null);
+  const [mode, setMode] = useState<"bar" | "field">("bar");
+  const [draft, setDraft] = useState("");
   const barRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+
+  const close = () => { setSpot(null); setMode("bar"); setDraft(""); };
+
+  const openField = (found: Spot) => {
+    modeRef.current = "field";
+    setSpot(found);
+    setMode("field");
+    setDraft("");
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
   useEffect(() => {
-    if (!enabled) { setSpot(null); return; }
+    if (!enabled) { close(); return; }
     let timer = 0;
-    const read = () => {
+    const read = (e?: Event) => {
+      if (modeRef.current === "field") return;
+      if (e && barRef.current?.contains(e.target as Node)) return;
       window.clearTimeout(timer);
       // After the browser has settled the selection (a double click selects a word on mouseup).
       timer = window.setTimeout(() => {
@@ -136,19 +213,37 @@ export const RoseSelectionAsk = ({ enabled, onAsk, onAttach }: {
       if (e.key === "Escape") return;
       if (e.shiftKey || e.key === "Shift" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "a")) read();
     };
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setSpot(null); };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && (modeRef.current === "field" || barRef.current)) {
+        // The field closes first; the dock, if open, stays as it is.
+        if (modeRef.current === "field") e.stopPropagation();
+        close();
+        return;
+      }
+      // Cmd/Ctrl+K with a passage selected asks about the passage, under it; without one the dock opens as before.
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && modeRef.current === "bar") {
+        const found = eligibleSelection(window.getSelection());
+        const at = found ? spotFor(found.text, found.range) : null;
+        if (!at) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openField(at);
+      }
+    };
     const onSelectionChange = () => {
+      if (modeRef.current === "field") return;
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) setSpot(null);
     };
     const onPointerDown = (e: PointerEvent) => {
       if (barRef.current?.contains(e.target as Node)) return;
-      setSpot(null);
+      close();
     };
-    const onResize = () => setSpot(null);
+    const onResize = () => close();
     document.addEventListener("mouseup", read);
     document.addEventListener("keyup", onKeyUp);
-    document.addEventListener("keydown", onKeyDown);
+    // Capture: ahead of the dock's own Cmd/Ctrl+K, which listens on the window.
+    document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("selectionchange", onSelectionChange);
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("resize", onResize);
@@ -156,29 +251,87 @@ export const RoseSelectionAsk = ({ enabled, onAsk, onAttach }: {
       window.clearTimeout(timer);
       document.removeEventListener("mouseup", read);
       document.removeEventListener("keyup", onKeyUp);
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("selectionchange", onSelectionChange);
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
 
-  useEffect(() => { setSpot(null); }, [pathname]);
+  useEffect(() => { close(); }, [pathname]);
+
+  // The passage keeps its mark while the field is open.
+  useEffect(() => {
+    mark(spot && mode === "field" ? spot.range : null);
+    return () => mark(null);
+  }, [spot, mode]);
 
   if (!spot || typeof document === "undefined") return null;
 
   const ask = (action: SelectionAction) => {
+    if (action === "ask") {
+      window.getSelection()?.removeAllRanges();
+      openField(spot);
+      return;
+    }
     const text = spot.text;
     window.getSelection()?.removeAllRanges();
-    setSpot(null);
-    if (action === "ask") onAttach(selectionPassage(text));
-    else onAsk(selectionQuestion(action, text));
+    close();
+    onAsk(selectionQuestion(action, text));
   };
+
+  const send = () => {
+    const question = draft.trim();
+    if (!question) return;
+    const text = spot.text;
+    close();
+    onAsk(passageQuestion(question, selectionPassage(text)));
+  };
+
+  if (mode === "field") {
+    return createPortal(
+      <div
+        ref={barRef}
+        data-rose-selection
+        data-mode="field"
+        style={{ top: spot.fieldTop, left: spot.fieldLeft }}
+        className="absolute z-[60] w-[min(440px,calc(100vw-24px))] -translate-x-1/2 print:hidden"
+      >
+        <form
+          onSubmit={(e) => { e.preventDefault(); send(); }}
+          className="rose-chips-in flex h-12 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest py-1 pl-3.5 pr-1.5 text-on-surface shadow-lg shadow-primary/10"
+        >
+          <CompassMark className="h-5 w-5 shrink-0 text-secondary" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            aria-label="Ask Rose about the selected passage"
+            placeholder="Ask about this passage"
+            maxLength={1000}
+            className="rose-field min-w-0 flex-1 bg-transparent px-1 font-label text-[15px] text-on-surface focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={!draft.trim()}
+            aria-label="Send to Rose"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-on-secondary transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-40"
+          >
+            <Icon name="arrow_upward" className="text-lg" />
+          </button>
+        </form>
+      </div>,
+      document.body,
+    );
+  }
 
   return createPortal(
     <div
       ref={barRef}
       data-rose-selection
+      data-mode="bar"
       data-below={spot.below ? "true" : "false"}
       style={{ top: spot.top, left: spot.left }}
       className="absolute z-[60] -translate-x-1/2 print:hidden"
@@ -197,6 +350,7 @@ export const RoseSelectionAsk = ({ enabled, onAsk, onAttach }: {
           <button
             type="button"
             data-rose-selection-action={action}
+            aria-keyshortcuts={action === "ask" ? "Control+K Meta+K" : undefined}
             onClick={() => ask(action)}
             className="h-9 rounded-full px-3 font-label text-[13px] font-semibold text-primary transition-colors hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >

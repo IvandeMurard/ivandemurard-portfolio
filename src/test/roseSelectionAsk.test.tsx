@@ -8,16 +8,17 @@ import {
   eligibleSelection,
   passageQuestion,
   selectionPassage,
+  splitPassageQuestion,
   selectionQuestion,
   wholeWordText,
 } from "@/components/rose/RoseSelectionAsk";
 import { RoseDock } from "@/components/rose/RoseDock";
 import { resetRoseChat, setRoseOpen } from "@/components/rose/roseSession";
-import { getRosePrompts } from "@/content/rosePrompts";
 
 // Ask Rose about a passage: on a computer, a selection in the page shows "Ask Rose", "Explain" and "Rephrase". "Ask Rose"
-// attaches the passage to the dock's field for the visitor's own question; the other two send at once. The passage is
-// always sent inside an ordinary question, so the data contract has one rule for both: questions are stored and masked.
+// (or Cmd/Ctrl+K with a selection) turns the bar into a field under the passage; the other two send at once. The answer
+// comes in the dock. The passage is always sent inside an ordinary question, so the data contract has one rule for both:
+// questions are stored and masked.
 
 beforeAll(() => {
   // jsdom does not lay text out: give ranges a box so the toolbar has somewhere to go.
@@ -71,6 +72,14 @@ describe("the passage and the question", () => {
     expect(passageQuestion("  Why a closed loop? ", "the closed loop")).toBe("Why a closed loop?\n\nAbout this passage from the page: “the closed loop”");
   });
 
+  it("reads a passage question back for display, and leaves other messages alone", () => {
+    expect(splitPassageQuestion(passageQuestion("Why?", "the loop"))).toEqual({ question: "Why?", passage: "the loop" });
+    expect(splitPassageQuestion(selectionQuestion("explain", "the loop"))).toEqual({ question: "Explain this passage", passage: "the loop" });
+    expect(splitPassageQuestion(selectionQuestion("rephrase", "the loop"))).toEqual({ question: "Rephrase this passage in plain words", passage: "the loop" });
+    expect(splitPassageQuestion("What has Ivan built?")).toBeNull();
+    expect(splitPassageQuestion("Explain this passage from the page: unquoted")).toBeNull();
+  });
+
   it("grows a selection that stops inside a word to the whole word", () => {
     render(<MemoryRouter>{PAGE}</MemoryRouter>);
     const text = screen.getByTestId("prose").firstChild!;
@@ -100,9 +109,9 @@ describe("where a selection counts", () => {
 });
 
 describe("the toolbar", () => {
-  const mount = (enabled: boolean, onAsk = vi.fn(), onAttach = vi.fn()) => {
-    render(<MemoryRouter><RoseSelectionAsk enabled={enabled} onAsk={onAsk} onAttach={onAttach} />{PAGE}</MemoryRouter>);
-    return { onAsk, onAttach };
+  const mount = (enabled: boolean, onAsk = vi.fn()) => {
+    render(<MemoryRouter><RoseSelectionAsk enabled={enabled} onAsk={onAsk} />{PAGE}</MemoryRouter>);
+    return { onAsk };
   };
   const release = async () => {
     await act(async () => {
@@ -112,26 +121,48 @@ describe("the toolbar", () => {
   };
 
   it("appears over a selection with Ask Rose, Explain and Rephrase; Explain sends one question", async () => {
-    const { onAsk, onAttach } = mount(true);
+    const { onAsk } = mount(true);
     select(screen.getByTestId("prose").firstChild!, 0, 22);
     await release();
     const bar = screen.getByRole("toolbar", { name: "Ask Rose about the selected passage" });
     expect(Array.from(bar.querySelectorAll("button")).map((b) => b.textContent)).toEqual(["Ask Rose", "Explain", "Rephrase"]);
     fireEvent.click(screen.getByRole("button", { name: "Explain" }));
     expect(onAsk).toHaveBeenCalledWith("Explain this passage from the page: “Rose lives in the page”");
-    expect(onAttach).not.toHaveBeenCalled();
     expect(window.getSelection()!.isCollapsed).toBe(true);
     expect(screen.queryByRole("toolbar")).toBeNull();
   });
 
-  it("Ask Rose hands over the passage only, and sends nothing", async () => {
-    const { onAsk, onAttach } = mount(true);
+  it("Ask Rose turns the bar into a field under the passage; the typed question goes with the passage", async () => {
+    const { onAsk } = mount(true);
     select(screen.getByTestId("prose").firstChild!, 0, 22);
     await release();
     fireEvent.click(screen.getByRole("button", { name: "Ask Rose" }));
-    expect(onAttach).toHaveBeenCalledWith("Rose lives in the page");
-    expect(onAsk).not.toHaveBeenCalled();
+    await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
     expect(screen.queryByRole("toolbar")).toBeNull();
+    const input = screen.getByRole("textbox", { name: "Ask Rose about the selected passage" });
+    expect(document.activeElement).toBe(input);
+    expect(input.getAttribute("placeholder")).toBe("Ask about this passage");
+    expect(document.querySelector("[data-rose-selection]")!.getAttribute("data-mode")).toBe("field");
+    // Nothing goes out for an empty field.
+    expect((screen.getByRole("button", { name: "Send to Rose" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.submit(input.closest("form")!);
+    expect(onAsk).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "Where does she live?" } });
+    fireEvent.submit(input.closest("form")!);
+    expect(onAsk).toHaveBeenCalledWith(passageQuestion("Where does she live?", "Rose lives in the page"));
+    expect(document.querySelector("[data-rose-selection]")).toBeNull();
+  });
+
+  it("Escape closes the field without sending", async () => {
+    const { onAsk } = mount(true);
+    select(screen.getByTestId("prose").firstChild!, 0, 4);
+    await release();
+    fireEvent.click(screen.getByRole("button", { name: "Ask Rose" }));
+    const input = screen.getByRole("textbox", { name: "Ask Rose about the selected passage" });
+    fireEvent.change(input, { target: { value: "draft" } });
+    act(() => { fireEvent.keyDown(input, { key: "Escape" }); });
+    expect(document.querySelector("[data-rose-selection]")).toBeNull();
+    expect(onAsk).not.toHaveBeenCalled();
   });
 
   it("keeps the selection when the toolbar is pressed", async () => {
@@ -170,12 +201,11 @@ describe("the toolbar", () => {
   });
 });
 
-describe("the dock with an attached passage", () => {
+describe("in the dock", () => {
   const DESKTOP = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
   class Observer { observe() {} unobserve() {} disconnect() {} }
   let fetchMock: ReturnType<typeof vi.fn>;
   const frames = () => act(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
-  const field = () => screen.getByRole("textbox", { name: "Message Rose" }) as HTMLTextAreaElement;
 
   const mountDock = async () => {
     fetchMock = vi.fn(async () => new Response("{}", { status: 500 }));
@@ -188,10 +218,6 @@ describe("the dock with an attached passage", () => {
     setRoseOpen(false);
     render(<MemoryRouter initialEntries={["/cv"]}><RoseDock roseStatus="live" />{PAGE}</MemoryRouter>);
     await frames();
-    select(screen.getByTestId("prose").firstChild!, 0, 22);
-    await act(async () => { fireEvent.mouseUp(document); await new Promise((r) => setTimeout(r, 5)); });
-    fireEvent.click(screen.getByRole("button", { name: "Ask Rose" }));
-    await frames();
   };
   afterEach(() => { vi.unstubAllGlobals(); setRoseOpen(false); });
 
@@ -199,40 +225,39 @@ describe("the dock with an attached passage", () => {
     .map(([, init]) => (typeof init?.body === "string" ? init.body : ""))
     .filter((b) => b.includes("\"messages\""))
     .map((b) => { const m = JSON.parse(b).messages; return m[m.length - 1].parts.map((p: { text: string }) => p.text).join(""); });
+  const passageField = () => screen.queryByRole("textbox", { name: "Ask Rose about the selected passage" });
 
-  it("opens with the passage above the field and the caret in the field; nothing is sent yet", async () => {
+  it("Cmd/Ctrl+K with a passage selected opens the field under it, not the dock", async () => {
     await mountDock();
-    const chip = document.querySelector("[data-rose-quote]")!;
-    expect(chip.textContent).toContain("“Rose lives in the page”");
-    expect(document.activeElement).toBe(field());
-    expect(field().placeholder).toBe("Ask about this passage");
-    expect(sentTexts()).toEqual([]);
+    select(screen.getByTestId("prose").firstChild!, 0, 22);
+    act(() => { fireEvent.keyDown(document.body, { key: "k", ctrlKey: true }); });
+    await frames();
+    expect(passageField()).not.toBeNull();
+    expect(document.activeElement).toBe(passageField());
+    expect(screen.queryByRole("button", { name: "Close Rose" })).toBeNull();
   });
 
-  it("hides the starters while a passage is attached, and brings them back when it is removed", async () => {
+  it("Cmd/Ctrl+K with nothing selected still opens the dock", async () => {
     await mountDock();
-    const starter = getRosePrompts("/cv").find((p) => !p.booking)!;
-    const name = starter.ariaLabel ?? starter.label;
-    expect(screen.queryByRole("button", { name })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Book a call/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Remove the attached passage" }));
-    expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    act(() => { fireEvent.keyDown(document.body, { key: "k", metaKey: true }); });
+    await frames();
+    expect(passageField()).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Message Rose" }));
   });
 
-  it("sends the typed question with the passage, then clears the chip", async () => {
+  it("sends the question with the passage, and the bubble shows the question with a folded excerpt", async () => {
     await mountDock();
-    fireEvent.change(field(), { target: { value: "Where does she live?" } });
-    await act(async () => { fireEvent.submit(field().closest("form")!); await new Promise((r) => setTimeout(r, 20)); });
+    select(screen.getByTestId("prose").firstChild!, 0, 22);
+    await act(async () => { fireEvent.mouseUp(document); await new Promise((r) => setTimeout(r, 5)); });
+    fireEvent.click(screen.getByRole("button", { name: "Ask Rose" }));
+    fireEvent.change(passageField()!, { target: { value: "Where does she live?" } });
+    await act(async () => { fireEvent.submit(passageField()!.closest("form")!); await new Promise((r) => setTimeout(r, 20)); });
     expect(sentTexts()).toEqual([passageQuestion("Where does she live?", "Rose lives in the page")]);
-    expect(document.querySelector("[data-rose-quote]")).toBeNull();
-  });
-
-  it("the cross removes the passage, and the question goes alone", async () => {
-    await mountDock();
-    fireEvent.click(screen.getByRole("button", { name: "Remove the attached passage" }));
-    expect(document.querySelector("[data-rose-quote]")).toBeNull();
-    fireEvent.change(field(), { target: { value: "Where does she live?" } });
-    await act(async () => { fireEvent.submit(field().closest("form")!); await new Promise((r) => setTimeout(r, 20)); });
-    expect(sentTexts()).toEqual(["Where does she live?"]);
+    const folded = document.querySelector("[data-rose-dock] details[data-rose-passage]") as HTMLDetailsElement;
+    expect(folded).not.toBeNull();
+    expect(folded.open).toBe(false);
+    expect(folded.querySelector("summary")!.textContent).toBe("Passage: “Rose lives in the page”");
+    expect(folded.parentElement!.textContent!.startsWith("Where does she live?")).toBe(true);
+    expect(folded.parentElement!.textContent).not.toContain("About this passage from the page");
   });
 });
