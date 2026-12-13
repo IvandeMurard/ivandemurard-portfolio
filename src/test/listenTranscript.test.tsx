@@ -22,6 +22,16 @@ class FakeAudio {
   pause() { this.paused = true; this.onpause?.(); }
 }
 
+/** A host that ignores HTTP Range (the published site, for /listen/*.mp3): Chrome sends any jump on the file back to 0:00. */
+class UnseekableAudio extends FakeAudio {
+  constructor(src?: string) {
+    super(src);
+    // Defined on the instance: the base class's own currentTime field would shadow an accessor on the prototype.
+    let t = 0;
+    Object.defineProperty(this, "currentTime", { get: () => t, set: (v: number) => { t = this.src.startsWith("blob:") ? v : 0; } });
+  }
+}
+
 const take = JSON.parse(readFileSync("public/listen/rose.json", "utf8")) as { words: { start: number }[] };
 
 beforeEach(() => {
@@ -121,5 +131,28 @@ describe("The transcript follows the voice", () => {
     await screen.findAllByRole("button", { name: /^Play from / });
     expect(container.querySelector("[data-active]")).toBeNull();
     for (const p of container.querySelectorAll("[data-listen-text] p")) expect(p.className).toContain("text-[color:var(--listen-ink)]");
+  });
+});
+
+describe("A jump still lands when the host ignores Range requests", () => {
+  it("reads the take again as a local file and jumps there, still playing", async () => {
+    vi.stubGlobal("Audio", UnseekableAudio);
+    const created: string[] = [];
+    URL.createObjectURL = vi.fn(() => { created.push("blob:take"); return "blob:take"; });
+    URL.revokeObjectURL = vi.fn();
+    vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+      url === "/listen/rose.json" ? new Response(JSON.stringify(take), { status: 200 })
+        : url === "/listen/rose.mp3" ? new Response(new Uint8Array(16), { status: 200, headers: { "content-type": "audio/mpeg" } })
+          : new Response("not found", { status: 404 })));
+    const { container } = mount();
+    await screen.findAllByRole("button", { name: /^Play from / });
+    fireEvent.click(screen.getByRole("button", { name: "Play the summary" }));
+    await waitFor(() => expect(ctl.phase).toBe("ready"));
+    fireEvent.click(container.querySelector('[data-listen-paragraph="4"] p')!);
+    const target = take.words[firstWordOf(4)].start / 1000;
+    await waitFor(() => expect(FakeAudio.last.src).toBe("blob:take"));
+    expect(FakeAudio.last.currentTime).toBe(target);
+    expect(FakeAudio.last.paused).toBe(false);
+    expect(created).toHaveLength(1);
   });
 });
