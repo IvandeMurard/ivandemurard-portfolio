@@ -21,7 +21,7 @@ empty for a person). Qualification fields, with no personal content:
 | Field | Value |
 |---|---|
 | `env` | `production`, `preview` or `local`, from the host |
-| `site_version` | short commit hash of the build: `SITE_VERSION` at build time, else `git rev-parse`, else read from `.git/` by hand, else `build-<UTC time>` when the host builds without git history (scripts/site-version.ts) |
+| `site_version` | the build's version (scripts/site-version.ts): a short commit hash where the build can read git, else `build-<UTC time>`. Lovable builds have no git history, so production messages carry `build-<UTC time>` (see below) |
 | `webdriver` | `navigator.webdriver` |
 | `time_to_submit_ms` | from the form appearing to the send |
 | `interacted` | true after at least one key press or pointer move inside the form |
@@ -58,6 +58,14 @@ State checked by Ivan on 13 December 2026, form "Portfolio feedback":
 
 ## Checking site_version
 
-Send one message from https://ivandemurard.com and read `site_version` in the Formspree Submissions tab. A 7-character
-hash is the build's commit. A `build-` value means the host had no git history; set `SITE_VERSION` in its build
-environment to get the commit.
+Send one message from https://ivandemurard.com and read `site_version` in the Formspree Submissions tab.
+
+- On the production site it reads `build-<UTC time>`, for example `build-2026-12-13T22:13Z`: Lovable builds without
+  git history (checked on 13 December 2026), so the script falls back to the build time.
+- To find the version: the site is published from `main` only, so the version is the last commit on `main` before that
+  time (`git log -1 --before="2026-12-13T22:13Z" origin/main`). For example, the 22:13 build follows the merge of
+  pull request #124 at 22:12, commit `ba2037d`. If a commit reached `main` between starting the publish in Lovable and
+  the build, compare with the publish time shown in Lovable.
+- A fixed `SITE_VERSION` variable in Lovable would not help: it would carry the same value for every build. The hash
+  would only appear if Lovable passed the commit to the build, which has not been checked.
+- A 7-character hash appears where the build can read git, for example a local `npm run build`.
