@@ -110,9 +110,9 @@ const Privacy = () => (
 
       <H2 id="embeds">Embedded content</H2>
       <P>
-        The Sonor page shows a walkthrough video hosted by Loom. It loads only when you press play, and Loom may then
-        set its own cookies under its own terms. The 2020 prototype on the same page is an embedded Figma file, which
-        loads from Figma when it comes into view. Fonts and icons are served by this site itself.
+        The Sonor page shows a walkthrough video hosted by Loom and the 2020 prototype hosted by Figma. Each loads
+        only when you press its button, and Loom or Figma may then set its own cookies under its own terms. Fonts
+        and icons are served by this site itself.
       </P>
 
       <H2 id="providers">Who handles the data</H2>

@@ -10,6 +10,10 @@ interface ClickToLoadEmbedProps {
   host: string;
   /** The visible button text, e.g. "Play the walkthrough". */
   action: string;
+  /** What the embed is, named in the note under the button: "video" or "prototype". */
+  noun?: string;
+  /** The button's icon (Material Symbols name). */
+  icon?: string;
 }
 
 /**
@@ -17,7 +21,7 @@ interface ClickToLoadEmbedProps {
  * placeholder and sends nothing to the host, so its cookies and trackers are not set on a simple visit.
  * Fills its positioned parent (the 16:9 frames of the case pages).
  */
-export const ClickToLoadEmbed = ({ src, title, host, action }: ClickToLoadEmbedProps) => {
+export const ClickToLoadEmbed = ({ src, title, host, action, noun = "video", icon = "play_circle" }: ClickToLoadEmbedProps) => {
   const [loaded, setLoaded] = useState(false);
   if (loaded) {
     return <iframe title={title} src={src} allowFullScreen className="absolute inset-0 w-full h-full" />;
@@ -30,11 +34,12 @@ export const ClickToLoadEmbed = ({ src, title, host, action }: ClickToLoadEmbedP
         aria-label={`${action}: ${title}, loads from ${host}`}
         className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-body text-base hover:bg-primary-container transition-colors shadow-lg"
       >
-        <Icon name="play_circle" className="text-[22px]" />
+        <Icon name={icon} className="text-[22px]" />
         {action}
       </button>
       <p className="font-body text-sm text-on-surface-variant max-w-md">
-        The video is hosted by {host}. It loads only when you press play, and {host} may then set its own cookies.
+        The {noun} is hosted by {host}. It loads only when you press the button, and {host} may then set its own
+        cookies.
       </p>
     </div>
   );

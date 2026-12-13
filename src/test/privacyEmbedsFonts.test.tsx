@@ -14,7 +14,7 @@ describe("click-to-load embed", () => {
     );
     expect(container.querySelector("iframe")).toBeNull();
     expect(container.innerHTML).not.toContain("loom.com");
-    expect(screen.getByText(/hosted by Loom\. It loads only when you press play/)).toBeTruthy();
+    expect(screen.getByText(/The video is hosted by Loom\. It loads only when you press the button/)).toBeTruthy();
   });
 
   it("loads the iframe once the visitor presses play", () => {
@@ -27,10 +27,16 @@ describe("click-to-load embed", () => {
     expect(iframe?.getAttribute("title")).toBe("Sonor walkthrough");
   });
 
-  it("the Sonor page embeds Loom only through it", () => {
+  it("the Sonor page embeds Loom and Figma only through it", () => {
     const sonor = flat("src/pages/Sonor.tsx");
     expect(sonor).toContain(`<ClickToLoadEmbed title="Sonor walkthrough" host="Loom" action="Play the walkthrough" src="${LOOM}" />`);
-    expect(sonor).not.toMatch(/<iframe[^>]*loom\.com/);
+    expect(sonor).toContain('<ClickToLoadEmbed title="Sonor 2020 prototype" host="Figma" action="Open the prototype" noun="prototype" icon="touch_app" src={FIGMA_PROTOTYPE_URL} />');
+    expect(sonor).not.toContain("<iframe");
+  });
+
+  it("names a prototype as a prototype", () => {
+    render(<div className="relative"><ClickToLoadEmbed src="https://www.figma.com/embed" title="Sonor 2020 prototype" host="Figma" action="Open the prototype" noun="prototype" /></div>);
+    expect(screen.getByText(/The prototype is hosted by Figma\./)).toBeTruthy();
   });
 });
 
@@ -74,7 +80,7 @@ describe("link-click retention and privacy notice", () => {
   it("the privacy page states link clicks, embeds, providers and rights", () => {
     const privacy = flat("src/pages/Privacy.tsx");
     expect(privacy).toContain("These link-click records are deleted automatically after 90 days too.");
-    expect(privacy).toContain("It loads only when you press play, and Loom may then set its own cookies under its own terms.");
+    expect(privacy).toContain("Each loads only when you press its button, and Loom or Figma may then set its own cookies under its own terms.");
     expect(privacy).toContain("Rose's answers are written by Google's Gemini model");
     expect(privacy).toContain("by writing to ivandemurard@gmail.com");
     expect(privacy).toContain("You can also complain to the CNIL");
