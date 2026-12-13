@@ -99,6 +99,8 @@ export const measureTextSizes = async (paths = SEO_ROUTES.map((r) => r.path)): P
         await page.addInitScript("window.__name = (f) => f;");
         // The journeys never call the backend (see tests/journeys/helpers.ts).
         await page.route(/supabase\.co|\/functions\/v1\//, (route) => route.fulfill({ status: 204, body: "" }));
+        // Nor Formspree (the feedback form): a request to it is aborted, never sent.
+        await page.route(/^https?:\/\/([^/]*\.)?formspree\.io\//, (route) => route.abort());
         await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: "load" });
         await page.waitForTimeout(1200);
         const small = await page.evaluate(collect, { minText: MIN_TEXT_PX, minKicker: MIN_KICKER_PX });
