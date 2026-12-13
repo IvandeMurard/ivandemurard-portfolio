@@ -139,7 +139,7 @@ export const ListenRow = ({ slug, className = "", compact = false }: { slug: str
               Hide <Icon name="expand_less" className="text-[18px]" />
             </button>
           </div>
-          <div className="mt-4 space-y-3" data-listen-text data-reading={reading ? "true" : undefined}>
+          <div className="mt-4 space-y-2" data-listen-text data-reading={reading ? "true" : undefined}>
             {paragraphs.map((p, i) => {
               const active = i === activeParagraph;
               // A space between paragraphs keeps the page's plain text (copy, the mirror check) a sentence apart.
@@ -154,9 +154,11 @@ export const ListenRow = ({ slug, className = "", compact = false }: { slug: str
                   ) : null}
                   <p
                     onClick={seekable ? () => { if (!window.getSelection()?.toString()) playFrom(i); } : undefined}
-                    className={cn("font-label text-[15px] leading-relaxed transition-colors duration-300 motion-reduce:transition-none",
+                    className={cn("-mx-2 rounded-md px-2 py-1 font-label text-[15px] leading-relaxed transition-[color,background-color,box-shadow,opacity] duration-300 motion-reduce:transition-none",
                       seekable && "cursor-pointer",
-                      reading && !active ? "text-[color:var(--listen-soft)]" : "text-[color:var(--listen-ink)]")}
+                      // While the voice reads: the paragraph being read is lit and marked at its edge, the others step back.
+                      reading && active && "bg-[color-mix(in_srgb,var(--listen-kicker)_14%,transparent)] shadow-[inset_2px_0_0_var(--listen-kicker)]",
+                      reading && !active ? "text-[color:var(--listen-soft)] opacity-70" : "text-[color:var(--listen-ink)]")}
                   >
                     {p}
                   </p>

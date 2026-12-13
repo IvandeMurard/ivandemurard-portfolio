@@ -116,6 +116,8 @@ export const ListenProvider = ({ children }: { children: ReactNode }) => {
   const volumeSettable = useMemo(() => !isIos(), []);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  /** The take as a local file (an object URL), once a seek has needed it: see seekLocally. */
+  const localUrl = useRef<string | null>(null);
   const reqRef = useRef<ListenRequest | null>(null);
   const token = useRef(0);
   const startedRef = useRef(false);
@@ -189,6 +191,7 @@ export const ListenProvider = ({ children }: { children: ReactNode }) => {
     const a = audioRef.current;
     if (a) { a.onended = null; a.onpause = null; a.onplay = null; a.ontimeupdate = null; a.pause(); }
     audioRef.current = null;
+    if (localUrl.current) { URL.revokeObjectURL(localUrl.current); localUrl.current = null; }
     speechToken.current++;
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
   }, []);
@@ -261,12 +264,47 @@ export const ListenProvider = ({ children }: { children: ReactNode }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pause, replay, speakFrom]);
 
+  /**
+   * A host that ignores HTTP Range requests (the published site does, for /listen/*.mp3) leaves the file unseekable:
+   * Chrome then sends any jump back to 0:00. The take is already downloaded, so it is read again from the browser's cache
+   * as a local file, which is always seekable, and the jump is made there. Once per reading.
+   */
+  const seekLocally = useCallback(async (a: HTMLAudioElement, ms: number) => {
+    const tk = token.current;
+    const wasPlaying = !a.paused;
+    try {
+      if (!localUrl.current) {
+        const res = await fetch(a.src);
+        if (!res.ok || !(res.headers.get("content-type") ?? "").includes("audio")) return;
+        const url = URL.createObjectURL(await res.blob());
+        if (tk !== token.current || audioRef.current !== a) { URL.revokeObjectURL(url); return; }
+        localUrl.current = url;
+      }
+      if (tk !== token.current || audioRef.current !== a) return;
+      a.src = localUrl.current;
+      a.currentTime = ms / 1000;
+      setPositionMs(ms);
+      if (wasPlaying) await a.play().catch(() => {});
+    } catch { /* the jump is lost, the reading goes on */ }
+  }, []);
+
   const seek = useCallback((ms: number) => {
     const st = stateRef.current;
     const clamped = Math.min(Math.max(0, ms), st.durationMs);
     if (st.engine === "audio") {
       const a = audioRef.current;
-      if (a) { a.currentTime = clamped / 1000; setPositionMs(clamped); if (clamped < st.durationMs) setEnded(false); }
+      if (!a) return;
+      // Before its length is known, a jump would be checked against nothing: it waits for the metadata.
+      if (typeof a.readyState === "number" && a.readyState < 1 && typeof a.addEventListener === "function") {
+        a.addEventListener("loadedmetadata", () => { if (audioRef.current === a) seek(clamped); }, { once: true });
+        setPositionMs(clamped);
+        return;
+      }
+      a.currentTime = clamped / 1000;
+      setPositionMs(clamped);
+      if (clamped < st.durationMs) setEnded(false);
+      // Refused: the position came back elsewhere (see seekLocally).
+      if (Math.abs(a.currentTime * 1000 - clamped) > 500 && !a.src.startsWith("blob:")) void seekLocally(a, clamped);
     } else {
       const list = sentences.current;
       if (!list.length) return;
@@ -278,7 +316,7 @@ export const ListenProvider = ({ children }: { children: ReactNode }) => {
       setPositionMs(Math.round((list[i].firstWord / total) * st.durationMs));
       if (st.playing) speakFrom(i);
     }
-  }, [speakFrom]);
+  }, [speakFrom, seekLocally]);
 
   const skip = useCallback((delta: number) => seek(stateRef.current.positionMs + delta), [seek]);
 
