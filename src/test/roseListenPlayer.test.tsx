@@ -521,7 +521,7 @@ describe("Listen in the dock", () => {
     expect(ctl.current?.entry).toBe("answer");
   });
 
-  it("while it reads, the bar at rest is the mini-player: one object, no second player and no text bar", async () => {
+  it("while it reads, the dock at rest shows the player as a strip on top and keeps its field: Rose can still be asked", async () => {
     mountDock("/cv", [], false);
     expect(document.querySelector("[data-listen-mini]")).toBeNull();
     expect(document.querySelector("[data-rose-bar]")).not.toBeNull();
@@ -529,7 +529,11 @@ describe("Listen in the dock", () => {
     await waitFor(() => expect(ctl.phase).toBe("ready"));
     expect(document.querySelectorAll("[data-listen-mini]")).toHaveLength(1);
     expect(document.querySelector("[data-listen-player]")).toBeNull();
-    expect(document.querySelector("[data-rose-bar]")).toBeNull();
+    // The field stays under the strip (Ivan, 13 Dec 2026); the strip comes first, and no "Ask" button is needed.
+    const field = document.querySelector("[data-rose-bar]");
+    expect(field).not.toBeNull();
+    expect(document.querySelector("[data-listen-mini]")!.compareDocumentPosition(field!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Ask", exact: true })).toBeNull();
     const mini = document.querySelector("[data-listen-mini]")!;
     expect(mini.textContent).toContain("Rose");
     expect(mini.textContent).toContain("A test page");

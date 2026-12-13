@@ -129,6 +129,8 @@ A case study opens on one deep panel: the hero, the TL;DR and the product beside
 
 - **The end of /rose: Contact, then the footer.** The Ask Rose block before Contact is gone, the passage into Contact is shorter, and /rose has the site footer like every other page (Ivan, 12 Dec 2026). Every surface of the data contract (FAQ, Trust, /privacy, Rose's own knowledge, the copy decks) now says "Emails, phone numbers and addresses are masked before storage." (Ivan, 12 Dec 2026); card numbers and IBANs are still masked by the code, the copy just no longer lists them.
 
+- **While Rose reads, the field stays.** The player is a strip at the top of the dock (pause, title, time, ⌃ for the full player), and the starters and the field stay under it, at rest, minimised and open (Ivan, 13 Dec 2026). Before, the player took the field's place at rest and only an "Ask" button led back to Rose, which read as no way to ask her anything. On a phone at a case opening, the dock keeps its strip and field while she reads rather than folding to the round button.
+
 ## 14. The dock on a phone, and the field's affordance (decided by Ivan, 12 Dec 2026)
 
 The work done for the computer applies on a phone, in a form made for a phone rather than copied from the computer.

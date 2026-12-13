@@ -247,7 +247,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const isPhone = useMediaQuery("(max-width: 767px)");
   const [minimised, setMinimisedState] = useState(getRoseMinimised);
   const setMinimised = (v: boolean) => { setRoseMinimised(v); setMinimisedState(v); };
-  const composer = !open && isDesktop && !minimised && !paused && !miniView && !welcome.candidate;
+  const composer = !open && isDesktop && !minimised && !paused && !welcome.candidate;
   // A case study's opening (data-case-opening) is composed above the dock. On a laptop screen, under 860 px tall, there
   // is room for the field only: while the opening fills the upper half of the window, the composer at rest leaves out
   // its starters (docs/rose-composer-ux.md, section 13). They come back once the opening has scrolled up.
@@ -616,13 +616,14 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   const hidden = !open && messages.length === 0 && !pastHero && !welcome.visible && !listenActive;
   // Minimised on a computer, the bar stays a bar: no starters on focus.
   // A phone at rest: the field in its well, and the chapter's two starters in one row while the reader is still.
-  const phoneRest = !open && !isDesktop && !paused && !miniView && !welcome.candidate;
+  const phoneRest = !open && !isDesktop && !paused && !welcome.candidate;
   // At a case opening a phone shows the round button below, so no starters there either.
   const readerStill = useReaderStill(phoneRest && !hidden && !openingInView);
   // At a case opening a phone shows Rose as a round button only (docs/rose-composer-ux.md, section 15): the opening's
   // TL;DR fills the first screen, and the field would cover its last card. The well comes back once the opening has
   // scrolled up, or as soon as the reader has typed something or moved focus into the dock.
-  const phoneOrb = phoneRest && isPhone && openingInView && !hidden && !focusWithin && !inputValue;
+  // While Rose reads, the dock keeps its player strip and field: no round button then.
+  const phoneOrb = phoneRest && isPhone && openingInView && !hidden && !focusWithin && !inputValue && !miniView;
   const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
@@ -790,9 +791,11 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             </div>
           ) : null}
 
-          {open && listenActive && !playerView ? (
+          {/* While Rose reads, open or at rest: the player as a strip at the top of the dock, the field still under it
+              (Ivan, 13 Dec 2026: a player that replaced the field left no way to ask Rose anything). */}
+          {listenActive && !playerView ? (
             <div className="border-b border-outline-variant">
-              <ListenMini onAsk={() => expandedInputRef.current?.focus()} />
+              <ListenMini tabIndex={hidden ? -1 : undefined} />
             </div>
           ) : null}
 
@@ -911,7 +914,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             </div>
           ) : null}
 
-          {showChips && !paused && !miniView ? (
+          {showChips && !paused ? (
             <div className={cn("flex items-start gap-2 px-4", open ? "py-3" : "pt-3", phoneRest && "rose-chips-in")}>
               <div className={cn("flex min-w-0 flex-1 gap-2", phoneRest ? "rose-chip-row -mx-4 flex-nowrap overflow-x-auto px-4" : "flex-wrap")}>
               {/* The starter question of a page that has a validated summary. It opens the audiogram, it asks Rose nothing. */}
@@ -965,7 +968,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
           ) : null}
 
           {/* Once the starters are gone, "Book a call" stays reachable, quietly, just above the field, for the whole conversation. */}
-          {open && !paused && hasConversation && !miniView ? (
+          {open && !paused && hasConversation ? (
             <div className="-mb-1.5 mt-2 px-4 md:px-5">
               <button
                 type="button"
@@ -976,8 +979,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
               </button>
             </div>
           ) : null}
-          {miniView ? <ListenMini onAsk={() => setOpen(true)} tabIndex={hidden ? -1 : undefined} /> : null}
-          {(paused && open) || miniView ? null : welcome.candidate ? (
+          {paused && open ? null : welcome.candidate ? (
             <RoseWelcome welcome={welcome} onOpen={() => setOpen(true)} />
           ) : (
           <form
@@ -1142,7 +1144,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
             <p role="status" className="rose-legal px-4 pb-1 text-meta md:px-5">{dictation.message ?? notice}</p>
           ) : null}
           {/* Wherever the bar or the input is rendered (open or at rest), under it and on one line. */}
-          <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", miniView && "hidden", paused && open ? "pt-3 pb-2.5" : fieldOpen ? "pb-2.5" : "pb-2")}>
+          <div className={cn("rose-legal whitespace-normal px-4 text-meta md:whitespace-nowrap md:px-5", paused && open ? "pt-3 pb-2.5" : fieldOpen ? "pb-2.5" : "pb-2")}>
             <p className="inline whitespace-nowrap">
               {isPhone ? ROSE_DATA_SHORT.phoneText : ROSE_DATA_SHORT.text} ·{" "}
               <Link
