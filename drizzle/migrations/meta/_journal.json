@@ -106,6 +106,13 @@
       "when": 1796383448838,
       "tag": "0014_rose_events_global_cap",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797169561035,
+      "tag": "0015_confirm_link_clicks_retention",
+      "breakpoints": true
     }
   ]
 }
