@@ -188,7 +188,7 @@ Deno.serve(async (req) => {
   // Every assistant turn must carry a valid rose-chat signature less than 60 minutes old; others are dropped.
   const historyKey = Deno.env.get("ROSE_HISTORY_KEY");
   const sessionId = typeof body.session_id === "string" ? body.session_id.slice(0, 64) : "";
-  const { kept, rejected } = await filterSignedHistory(historyKey, sessionId, boundedMessages);
+  const { kept, rejected } = await filterSignedHistory(historyKey, sessionId, boundedMessages as Parameters<typeof filterSignedHistory>[2]);
   if (rejected > 0) logHistoryRejected(req, body, rejected);
   // Signature metadata never reaches the model.
   const safeMessages = kept.map(({ metadata: _m, ...m }) => m) as unknown as UIMessage[];
