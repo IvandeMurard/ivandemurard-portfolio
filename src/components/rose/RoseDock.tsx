@@ -22,6 +22,7 @@ import { isRoseFollowupAllowed, shouldSuppressRoseFollowups } from "../../../sup
 import { logRoseEvent } from "./roseEvents";
 import { finishRoseRequest, startRoseRequest } from "./roseMeasurement";
 import { CompassMark } from "./CompassMark";
+import { PassageBubbleText, RoseSelectionAsk } from "./RoseSelectionAsk";
 import { expireIfIdle, getRoseChat, getRoseMinimised, getRoseOpen, getSessionId, resetRoseChat, saveMessages, setRoseMinimised, setRoseOpen } from "./roseSession";
 import { ROSE_DATA_SHORT } from "@/content/roseDataContract";
 import { useIsTouch } from "@/hooks/useIsTouch";
@@ -644,6 +645,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
 
   return (
     <>
+      <RoseSelectionAsk enabled={isDesktop && !paused && !isLoading} onAsk={(question) => submit(question)} />
       {open ? (
         <button
           aria-label="Close Rose"
@@ -813,7 +815,7 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
                   if (m.role === "user") {
                     return (
                       <div key={m.id} className="ml-auto max-w-[85%]">
-                        <div className="rounded-2xl bg-secondary/10 px-4 py-2.5 text-sm text-on-surface">{text}</div>
+                        <div className="whitespace-pre-line rounded-2xl bg-secondary/10 px-4 py-2.5 text-sm text-on-surface"><PassageBubbleText text={text} /></div>
                       </div>
                     );
                   }

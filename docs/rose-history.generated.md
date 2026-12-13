@@ -1,4 +1,4 @@
-<!-- Generated. Private review artifact, excluded from public content. v1 sha256:1f8683d55a12c1f13ab122352b22d15138637c5439caeb01f32cb8742d9772e2 -->
+<!-- Generated. Private review artifact, excluded from public content. v1 sha256:c9d1cb257512d7fa8a80e6f56d054b20f4d0c92a47a680734d688072fe5ca0f5 -->
 
 Rose historical reference, v1. Repository evidence, not verified deployment parity. No measured visitor-value claim is established. Source paths and commit IDs are provenance, not public reading URLs. Do not invent a public Rose history page or link to the private reference.
 
@@ -12,6 +12,7 @@ Current repository capabilities:
 - Show a booking card that opens Ivan's calendar, without sending the conversation.
 - Keep the conversation across pages within one tab, and let the visitor clear it.
 - Let the visitor dictate a question on a computer, where the browser recognises speech on the device (Chrome 139 and later): a microphone in the dock, French or English, nothing sent until the visitor sends it. On a phone, the keyboard's own microphone.
+- Answer about a passage on a computer: the visitor selects text in the page, then chooses Ask Rose (a field opens under the passage for their own question; Cmd or Ctrl+K does the same), Explain or Rephrase. The answer comes in the dock. The passage, up to 500 characters, is sent inside the question, stored and masked like any typed question. Nothing is sent until the visitor sends; the browser's own context menu is unchanged. On a phone, the system's selection menu stays as it is.
 - Carry out short, explicit site commands typed in the chat, in English or French, without a model call: the lights (Day or Dusk mode) and the header record (play, pause, next record, volume).
 - Offer a recorded summary, written by Ivan and validated on 21 Nov 2026, on three pages: the Field Notes /journal/harnesses-graders-closed-loops and /journal/one-text-three-readers, and the Rose case study /rose. On those pages the dock proposes "Listen to a summary of this page", and the page carries a "Listen summary" block with the full text. Rose reads page summaries aloud; reading her own answers aloud is paused for now.
 

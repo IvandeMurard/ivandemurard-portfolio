@@ -533,7 +533,7 @@ describe("Listen in the dock", () => {
     const field = document.querySelector("[data-rose-bar]");
     expect(field).not.toBeNull();
     expect(document.querySelector("[data-listen-mini]")!.compareDocumentPosition(field!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Ask", exact: true })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ask" })).toBeNull();
     const mini = document.querySelector("[data-listen-mini]")!;
     expect(mini.textContent).toContain("Rose");
     expect(mini.textContent).toContain("A test page");

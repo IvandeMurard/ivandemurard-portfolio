@@ -55,10 +55,19 @@ const Privacy = () => (
         its speech model once. On a phone, dictation is your keyboard's own, and its terms apply.
       </P>
 
+      <H2 id="selection">Asking about a passage</H2>
+      <P>
+        On a computer, selecting text in a page shows a small bar: Ask Rose opens a field under the passage for your
+        own question, while Explain and Rephrase ask at once.
+        Nothing is sent until you send a question or click Explain or Rephrase.
+        Then the passage, up to 500 characters, is sent inside your question and handled like a typed question.
+        Your browser's own menu is unchanged, and on a phone the bar does not appear.
+      </P>
+
       <H2 id="events">Interaction records</H2>
       <P>
         The site records interaction events: that Rose was opened, which suggestion was chosen, the questions you
-        type, and whether a call was proposed or the booking link opened, with the page and section you were
+        type or ask about a passage you select, and whether a call was proposed or the booking link opened, with the page and section you were
         reading. It also records request completion or failure, clearing the conversation, and clicks on known
         portfolio references inside Rose. These additional events contain no question or answer text, and reference
         destinations exclude query strings. No IP address, browser fingerprint, device details, or account is stored

@@ -148,3 +148,21 @@ On a phone the opening's TL;DR fills the first screen, and the dock at rest, eve
 - A tap opens the full dock with the keyboard up, the same as a tap on the field.
 - The well comes back once the opening has scrolled up. It stays if the reader has typed something, or if focus is in the dock.
 - Phones only, under 768 px: a tablet keeps the well.
+
+## 16. Ask Rose about a selected passage (decided by Ivan, 13 Dec 2026)
+
+A website cannot add an entry to the browser's own context menu, and replacing that menu would take copy, translate and accessibility tools away from the reader. So Rose appears next to the selection instead, and the native menu stays as it is.
+
+Inspiration: Grok's Bot ("point at anything on your screen"). It opens with a shortcut, puts a small field under the selection, and shows the question with the source's mark. Grok reads the whole window. Rose receives only the selected passage, the page address and the section. Nothing here may suggest she sees more.
+
+- On a computer only (the dock's `isDesktop`: 768 px and up, a fine pointer). On a phone the system's selection menu is left alone.
+- Selecting text in the page's main content shows a small bar above it: Rose's mark, **Ask Rose**, then **Explain** and **Rephrase** as one-click shortcuts. It goes below the selection when the selection sits under the sticky header. Never in a field, the dock, or a part marked `data-rose-no-select`.
+- **Ask Rose** turns the bar into a field under the passage ("Ask about this passage"), with the caret in it. The passage keeps a light mark while the field is open (CSS Custom Highlight, where the browser has it). Enter sends; the answer comes in the dock, with its history. Escape, a click elsewhere or another page closes the field without sending.
+- **Cmd/Ctrl+K** with a passage selected opens the same field. Without a selection it opens the dock as before. This is also the keyboard path.
+- **Explain** and **Rephrase** send at once: `Explain this passage from the page: "…"` or `Rephrase this passage in plain words: "…"`.
+- What is sent: the typed question first, then `About this passage from the page: "…"` on its own line. A drag that stops inside a word takes the whole word. The passage is cut at 500 characters, at a word, with an ellipsis.
+- The visitor's bubble shows the question, then "Passage: …" with the first 60 characters. A click opens the full passage. The text sent and stored is unchanged.
+- Data contract: the passage is part of the question, so it is stored and masked like any typed question (/privacy, "Asking about a passage"). It is logged as a `question` event: no new event kind, so no change to rose-event or rose-chat.
+- Hidden while Rose is paused or answering. Escape on the bar closes it and keeps the selection. The bar keeps the selection while it is pressed.
+- No "Visualise": the Sketch format is at status Design, not Built.
+- Measure: questions that contain "About this passage from the page", or start with "Explain this passage" or "Rephrase this passage", in the interaction records.

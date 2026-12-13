@@ -1409,3 +1409,5 @@ main .reading-prose,
 .rail-scroll::-webkit-scrollbar-track { background: transparent; }
 .rail-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
 .rail-scroll:hover::-webkit-scrollbar-thumb, .rail-scroll:focus-within::-webkit-scrollbar-thumb { background: hsl(var(--outline-variant)); }
+/* A passage asked about from a selection keeps its mark while the field under it is open (RoseSelectionAsk). */
+::highlight(rose-passage) { background-color: hsl(var(--secondary) / 0.22); }
