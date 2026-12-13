@@ -37,6 +37,7 @@ test("feedback, on the production host: one POST to Formspree, intercepted, with
   await dialog.getByLabel("Message").pressSequentially("Typed by a journey");
   await dialog.getByLabel("Name (optional)").fill("Journey");
   await dialog.getByLabel("Email (optional)").fill("journey@example.org");
+  await dialog.getByRole("checkbox", { name: /keep my email in his contacts/ }).check();
   await page.waitForTimeout(3100);
   await dialog.getByRole("button", { name: "Send" }).click();
   await expect(dialog.getByRole("status")).toHaveText("Thank you, your feedback was sent.");
@@ -46,11 +47,12 @@ test("feedback, on the production host: one POST to Formspree, intercepted, with
   expect(call.url).toBe("https://formspree.io/f/mqaywvpg");
   expect(call.method).toBe("POST");
   const body = call.body as Record<string, unknown>;
-  expect(Object.keys(body).sort()).toEqual([...FEEDBACK_FIELDS, "name", "email"].sort());
+  expect(Object.keys(body).sort()).toEqual([...FEEDBACK_FIELDS, "name", "email", "keep_in_touch"].sort());
   expect(body).toMatchObject({
     message: "Typed by a journey",
     name: "Journey",
     email: "journey@example.org",
+    keep_in_touch: true,
     page: "/privacy",
     env: "production",
     webdriver: true,

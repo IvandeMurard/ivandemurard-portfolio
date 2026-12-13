@@ -15,13 +15,13 @@ The footer link "Help improve the portfolio, leave a feedback" opens a dialog th
 
 ## What travels with a message
 
-`message`, then `name` and `email` only if given, and `page`, `lang`, `theme`, `ua`, `_human_check` (the hidden field,
+`message`, then `name` and `email` only if given (with `keep_in_touch`, the consent box, only when an email is given), and `page`, `lang`, `theme`, `ua`, `_human_check` (the hidden field,
 empty for a person). Qualification fields, with no personal content:
 
 | Field | Value |
 |---|---|
 | `env` | `production`, `preview` or `local`, from the host |
-| `site_version` | short commit hash of the build (`SITE_VERSION` at build time, else `git rev-parse`, else `unknown`) |
+| `site_version` | short commit hash of the build: `SITE_VERSION` at build time, else `git rev-parse`, else read from `.git/` by hand, else `build-<UTC time>` when the host builds without git history (scripts/site-version.ts) |
 | `webdriver` | `navigator.webdriver` |
 | `time_to_submit_ms` | from the form appearing to the send |
 | `interacted` | true after at least one key press or pointer move inside the form |
@@ -34,6 +34,15 @@ empty for a person). Qualification fields, with no personal content:
 - A send under 2 s after the form appeared is refused.
 - At most 3 sends per browser session (`sessionStorage`, key `feedback_sends`).
 - The email is optional ("Leave your email if you'd like a reply"); if filled, its format is checked.
+- A separate box, unticked by default and usable only once an email is typed, asks consent to keep the email in Ivan's
+  contacts (`keep_in_touch`).
+
+## Retention and legal basis
+
+Reading and answering rest on legitimate interest; keeping an email in Ivan's contacts rests on consent. Reasoning:
+`docs/privacy-legitimate-interest.md`. Ivan deletes each message from Formspree and from his inbox within 30 days, by
+hand (the current Formspree plan has no API). Contacts whose `keep_in_touch` is true stay until the person asks to be
+removed.
 
 ## Formspree dashboard settings
 
@@ -50,5 +59,5 @@ State checked by Ivan on 13 December 2026, form "Portfolio feedback":
 ## Checking site_version
 
 Send one message from https://ivandemurard.com and read `site_version` in the Formspree Submissions tab. A 7-character
-hash is the build's commit.
-The site version is `unknown` if the host builds without `.git`; set `SITE_VERSION` in the build environment then.
+hash is the build's commit. A `build-` value means the host had no git history; set `SITE_VERSION` in its build
+environment to get the commit.

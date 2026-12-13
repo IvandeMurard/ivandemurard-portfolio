@@ -1,20 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { execSync } from "child_process";
+import { resolveSiteVersion } from "./scripts/site-version";
 import { componentTagger } from "lovable-tagger";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
-// The commit the build comes from, sent with each feedback message (src/lib/feedback.ts). A host that builds without
-// .git can pass it in SITE_VERSION; otherwise "unknown".
-const siteVersion = (() => {
-  if (process.env.SITE_VERSION) return process.env.SITE_VERSION;
-  try {
-    return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
-  } catch {
-    return "unknown";
-  }
-})();
+// The build's version, sent with each feedback message (src/lib/feedback.ts). Order and fallbacks: scripts/site-version.ts.
+const siteVersion = resolveSiteVersion(__dirname);
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
