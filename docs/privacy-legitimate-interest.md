@@ -61,6 +61,8 @@ Risks that remain:
   asks visitors not to, and the text is deleted after 90 days.
 - The model runs on the providers' infrastructure around the world, so questions can be processed outside the EU.
   Google relies on the EU-US Data Privacy Framework and standard contractual clauses for these transfers.
+- Feedback messages are processed by Formspree in the United States, under standard contractual clauses that Ivan
+  still has to confirm in a signed or accepted agreement (section 5).
 - The tab session number of Rose is created when the dock appears on a page, before the visitor uses Rose. It is sent
   only with a Rose or Listen request. Creating it on first use would be stricter (open item).
 
@@ -72,8 +74,14 @@ on visitors low. Legitimate interest is retained for the five processings above.
 Keeping a visitor's name and email in Ivan's contacts, to stay in touch after answering, rests on consent
 (article 6(1)(a)): a separate box in the feedback form, unticked by default, sent as `keep_in_touch`. Without it the
 email serves only the reply and is deleted with the message. Consent is withdrawn by writing to
-hello@ivandemurard.com; the contact is then removed. Open item: the transfer mechanism Formspree relies on for data
-processed outside the EU is not yet checked against its own terms.
+hello@ivandemurard.com; the contact is then removed.
+
+Transfer outside the EU (feedback form). Formspree, Inc. (San Antonio, Texas) hosts submissions with Amazon Web
+Services in the United States. It is not an active Data Privacy Framework participant: its EU-U.S. listing reads
+"Inactive - Withdrawal" since 26 April 2022 (dataprivacyframework.gov, participant 7240). Its security page states that
+it relies on the European Commission's standard contractual clauses as a data processor (formspree.io/security). Both
+read through search results on 14 December 2026, not on the pages themselves. Open item for Ivan: find or request
+Formspree's data processing agreement that carries these clauses, and keep a copy.
 
 ## 6. Objection and other rights
 
