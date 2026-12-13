@@ -10,7 +10,7 @@ import {
 } from "npm:ai@5.0.217";
 import { z } from "npm:zod@^3.25.76";
 import { createGoogleAiProvider, createLovableAiGatewayProvider } from "../_shared/ai-gateway.ts";
-import { chooseRoseProvider, isQuotaRefusal, ROSE_MAX_RETRIES, ROSE_UNAVAILABLE, roseStreamErrorText } from "../_shared/rose-provider.ts";
+import { isQuotaRefusal, providerErrorStatus, ROSE_MAX_RETRIES, ROSE_UNAVAILABLE, roseProviderOrder, roseStreamErrorText, withBackupModel, type RoseProviderChoice } from "../_shared/rose-provider.ts";
 import { createRoseTools, roseHistoryPages, roseHistoryQuestions } from "../_shared/rose-tools.ts";
 import { getRoseSystemPrompt, shouldShowRoseBookingLine } from "../_shared/rose-context.ts";
 import { withRoseBookingLine } from "../_shared/rose-booking-line.ts";
@@ -101,9 +101,9 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Google directly when GOOGLE_GENERATIVE_AI_API_KEY is set, the Lovable gateway otherwise.
-  const choice = chooseRoseProvider(Deno.env);
-  if (!choice) {
+  // Google directly when GOOGLE_GENERATIVE_AI_API_KEY is set, with the Lovable gateway as backup; the gateway alone otherwise.
+  const [primaryChoice, backupChoice] = roseProviderOrder(Deno.env);
+  if (!primaryChoice) {
     return new Response(
       JSON.stringify({ error: "AI provider key missing" }),
       {
@@ -201,10 +201,11 @@ Deno.serve(async (req) => {
   }
 
 
-  const provider = choice.kind === "google"
-    ? createGoogleAiProvider(choice.apiKey)
-    : createLovableAiGatewayProvider(choice.apiKey);
-  const model = provider(choice.modelId);
+  const modelFor = (choice: RoseProviderChoice) =>
+    (choice.kind === "google" ? createGoogleAiProvider(choice.apiKey) : createLovableAiGatewayProvider(choice.apiKey))(choice.modelId);
+  // A call that fails on Google before any text is made once on the gateway. The log line carries no content.
+  const model = withBackupModel(modelFor(primaryChoice), backupChoice ? modelFor(backupChoice) : null, (error) =>
+    console.warn("[rose-chat] primary provider failed, answering through the backup", providerErrorStatus(error) ?? "no status"));
 
   try {
     const last = safeMessages[safeMessages.length - 1] as unknown as { parts: { text: string }[] };
