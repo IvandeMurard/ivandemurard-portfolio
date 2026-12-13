@@ -643,7 +643,8 @@ export const RoseDock = ({ roseStatus = ROSE_STATUS }: { roseStatus?: RoseStatus
   // scrolled up, or as soon as the reader has typed something or moved focus into the dock.
   // While Rose reads, the dock keeps its player strip and field: no round button then.
   const phoneOrb = phoneRest && isPhone && openingInView && !hidden && !focusWithin && !inputValue && !miniView;
-  const showChips = open ? messages.length === 0 : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
+  // A passage attached with "Ask Rose" is the visitor's own starting point: the starters step aside while it is there.
+  const showChips = open ? messages.length === 0 && !quote : (composer && !quietOpening) || (phoneRest && readerStill) || (focusWithin && !welcome.candidate && !(isDesktop && minimised));
   const minimise = () => {
     setMinimised(true);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-rose-restore]")?.focus());

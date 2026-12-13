@@ -13,6 +13,7 @@ import {
 } from "@/components/rose/RoseSelectionAsk";
 import { RoseDock } from "@/components/rose/RoseDock";
 import { resetRoseChat, setRoseOpen } from "@/components/rose/roseSession";
+import { getRosePrompts } from "@/content/rosePrompts";
 
 // Ask Rose about a passage: on a computer, a selection in the page shows "Ask Rose", "Explain" and "Rephrase". "Ask Rose"
 // attaches the passage to the dock's field for the visitor's own question; the other two send at once. The passage is
@@ -206,6 +207,16 @@ describe("the dock with an attached passage", () => {
     expect(document.activeElement).toBe(field());
     expect(field().placeholder).toBe("Ask about this passage");
     expect(sentTexts()).toEqual([]);
+  });
+
+  it("hides the starters while a passage is attached, and brings them back when it is removed", async () => {
+    await mountDock();
+    const starter = getRosePrompts("/cv").find((p) => !p.booking)!;
+    const name = starter.ariaLabel ?? starter.label;
+    expect(screen.queryByRole("button", { name })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Book a call/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Remove the attached passage" }));
+    expect(screen.getByRole("button", { name })).toBeInTheDocument();
   });
 
   it("sends the typed question with the passage, then clears the chip", async () => {
