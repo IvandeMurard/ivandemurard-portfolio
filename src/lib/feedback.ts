@@ -50,6 +50,8 @@ export type FeedbackInput = {
   message: string;
   name: string;
   email: string;
+  /** The visitor ticked "keep my email to stay in touch": consent, sent only with an email. */
+  keepInTouch: boolean;
   /** The hidden field: a person leaves it empty. */
   humanCheck: string;
 };
@@ -71,6 +73,7 @@ export type FeedbackPayload = {
   message: string;
   name?: string;
   email?: string;
+  keep_in_touch?: boolean;
   page: string;
   lang: string;
   theme: string;
@@ -92,7 +95,7 @@ export const buildPayload = (input: FeedbackInput, ctx: FeedbackContext): Feedba
   return {
     message: input.message.trim(),
     ...(name ? { name } : {}),
-    ...(email ? { email } : {}),
+    ...(email ? { email, keep_in_touch: input.keepInTouch } : {}),
     page: ctx.page,
     lang: ctx.lang,
     theme: ctx.theme,

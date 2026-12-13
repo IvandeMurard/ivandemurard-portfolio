@@ -104,6 +104,12 @@ const Privacy = () => (
         how long the form was open before sending, whether you typed or moved the pointer in it, the referring site's
         domain, and the site version. Formspree keeps submissions under its own rules.
       </P>
+      <P>
+        Ivan receives each message by email and deletes it, from Formspree and from his inbox, within 30 days. Your
+        email is used to reply to your message. If you also tick the box to stay in touch, Ivan keeps your name and
+        email in his contacts until you ask him to remove them, by writing to hello@ivandemurard.com. The form keeps
+        a count of messages sent in this tab's session storage, so a session can send three at most.
+      </P>
 
       <H2 id="booking">Booking a call</H2>
       <P>
@@ -142,7 +148,9 @@ const Privacy = () => (
         legitimate interest: offering a guide to this portfolio, understanding how the site and Rose are used, and
         seeing where Rose fails. The limits described on this page keep that interest in balance with yours: masking,
         no IP address, a random tab session number, and deletion after 90 days. The reasoning is written up in the
-        site's public repository, in docs/privacy-legitimate-interest.md.
+        site's public repository, in docs/privacy-legitimate-interest.md. Reading and answering feedback rests on the
+        same interest. Keeping your email in Ivan's contacts rests on your consent, given with the box in the form,
+        and you can withdraw it at any time.
       </P>
 
       <H2 id="rights">Your rights</H2>

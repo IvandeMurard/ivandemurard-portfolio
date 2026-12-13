@@ -30,7 +30,7 @@ const ctx = (over: Partial<FeedbackContext> = {}): FeedbackContext => ({
   interacted: true,
   ...over,
 });
-const input = { message: " Nice work ", name: "", email: "", humanCheck: "" };
+const input = { message: " Nice work ", name: "", email: "", keepInTouch: false, humanCheck: "" };
 
 describe("feedback: where a message goes", () => {
   it("sends for real only from ivandemurard.com and www.ivandemurard.com", () => {
@@ -96,10 +96,13 @@ describe("feedback: what travels with a message", () => {
     expect(JSON.stringify(p)).not.toContain("feed/update");
   });
 
-  it("adds name and email only when given", () => {
+  it("adds name and email only when given, and the keep-in-touch consent only with an email", () => {
     const p = buildPayload({ ...input, name: " Ada ", email: " ada@example.org " }, ctx());
     expect(p.name).toBe("Ada");
     expect(p.email).toBe("ada@example.org");
+    expect(p.keep_in_touch).toBe(false);
+    expect(buildPayload({ ...input, email: "ada@example.org", keepInTouch: true }, ctx()).keep_in_touch).toBe(true);
+    expect(buildPayload({ ...input, keepInTouch: true }, ctx())).not.toHaveProperty("keep_in_touch");
   });
 
   it("keeps only the referrer's host", () => {
@@ -160,6 +163,21 @@ describe("feedback: the footer dialog", () => {
     open();
     expect(screen.getByLabelText("Email (optional)")).not.toBeRequired();
     expect(screen.getByText("Leave your email if you'd like a reply")).toBeInTheDocument();
+  });
+
+  it("asks for the keep-in-touch consent separately: unticked, usable only once an email is typed", async () => {
+    open();
+    const consent = screen.getByRole("checkbox", { name: /keep my email in his contacts/ });
+    expect(consent).not.toBeChecked();
+    expect(consent).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Email (optional)"), { target: { value: "ada@example.org" } });
+    expect(consent).toBeEnabled();
+    fireEvent.click(consent);
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hello" } });
+    now += 5000;
+    await send();
+    const payload = vi.mocked(console.info).mock.calls.at(-1)?.[1] as Record<string, unknown>;
+    expect(payload).toMatchObject({ email: "ada@example.org", keep_in_touch: true });
   });
 
   it("refuses a send under 2 s, then simulates it off production and logs the payload", async () => {

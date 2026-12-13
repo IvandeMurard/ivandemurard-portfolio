@@ -41,6 +41,7 @@ const FeedbackForm = ({ onDone }: { onDone: () => void }) => {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [emailInvalid, setEmailInvalid] = useState(false);
+  const [hasEmail, setHasEmail] = useState(false);
 
   useEffect(() => {
     shownAt.current = Date.now();
@@ -58,6 +59,7 @@ const FeedbackForm = ({ onDone }: { onDone: () => void }) => {
       message: String(fd.get("message") ?? ""),
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
+      keepInTouch: fd.get("keep_in_touch") === "yes",
       humanCheck: String(fd.get("_human_check") ?? ""),
     };
     const timeToSubmitMs = Date.now() - shownAt.current;
@@ -138,8 +140,19 @@ const FeedbackForm = ({ onDone }: { onDone: () => void }) => {
           autoComplete="email"
           aria-describedby="feedback-email-hint"
           aria-invalid={emailInvalid || undefined}
+          onChange={(e) => setHasEmail(e.currentTarget.value.trim() !== "")}
           className={fieldClass}
         />
+        <label className={`mt-3 flex items-start gap-3 font-body text-meta text-on-surface ${hasEmail ? "" : "opacity-60"}`}>
+          <input
+            type="checkbox"
+            name="keep_in_touch"
+            value="yes"
+            disabled={!hasEmail}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+          />
+          <span>Ivan may keep my email in his contacts to stay in touch (optional)</span>
+        </label>
       </div>
       {/* Hidden from people and assistive tech; a bot that fills every field fills this one too. */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>

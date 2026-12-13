@@ -16,12 +16,15 @@ obligation to answer them (article 6(1)(c)).
 | Interaction records (`rose_events`) | Kind of event, page address and section, the question text with contact details masked by pattern, whether a suggestion was used, a random tab session number. No IP address, no device details | Lovable Cloud database (Frankfurt, as stated by Lovable) | Deleted after 90 days by a nightly job |
 | Link-click records (`link_clicks`) | Link label and address, kind of link, page, the referring site as the browser reports it, a separate random tab session number | Same database | Deleted after 90 days by a nightly job (migration 0015) |
 | Listen caps (`rose_listen_usage`) | Tab session number, number of characters read, whether the audio came from the cache | Same database | Deleted after 7 days |
+| Feedback form | The message; the name and email if given; the page, language, theme and browser user agent; automation signals (`navigator.webdriver`, time before sending, whether the visitor typed or moved the pointer, the referring site's domain, a classification derived from these); the site version | Formspree, then an email copy in Ivan's inbox. A send counter in the tab's session storage | Deleted by Ivan, by hand, from Formspree and the inbox within 30 days |
 
 ## 2. Purpose test: is the interest legitimate?
 
 - Offering visitors a guide that answers questions about the portfolio, with the page they are reading as context.
 - Understanding how the site and Rose are used: which topics come up, which answers fail, which links are followed.
 - Keeping costs and abuse under control (event and Listen caps).
+- Receiving feedback on the portfolio, answering it, and telling a person's message from automated spam (feedback
+  form).
 
 These are ordinary interests of a site owner, stated to visitors, and they serve visitors too: answers that fail
 can only be fixed if they are seen.
@@ -34,6 +37,9 @@ can only be fixed if they are seen.
 - A tab session number is the least identifying way to group the events of one visit. It is random, lives in the
   tab's session storage, and is not linked to a name, an account, an IP address or a device fingerprint.
 - 90 days covers several releases of Rose, long enough to compare answers before and after a change.
+- Feedback form: the message is the feedback itself; the name and email are optional and only serve a reply; the
+  automation signals carry no content and let Ivan set spam aside without a tracker or a CAPTCHA. 30 days is enough
+  to read and answer a message.
 
 Less intrusive options considered: aggregated counters only (rejected: they cannot show failed answers); asking for
 consent before any record (rejected for now: most visitors would not answer, and the records would no longer show how
@@ -47,7 +53,8 @@ In favour of the visitor:
 - Using Rose is optional. Reading the site sends no question and no answer.
 - Records carry no name, no IP address and no device details, and are read only by Ivan through a signed-in view.
 - No advertising, no profiling, no sale or sharing beyond the providers named on /privacy.
-- Short retention, enforced by scheduled jobs in the database.
+- Short retention, enforced by scheduled jobs in the database. Feedback is the exception: its 30 days rest on Ivan
+  deleting messages by hand, because the current Formspree plan offers no automatic deletion.
 
 Risks that remain:
 - A visitor can type personal details that the pattern masking misses, such as a name. Mitigation: the privacy page
@@ -58,9 +65,17 @@ Risks that remain:
   only with a Rose or Listen request. Creating it on first use would be stricter (open item).
 
 Conclusion: the interest is legitimate, the processing is limited to what it needs, and the safeguards keep the impact
-on visitors low. Legitimate interest is retained for the four processings above.
+on visitors low. Legitimate interest is retained for the five processings above.
 
-## 5. Objection and other rights
+## 5. Processing on another basis
+
+Keeping a visitor's name and email in Ivan's contacts, to stay in touch after answering, rests on consent
+(article 6(1)(a)): a separate box in the feedback form, unticked by default, sent as `keep_in_touch`. Without it the
+email serves only the reply and is deleted with the message. Consent is withdrawn by writing to
+hello@ivandemurard.com; the contact is then removed. Open item: the transfer mechanism Formspree relies on for data
+processed outside the EU is not yet checked against its own terms.
+
+## 6. Objection and other rights
 
 A visitor can object, or ask for access or deletion, by writing to hello@ivandemurard.com. Records carry no name, so
 Ivan finds them from what the visitor gives (the question asked and roughly when) and deletes the matching rows. The
