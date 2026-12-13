@@ -91,6 +91,11 @@ const Privacy = () => (
         topics they ask about and where her answers fail. They are deleted automatically after 90 days. Closing,
         reloading or clearing the chat does not delete records already saved.
       </P>
+      <P>
+        The site also records clicks on its project, contact, social and navigation links: the link, the page it was on,
+        the address of the site that brought you here as your browser reports it, and a tab session number that is
+        separate from Rose's one. These link-click records are deleted automatically after 90 days too.
+      </P>
 
       <H2 id="booking">Booking a call</H2>
       <P>
@@ -101,6 +106,33 @@ const Privacy = () => (
       <P>
         Opening the link is not a booking. A meeting exists only once you schedule it on Cal.com, where you choose
         what to share. This site does not receive confirmations from Cal.com.
+      </P>
+
+      <H2 id="embeds">Embedded content</H2>
+      <P>
+        The Sonor page shows a walkthrough video hosted by Loom. It loads only when you press play, and Loom may then
+        set its own cookies under its own terms. The 2020 prototype on the same page is an embedded Figma file, which
+        loads from Figma when it comes into view. Fonts and icons are served by this site itself.
+      </P>
+
+      <H2 id="providers">Who handles the data</H2>
+      <P>
+        Ivan de Murard runs this site and decides how its records are used. The site, its functions and its records
+        are hosted by Lovable (Lovable Cloud). Rose's answers are written by Google's Gemini model, reached either
+        directly or through Lovable's AI gateway. Listen uses ElevenLabs, and booking uses Cal.com, as described above.
+      </P>
+      <P>
+        Interaction and link-click records are kept on the basis of Ivan's legitimate interest in understanding how the
+        site and Rose are used and where Rose fails, with the limits described on this page: masking, no IP address,
+        a random tab session number, and deletion after 90 days.
+      </P>
+
+      <H2 id="rights">Your rights</H2>
+      <P>
+        You can ask to access, correct or delete records about you, or object to their use, by writing to
+        ivandemurard@gmail.com. Records carry no name and only a random tab session number, so to find yours Ivan
+        needs details such as the question you asked and roughly when. You can also complain to the CNIL, the French
+        data protection authority, at cnil.fr.
       </P>
     </div>
   </SiteLayout>
