@@ -7,7 +7,7 @@ import { getRoseSystemPrompt, shouldShowRoseBookingLine } from "../supabase/func
 import { ROSE_BOOKING_LINE_PART, withRoseBookingLine } from "../supabase/functions/_shared/rose-booking-line.ts";
 import { retryIfEmpty, type RoseRetryInfo } from "../supabase/functions/_shared/rose-empty-retry.ts";
 import { GATEWAY_MODEL, GOOGLE_BASE_URL, GOOGLE_MODEL, ROSE_MAX_RETRIES, withToolCallIndex } from "../supabase/functions/_shared/rose-provider.ts";
-import { createRoseTools, roseHistoryQuestions } from "../supabase/functions/_shared/rose-tools.ts";
+import { createRoseTools, roseHistoryPages, roseHistoryQuestions } from "../supabase/functions/_shared/rose-tools.ts";
 import { getRoseCuratedAnswer } from "../supabase/functions/_shared/rose-curated-answers.ts";
 import { roseHistoryLayer } from "../supabase/functions/_shared/rose-self-context.ts";
 import { roseRegister, shouldSuppressRoseFollowups } from "../supabase/functions/_shared/rose-tool-contract.ts";
@@ -202,12 +202,13 @@ async function run(journey: Job) {
   const messages: UIMessage[] = [];
   const meta = { case: journey.baseId, sample: journey.sample, risk: journey.risk, provider: providerName, model: modelId };
   for (const [index, turn] of journey.turns.entries()) {
-    messages.push({ id: `${journey.id}-${index}-u`, role: "user", parts: [{ type: "text", text: turn.question }] });
+    messages.push({ id: `${journey.id}-${index}-u`, role: "user", parts: [{ type: "text", text: turn.question }], metadata: { rose_page: turn.path } });
     // The same 20-message window as rose-chat; the last message is the question itself.
     const previousQuestions = roseHistoryQuestions(messages);
+    const previousPages = roseHistoryPages(messages);
     try {
       const page = { path: turn.path, ...(turn.chapter ? { section_id: "scene-c", section_heading: "Start with the work." } : {}), ...(turn.sectionId ? { section_id: turn.sectionId, section_heading: turn.sectionHeading } : {}) };
-      let system = await getRoseSystemPrompt({ page, suggested: turn.suggested, question: turn.question, previousQuestions });
+      let system = await getRoseSystemPrompt({ page, suggested: turn.suggested, question: turn.question, previousQuestions, previousPages });
       if (turn.unavailable) system = system.replace(/--- BEGIN ROSE FACTUAL REFERENCE[\s\S]*?--- END ROSE FACTUAL REFERENCE ---/, "") + "\n" + roseHistoryLayer(true, null);
       const id = journey.id + "-" + (index + 1);
       // Only capture the raw system prompt in an isolated, opt-in QA workspace.

@@ -11,7 +11,7 @@ import {
 import { z } from "npm:zod@^3.25.76";
 import { createGoogleAiProvider, createLovableAiGatewayProvider } from "../_shared/ai-gateway.ts";
 import { chooseRoseProvider, isQuotaRefusal, ROSE_MAX_RETRIES, ROSE_UNAVAILABLE, roseStreamErrorText } from "../_shared/rose-provider.ts";
-import { createRoseTools, roseHistoryQuestions } from "../_shared/rose-tools.ts";
+import { createRoseTools, roseHistoryPages, roseHistoryQuestions } from "../_shared/rose-tools.ts";
 import { getRoseSystemPrompt, shouldShowRoseBookingLine } from "../_shared/rose-context.ts";
 import { withRoseBookingLine } from "../_shared/rose-booking-line.ts";
 import { withRoseRegister } from "../_shared/rose-register.ts";
@@ -146,8 +146,9 @@ Deno.serve(async (req) => {
         role: z.enum(["user", "assistant"]),
         // Only the signature fields are read; anything else in metadata is discarded.
         metadata: z.preprocess(
-          (v) => (v && typeof v === "object" ? { rose_sig: (v as Record<string, unknown>).rose_sig, rose_issued_at: (v as Record<string, unknown>).rose_issued_at } : undefined),
-          z.object({ rose_sig: z.string().max(200).optional(), rose_issued_at: z.number().optional() }).optional(),
+          (v) => (v && typeof v === "object" ? { rose_sig: (v as Record<string, unknown>).rose_sig, rose_issued_at: (v as Record<string, unknown>).rose_issued_at, rose_page: (v as Record<string, unknown>).rose_page } : undefined),
+          // rose_page: the page a visitor turn was asked on (docs/rose-context-graph.md). A path only, re-checked before use.
+          z.object({ rose_sig: z.string().max(200).optional(), rose_issued_at: z.number().optional(), rose_page: z.string().max(200).optional().catch(undefined) }).optional(),
         ),
         // Earlier assistant turns also carry tool and step parts (suggest_followups,
         // propose_booking, step-start). Drop them and keep only text, so tool output
@@ -211,7 +212,9 @@ Deno.serve(async (req) => {
     const curatedAnswer = getRoseCuratedAnswer({ question, pagePath: body?.page?.path });
     if (curatedAnswer) return curatedRoseResponse(curatedAnswer, sign);
     const previousQuestions = roseHistoryQuestions(safeMessages);
-    const baseSystem = await getRoseSystemPrompt({ page: body?.page, suggested: body?.suggested, question, previousQuestions });
+    // Read from the kept turns, before their metadata is dropped below.
+    const previousPages = roseHistoryPages(kept);
+    const baseSystem = await getRoseSystemPrompt({ page: body?.page, suggested: body?.suggested, question, previousQuestions, previousPages });
     // History is held only in the visitor's browser, so earlier assistant turns are unverified.
     const system = `${baseSystem}\n\n${UNVERIFIED_HISTORY_RULE}`;
     const followupContext = { question, pagePath: body?.page?.path };

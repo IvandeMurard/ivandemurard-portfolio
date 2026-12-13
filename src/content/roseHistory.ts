@@ -144,6 +144,7 @@ export const ROSE_HISTORY: RoseHistoryEntry[] = [
 export const ROSE_CAPABILITIES = [
   "Answer questions about the projects, Field Notes, CV and architecture published on the site.",
   "Use the page address, title and section heading the visitor is on to ground an answer.",
+  "Relate the page in view to other pages with Ivan's hand-written map of relations (/rose#ch-06): only the relations that touch that page, each quoted with Ivan's reason and its status, first those that join it to a page where the visitor asked earlier in the same conversation. Each question carries the page it was asked on; Rose does not receive pages read without a question.",
   "Load a Field Note on demand when the visitor is reading it or names it.",
   "Link to the relevant pages of the site and suggest follow-up questions.",
   "Show a booking card that opens Ivan's calendar, without sending the conversation.",

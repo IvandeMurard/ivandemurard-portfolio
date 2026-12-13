@@ -18,6 +18,18 @@ export const roseHistoryQuestions = (messages: RoseMessage[]): string[] =>
     .filter((message) => message.role === "user")
     .map((message) => message.parts.filter((part) => part.type === "text").map((part) => part.text ?? "").join(" "));
 
+/**
+ * The page each earlier visitor turn was asked on, aligned with roseHistoryQuestions: the browser stores it in the
+ * message metadata (rose_page). Turns without one give "".
+ */
+export const roseHistoryPages = (messages: Array<RoseMessage & { metadata?: unknown }>): string[] =>
+  messages.slice(-ROSE_HISTORY_WINDOW, -1)
+    .filter((message) => message.role === "user")
+    .map((message) => {
+      const page = (message.metadata as { rose_page?: unknown } | undefined)?.rose_page;
+      return typeof page === "string" ? page.slice(0, 200) : "";
+    });
+
 // deno-lint-ignore no-explicit-any
 export type RoseToolKit = { tool: (definition: any) => any; z: any };
 

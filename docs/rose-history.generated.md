@@ -1,4 +1,4 @@
-<!-- Generated. Private review artifact, excluded from public content. v1 sha256:c9d1cb257512d7fa8a80e6f56d054b20f4d0c92a47a680734d688072fe5ca0f5 -->
+<!-- Generated. Private review artifact, excluded from public content. v1 sha256:144967b3a5bb190e351739a486de313687e9d59a51a2f0b924b449e6fe67f99d -->
 
 Rose historical reference, v1. Repository evidence, not verified deployment parity. No measured visitor-value claim is established. Source paths and commit IDs are provenance, not public reading URLs. Do not invent a public Rose history page or link to the private reference.
 
@@ -7,6 +7,7 @@ Rose is the conversational guide embedded in Ivan de Murard's portfolio. She hel
 Current repository capabilities:
 - Answer questions about the projects, Field Notes, CV and architecture published on the site.
 - Use the page address, title and section heading the visitor is on to ground an answer.
+- Relate the page in view to other pages with Ivan's hand-written map of relations (/rose#ch-06): only the relations that touch that page, each quoted with Ivan's reason and its status, first those that join it to a page where the visitor asked earlier in the same conversation. Each question carries the page it was asked on; Rose does not receive pages read without a question.
 - Load a Field Note on demand when the visitor is reading it or names it.
 - Link to the relevant pages of the site and suggest follow-up questions.
 - Show a booking card that opens Ivan's calendar, without sending the conversation.
