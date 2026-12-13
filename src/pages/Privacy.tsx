@@ -127,7 +127,7 @@ const Privacy = () => (
       <P>
         Ivan de Murard runs this site and decides how its records are used. The site, its functions and its records
         are hosted by Lovable (Lovable Cloud), which states that the database is in Frankfurt, Germany. Listen uses
-        ElevenLabs, and booking uses Cal.com, as described above.
+        ElevenLabs, booking uses Cal.com, and the feedback form uses Formspree, as described above.
       </P>
       <P>
         Rose's answers are written by Google's Gemini model, through Google's paid API. On that service Google does
