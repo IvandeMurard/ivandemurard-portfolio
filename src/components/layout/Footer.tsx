@@ -43,19 +43,19 @@ const LINK = "text-primary/90 hover:text-secondary transition-colors rounded-sm 
 const SMALL_LINK = "underline decoration-outline-variant/60 underline-offset-4 hover:text-primary hover:decoration-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary";
 
 /**
- * The end of every page, on light stone under the navy Contact panel (Ivan, 14 Dec 2026: the two read apart, by shape
- * and by colour). It sits on the site's grid, the one of the logo. Three levels, in this order: the sign-off under the
+ * The end of every page, on light stone by day and a warm deep black at night (--footer-ground), under the navy Contact
+ * panel (Ivan, 14 Dec 2026: the two read apart, by shape and by colour). It sits on the site's grid, the one of the logo. Three levels, in this order: the sign-off under the
  * compass rose (the Rose dock's mark), the map of the site, then the small print.
  * standalone: no Contact block above (/privacy, /contact, a missing page). The footer then draws its own passage into
- * the stone and carries the "Send feedback" link, which otherwise sits in the Contact block.
+ * its ground and carries the "Send feedback" link, which otherwise sits in the Contact block.
  * The bottom padding keeps the last line clear of the collapsed Rose dock (--rose-dock-reserve, set by RoseDock).
  */
 export const Footer = ({ standalone = false }: { standalone?: boolean }) => {
   const track = useTrackClick();
   return (
     <>
-      {standalone && <Blend from="surface" to="surface-stone" height={80} />}
-      <footer className="bg-surface-stone w-full pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
+      {standalone && <Blend from="surface" to="footer-ground" height={80} />}
+      <footer className="footer-ground w-full pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
         <div className="mx-auto max-w-screen-2xl px-6 md:px-10">
           <div className="pt-6 md:pt-8">
             {/* 1. The sign-off */}

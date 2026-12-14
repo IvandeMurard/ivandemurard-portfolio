@@ -1,7 +1,7 @@
 import { expect, test } from "./helpers";
 
-// How every page ends (Ivan, 14 Dec 2026): the Contact block, a navy panel, then the footer on light stone. /contact,
-// /privacy and a missing page end on the footer alone, which then carries "Send feedback". The homepage keeps the full
+// How every page ends (Ivan, 14 Dec 2026): the Contact block, a navy panel, then the footer on light stone (a warm deep
+// black at night). /contact, /privacy and a missing page end on the footer alone, which then carries "Send feedback". The homepage keeps the full
 // Contact block. The panel's text and the footer's sit on the site's grid, the one of the logo.
 
 const WITH_CONTACT = [
@@ -28,10 +28,10 @@ for (const path of WITH_CONTACT) {
         before: !!(c.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING),
         between: between.map((e) => e.textContent!.trim().slice(0, 40)),
         panel: c.classList.contains("case-opening-home"),
-        footerLight: f.classList.contains("bg-surface-stone"),
+        footerGround: f.classList.contains("footer-ground"),
       };
     });
-    expect(order).toEqual({ before: true, between: [], panel: true, footerLight: true });
+    expect(order).toEqual({ before: true, between: [], panel: true, footerGround: true });
     await expect(page.getByRole("button", { name: "Send feedback" })).toHaveCount(1);
     await expect(contact.getByRole("button", { name: "Send feedback" })).toHaveCount(1);
   });

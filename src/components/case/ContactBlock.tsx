@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * a phone): the panel reaches 24 px (16 px) past it on each side. Copy lives in src/content/site.ts.
  * - variant "full": the homepage's "04 · Contact".
  * - variant "light" (default): the same words and actions, smaller and in less height.
- * blendFrom: the ground the panel sits on, the page's last one; a short passage then leads to the footer's stone.
+ * blendFrom: the ground the panel sits on, the page's last one; a short passage then leads to the footer's ground.
  * blendHeight: that passage's height.
  * feedback: the question the "Send feedback" dialog asks on this page.
  */
@@ -73,7 +73,7 @@ export const ContactBlock = ({
     </section>
     </div>
     </div>
-    {blendFrom !== "surface-stone" && <Blend from={blendFrom} to="surface-stone" height={blendHeight ?? 64} />}
+    <Blend from={blendFrom} to="footer-ground" height={blendHeight ?? 64} />
     </>
   );
 };

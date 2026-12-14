@@ -139,7 +139,7 @@ describe("The rooms of the homepage", () => {
     expect(container.querySelector("#work")!.className).toContain("bg-surface-stone");
     expect(container.querySelector("[data-field-notes]")!.className).toContain("bg-surface-peach");
     const blends = [...container.querySelectorAll("[data-blend]")].map((b) => b.getAttribute("data-blend"));
-    expect(blends).toEqual(["surface>surface-stone", "surface-stone>surface", "surface>surface-peach", "surface-peach>surface-stone"]);
+    expect(blends).toEqual(["surface>surface-stone", "surface-stone>surface", "surface>surface-peach", "surface-peach>footer-ground"]);
   });
 
   it("keeps the hero kicker as it was, without a clock in it", () => {

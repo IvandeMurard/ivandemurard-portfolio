@@ -53,6 +53,7 @@
 
     /* Homepage rooms (v2): warm neutrals only. Stone and peach tint the Flagship and Field Notes grounds. */
     --surface-stone: 35 33% 93%;              /* #f3eee7 */
+    --footer-ground: var(--surface-stone);    /* the footer: light stone by day, under the navy Contact panel */
     --surface-peach: 31 74% 94%;              /* #fbf0e4 */
     /* Headings (h1-h3 and display-serif titles): the navy of --primary by day, a warm cream at dusk. Links, buttons and
        every interactive mark keep --primary, so blue still says "clickable" at dusk. Explicit values, not var(--primary):
@@ -232,6 +233,7 @@
     --surface-container-highest: 32 12% 20%;
     --surface-variant: 32 12% 20%;
     --surface-stone: 32 13% 14%;              /* the dusk surface-container, #28241f */
+    --footer-ground: 30 10% 4%;               /* #0b0a09, a warm deep black: at night the page ends on a floor (Ivan, 14 Dec 2026) */
     --surface-peach: 28 25% 13%;              /* a warmer taupe, #2a2119 */
     --heading: 39 39% 93%;                    /* warm cream, #f4efe6 */
     --primary: 217 71% 82%;                   /* invert: blue becomes the light source */
@@ -646,6 +648,7 @@
      the page starts and ends on it. Its button keeps the panel's ink on a light fill. The light of
      the hour in Paris (HeroGlow) stays inside it, screened onto the navy (pages/Index.tsx), and the panel's own grain
      replaces the hero's. */
+  .footer-ground { background-color: hsl(var(--footer-ground)); }
   .case-opening-home { --case-deep: var(--case-deep-home); }
   .case-opening-home { --on-primary: var(--case-deep); }
   .case-opening-home .hero-grain { display: none; }
