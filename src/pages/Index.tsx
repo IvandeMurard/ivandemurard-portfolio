@@ -140,11 +140,13 @@ const Index = () => {
         jsonLd={[personJsonLd, { "@context": "https://schema.org", "@type": "WebSite", name: "Ivan de Murard", url: SITE.url, inLanguage: "en" }]}
       />
 
-      {/* Hero: the case studies' opening panel, in navy (index.css, .case-opening-home), still lit by the hour in Paris */}
-      <div className="relative bg-surface px-3 pt-[92px] pb-10 md:px-4 md:pt-[104px] md:pb-12" data-hero>
+      {/* Hero: the case studies' opening panel, in navy (index.css, .case-opening-home), still lit by the hour in Paris.
+          The panel reaches 24 px (16 px on a phone) past the site's grid, so its text lines up with the logo and the
+          sections below. */}
+      <div className="relative bg-surface px-2 pt-[92px] pb-10 md:px-4 md:pt-[104px] md:pb-12" data-hero>
       <div className="case-opening case-opening-home mx-auto max-w-screen-2xl rounded-[1.5rem] md:rounded-[2rem]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"><HeroGlow /></div>
-      <Reveal as="header" className="relative pt-12 md:pt-16 pb-12 md:pb-16 px-6 md:px-10 lg:px-14">
+      <Reveal as="header" className="relative pt-12 md:pt-16 pb-12 md:pb-16 px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px] gap-12 lg:gap-16 lg:items-start">
           <div className="max-w-[760px]" data-reveal-child>
             <p className={`${kicker} text-secondary mb-5`}>AI Deployment, Product & Customer Success · Paris</p>
@@ -267,8 +269,8 @@ const Index = () => {
         </Reveal>
       </section>
 
-      {/* A short passage: Field Notes and Contact read as consecutive (about 220 px from the last card to "04 · Contact"). */}
-      <ContactBlock number="04" variant="full" blendFrom="surface-peach" blendHeight={120} />
+      {/* The Contact panel sits on the Field Notes' peach: no passage into the navy, so no grey band between them. */}
+      <ContactBlock number="04" variant="full" blendFrom="surface-peach" />
     </SiteLayout>
   );
 };

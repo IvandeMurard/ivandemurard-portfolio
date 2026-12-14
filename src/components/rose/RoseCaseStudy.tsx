@@ -681,15 +681,7 @@ const FaqBody = () => (
 
 /* §6.9 Close: the shared Contact block (src/components/case/ContactBlock.tsx), straight after the chapters. The Ask Rose
    block that stood before it was removed (Ivan, 12 Dec 2026): the dock is on every screen already. */
-const RoseClose = () => (
-  <>
-    {/* The gradient fades from the page into the section-inverse colour, which this band supplies underneath. */}
-    <div aria-hidden="true" className="section-inverse relative h-16 md:h-20">
-      <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, hsl(var(--case-tint)), hsl(var(--case-tint) / 0))" }} />
-    </div>
-    <ContactBlock blendFrom={null} feedback="rose" />
-  </>
-);
+const RoseClose = () => <ContactBlock blendFrom="case-tint" feedback="rose" />;
 
 /** Chapter bodies never depend on scroll state, so they are memoised against the active-chapter updates. */
 const Chapters = memo(({ reduced }: { reduced: boolean }) => (

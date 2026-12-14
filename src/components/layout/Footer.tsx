@@ -43,20 +43,21 @@ const LINK = "text-primary/90 hover:text-secondary transition-colors rounded-sm 
 const SMALL_LINK = "underline decoration-outline-variant/60 underline-offset-4 hover:text-primary hover:decoration-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary";
 
 /**
- * The end of every page, in the navy of the Contact block it follows (one closing room). Three levels, in this order:
- * the sign-off under the compass rose (the Rose dock's mark), the map of the site, then the small print.
+ * The end of every page, on light stone under the navy Contact panel (Ivan, 14 Dec 2026: the two read apart, by shape
+ * and by colour). It sits on the site's grid, the one of the logo. Three levels, in this order: the sign-off under the
+ * compass rose (the Rose dock's mark), the map of the site, then the small print.
  * standalone: no Contact block above (/privacy, /contact, a missing page). The footer then draws its own passage into
- * the navy and carries the "Send feedback" link, which otherwise sits in the Contact block.
+ * the stone and carries the "Send feedback" link, which otherwise sits in the Contact block.
  * The bottom padding keeps the last line clear of the collapsed Rose dock (--rose-dock-reserve, set by RoseDock).
  */
 export const Footer = ({ standalone = false }: { standalone?: boolean }) => {
   const track = useTrackClick();
   return (
     <>
-      {standalone && <Blend from="surface" to="inverse-ground" height={160} />}
-      <footer className="section-inverse w-full pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
-        <div className="mx-auto max-w-[980px] px-6 md:px-10">
-          <div className={standalone ? "pt-2 md:pt-4" : "border-t border-outline-variant/40 pt-12 md:pt-14"}>
+      {standalone && <Blend from="surface" to="surface-stone" height={80} />}
+      <footer className="bg-surface-stone w-full pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
+        <div className="mx-auto max-w-screen-2xl px-6 md:px-10">
+          <div className="pt-6 md:pt-8">
             {/* 1. The sign-off */}
             <div className="group flex items-center gap-5">
               <CompassRose className="h-14 w-14 shrink-0 text-secondary transition-transform duration-[1200ms] ease-out motion-safe:group-hover:rotate-45 md:h-[72px] md:w-[72px]" />
@@ -69,7 +70,7 @@ export const Footer = ({ standalone = false }: { standalone?: boolean }) => {
             </div>
 
             {/* 2. The map of the site */}
-            <nav aria-label="Footer" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:mt-14">
+            <nav aria-label="Footer" className="mt-12 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:mt-14">
               {COLUMNS.map((col) => (
                 <div key={col.id}>
                   <p id={col.id} className="font-mono text-kicker uppercase tracking-[0.12em] text-secondary">{col.title}</p>
