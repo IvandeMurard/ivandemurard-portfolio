@@ -1,7 +1,7 @@
 import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { CARD_PROMPTS } from "@/content/rosePrompts";
 import { CASE_TLDR } from "@/content/caseTldr";
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 // Source of truth for facts (dates, stack, metrics, status).
 // If you change facts here, also update public/tacet.md and public/llms-full.txt.
 import { TransitionLink as Link } from "@/hooks/useViewTransition";
@@ -526,8 +526,6 @@ const Tacet = () => (
         </div>
       </section>
 
-      <ClosingContact room="tacet" />
-
       <div className="px-6 md:px-12 max-w-screen-2xl mx-auto pb-12 text-right">
         <a
           href="/tacet.md"
@@ -537,6 +535,7 @@ const Tacet = () => (
         </a>
       </div>
     </div>
+    <ContactBlock blendFrom="case-tint-tacet" />
   </SiteLayout>
 );
 

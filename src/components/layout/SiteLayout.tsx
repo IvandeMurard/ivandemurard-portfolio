@@ -19,9 +19,12 @@ interface SiteLayoutProps {
   title?: string;
   sections?: RailSection[];
   showFooter?: boolean;
+  /** false on the pages that end without the Contact block (/privacy, /contact, a missing page): the footer then
+   * draws its own passage into the navy and carries "Send feedback". Every other page ends on ContactBlock. */
+  contact?: boolean;
 }
 
-export const SiteLayout = ({ children, title, sections, showFooter = true, caseTint }: SiteLayoutProps) => {
+export const SiteLayout = ({ children, title, sections, showFooter = true, contact = true, caseTint }: SiteLayoutProps) => {
   const { pathname } = useLocation();
   usePreviewMode();
 
@@ -54,7 +57,7 @@ export const SiteLayout = ({ children, title, sections, showFooter = true, caseT
         {caseTint ? <div className="case-bg" data-case={caseTint}>{children}</div> : children}
       </main>
       {showFooter
-        ? <div style={{ viewTransitionName: "site-footer" }}><Footer /></div>
+        ? <div style={{ viewTransitionName: "site-footer" }}><Footer standalone={!contact} /></div>
         // No footer to carry the reserve for the Rose dock (set in RoseDock): a spacer keeps the last lines clear of it.
         : <div aria-hidden="true" style={{ height: "var(--rose-dock-reserve, 0px)" }} />}
       <RoseDock />

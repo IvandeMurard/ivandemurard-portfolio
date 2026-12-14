@@ -12,7 +12,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <SiteLayout title="Page not found">
+    <SiteLayout title="Page not found" contact={false}>
       <Seo title="Page not found" description="This page does not exist on ivandemurard.com." noIndex />
       <div className="min-h-[80vh] flex items-center justify-center px-6 md:px-12 pt-32 pb-24">
         <div className="text-center max-w-xl">

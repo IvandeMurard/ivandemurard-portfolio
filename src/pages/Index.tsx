@@ -229,7 +229,7 @@ const Index = () => {
 
       {/* 03 · Field Notes, on pale peach */}
       <section className="bg-surface-peach" data-field-notes>
-        <Reveal className="pt-6 pb-20 md:pb-24 px-6 md:px-10 max-w-screen-2xl mx-auto">
+        <Reveal className="pt-6 pb-12 md:pb-12 px-6 md:px-10 max-w-screen-2xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal-child>
             <div>
               <p className={`${kicker} text-secondary mb-6`}>03 · Field Notes</p>
@@ -252,9 +252,8 @@ const Index = () => {
         </Reveal>
       </section>
 
-      <Blend from="surface-peach" to="inverse-ground" />
-
-      <ContactBlock number="04" blendFrom={null} />
+      {/* A short passage: Field Notes and Contact read as consecutive (about 220 px from the last card to "04 · Contact"). */}
+      <ContactBlock number="04" variant="full" blendFrom="surface-peach" blendHeight={120} />
     </SiteLayout>
   );
 };

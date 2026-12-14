@@ -1,4 +1,4 @@
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 import { Download, FileText } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Seo } from "@/components/Seo";
@@ -111,7 +111,7 @@ const Cv = () => (
         </ul>
       </section>
     </div>
-    <ClosingContact room="cv" />
+    <ContactBlock />
     </SiteLayout>
 );
 

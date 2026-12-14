@@ -1,6 +1,6 @@
 import { CaseTldr } from "@/components/case/CaseTldr";
 import { CASE_TLDR } from "@/content/caseTldr";
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 // Source of truth for facts (dates, stack, metrics, status).
 // If you change facts here, also update public/sonor.md and public/llms-full.txt.
 import { SafeImage } from "@/components/SafeImage";
@@ -392,9 +392,6 @@ const Sonor = () => {
           </div>
         </div>
       </section>
-      <Blend from="surface-container-lowest" to="inverse-ground" />
-      <ClosingContact room="sonor" />
-
       <div className="px-6 md:px-12 max-w-screen-2xl mx-auto pb-12 text-right">
         <a
           href="/sonor.md"
@@ -404,6 +401,7 @@ const Sonor = () => {
         </a>
       </div>
     </div>
+    <ContactBlock blendFrom="case-tint-sonor" />
 
     <Dialog open={!!lightbox} onOpenChange={(open) => !open && setLightbox(null)}>
       <DialogContent className="max-w-[95vw] md:max-w-6xl p-2 md:p-4 bg-surface-container border-outline-variant">

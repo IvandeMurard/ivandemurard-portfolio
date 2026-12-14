@@ -134,6 +134,7 @@ const Journal = () => {
       </div>
 
       <ContactBlock
+        blendFrom="surface-container-high"
         after={<>{INDEX_COPY.compare.lead} <a href={SOCIAL_LINKS.email} className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{INDEX_COPY.compare.link}</a>.</>}
       />
     </SiteLayout>

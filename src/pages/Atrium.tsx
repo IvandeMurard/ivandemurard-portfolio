@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionDivider } from "@/components/SectionDivider";
 import { STATUSES } from "@/content/statuses";
 import portraitIvan from "@/assets/portrait-ivan.png";
+import { ContactBlock } from "@/components/case/ContactBlock";
 
 const STEPS = [
   {
@@ -194,6 +195,7 @@ const Atrium = () => (
         </div>
       </Reveal>
     </div>
+    <ContactBlock />
   </SiteLayout>
 );
 

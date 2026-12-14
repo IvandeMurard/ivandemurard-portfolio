@@ -62,7 +62,7 @@ test("feedback by keyboard: Escape returns focus to the link, and the hidden fie
 
 test("feedback: each entry point asks its own question", async ({ page }) => {
   await page.goto("/aetherix");
-  await openFeedback(page, { from: page.locator("#talk"), question: "What would you need to see before trying this in a hotel?" });
+  await openFeedback(page, { from: page.locator("#contact"), question: "What would you need to see before trying this in a hotel?" });
   await page.keyboard.press("Escape");
   await page.goto("/rose");
   await openFeedback(page, { from: page.locator("#contact"), question: "Did Rose's answers help you understand the work? What was missing?" });

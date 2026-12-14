@@ -43,6 +43,7 @@ import { firstSentence } from "@/content/readingTime";
 import { ListenRow } from "@/components/listen/ListenRow";
 import { listenSummaryFor } from "@/content/listenSummaries";
 import type { Signal } from "@/content/recoLine";
+import { ContactBlock } from "@/components/case/ContactBlock";
 
 const VERDICT_SIGNAL: Record<string, Signal> = { PASS: "go", WARN: "warn", FAIL: "stop", ERROR: "dark" };
 
@@ -471,7 +472,7 @@ const JournalEntry = () => {
 
   if (!entry) {
     return (
-      <SiteLayout title="Field Notes">
+      <SiteLayout title="Field Notes" contact={false}>
         <div className="pt-40 px-6 md:px-12 max-w-3xl mx-auto min-h-[60vh]">
           <span className="font-label uppercase tracking-[0.3em] text-[12px] text-secondary mb-8 block">
             Field Notes
@@ -651,6 +652,7 @@ const JournalEntry = () => {
           </article>
         </div>
       </div>
+      <ContactBlock />
     </SiteLayout>
   );
 };

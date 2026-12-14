@@ -1,4 +1,4 @@
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 // Source of truth for facts (statuses, boundaries, links).
 // If you change facts here, also update public/architecture.md.
 import { useRef, type ReactNode } from "react";
@@ -532,7 +532,7 @@ const Architecture = () => {
           </div>
         </div>
       </div>
-      <ClosingContact room="architecture" />
+      <ContactBlock />
     </SiteLayout>
   );
 };

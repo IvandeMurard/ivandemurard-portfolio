@@ -179,7 +179,7 @@ describe("The index", () => {
 
   it("has one strong contrast: the lead's proof panel is the only navy panel before the contact block", () => {
     const { container } = index();
-    const navy = [...container.querySelectorAll(".section-inverse")].filter((e) => e.id !== "contact");
+    const navy = [...container.querySelectorAll(".section-inverse")].filter((e) => e.id !== "contact" && e.tagName !== "FOOTER");
     expect(navy).toHaveLength(1);
   });
 });

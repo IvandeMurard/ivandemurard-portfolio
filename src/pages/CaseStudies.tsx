@@ -149,7 +149,7 @@ const CaseStudies = () => {
         </section>
         <div aria-hidden="true" className="h-24 md:h-32" />
       </div>
-      <ContactBlock />
+      <ContactBlock blendFrom="surface-container-high" />
     </SiteLayout>
   );
 };
