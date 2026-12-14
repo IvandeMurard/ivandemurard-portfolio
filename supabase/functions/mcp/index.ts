@@ -2729,7 +2729,7 @@ var list_journal_default = defineTool4({
       return {
         slug: e.slug,
         title: e.title,
-        subtitle: e.subtitle ?? null,
+        subtitle: ("subtitle" in e ? e.subtitle : null) ?? null,
         date: e.date,
         category: e.category,
         excerpt: e.excerpt,
