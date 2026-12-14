@@ -123,6 +123,8 @@ export const PROVEN = {
 
 export const TECH_LABEL = "For the technical reader: stack, evaluation contract, observability, multi-tenant security";
 
+// The close of the Markdown mirror (public/aetherix.md, "## 07 · Talk"), for agents. The page itself ends on the shared
+// Contact block (src/components/case/ContactBlock.tsx); the pilot offer stays on the page in the FAQ.
 export const CLOSE = {
   kicker: "07 · Talk",
   heading: "About a pilot, or a role",

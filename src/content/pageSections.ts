@@ -20,7 +20,7 @@ export const AETHERIX_SECTIONS: PageSection[] = [
   { id: "the-numbers", label: "The numbers", heading: "The numbers", within: "where-it-stands" },
   { id: "decision-ledger", label: "The Decision Ledger", heading: "Connecting recommendations to outcomes" },
   { id: "how-its-built", label: "How it's built", heading: "Specified, reviewed and tested before anything ships" },
-  { id: "talk", label: "Talk", heading: "About a pilot, or a role" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const TACET_SECTIONS: PageSection[] = [
@@ -47,7 +47,8 @@ export const LORE_SECTIONS: PageSection[] = [
   { id: "evaluation", label: "Evaluation", heading: "How we know it holds." },
   { id: "purpose", label: "What it is for", heading: "What it is for." },
   { id: "honesty", label: "Where it stands", heading: "Where it stands." },
-  { id: "contact", label: "Stack & links", heading: "Stack and links." },
+  { id: "stack", label: "Stack & links", heading: "Stack and links." },
+  { id: "contact", label: "Contact" },
 ];
 
 export const ANIMA_SECTIONS: PageSection[] = [

@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { RoseCue } from "@/components/rose/RoseKinetic";
-import { CLOSING_ROOMS, ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 import { computeAccessibleName } from "dom-accessibility-api";
 import { ExternalMark } from "@/components/ui/ExternalMark";
 import Footer from "@/components/layout/Footer";
@@ -83,7 +83,7 @@ describe("One sign for leaving the site", () => {
       const src = read(file);
       for (const m of src.matchAll(/<ExternalMark/g)) {
         const el = around(src, m.index ?? 0);
-        const opensNewTab = /_blank|\.external\b|startsWith\("http"\)|const external|external\b|chip\.booking/.test(el) || file.endsWith("ClosingContact.tsx") || file.endsWith("RoseDock.tsx");
+        const opensNewTab = /_blank|\.external\b|startsWith\("http"\)|const external|external\b|chip\.booking/.test(el) || file.endsWith("RoseDock.tsx");
         if (!opensNewTab) wrong.push(`${file}: ${el.slice(0, 90).replace(/\s+/g, " ")}`);
       }
     }
@@ -95,18 +95,15 @@ describe("One sign for leaving the site", () => {
     expect(sources().filter((p) => read(p).includes(ARROW))).toEqual([]);
   });
 
-  it("is on the Compass demo link of the closing contact, and on no internal link", () => {
-    render(<MemoryRouter><ClosingContact room="compass" /></MemoryRouter>);
-    const demo = screen.getByRole("link", { name: "Open the demo, opens in a new tab" });
-    expect(demo.getAttribute("target")).toBe("_blank");
-    expect(demo.textContent).toContain("↗");
-    expect(demo.querySelector(".material-symbols-outlined")).toBeNull();
-    cleanup();
-    render(<MemoryRouter><ClosingContact room="anima" /></MemoryRouter>);
-    for (const link of screen.getAllByRole("link")) {
-      if (link.getAttribute("target") !== "_blank") expect(link.textContent, link.getAttribute("href") ?? "").not.toContain("↗");
+  it("is on the booking link of the Contact block, and on no internal link", () => {
+    for (const variant of ["full", "light"] as const) {
+      render(<MemoryRouter><ContactBlock variant={variant} /></MemoryRouter>);
+      expect(screen.getByRole("link", { name: "Book a call, opens in a new tab" }).textContent).toContain("↗");
+      for (const link of screen.getAllByRole("link")) {
+        if (link.getAttribute("target") !== "_blank") expect(link.textContent, link.getAttribute("href") ?? "").not.toContain("↗");
+      }
+      cleanup();
     }
-    expect(screen.getByRole("link", { name: /The architecture note/ }).textContent).not.toContain("↗");
   });
 });
 
@@ -145,22 +142,17 @@ describe("Every rendered link that opens a new tab", () => {
     }
   };
 
-  it("in each closing contact room", () => {
-    for (const room of Object.keys(CLOSING_ROOMS)) {
-      const { container } = render(<MemoryRouter><ClosingContact room={room as keyof typeof CLOSING_ROOMS} /></MemoryRouter>);
+  it("in the Contact block, full and light", () => {
+    for (const variant of ["full", "light"] as const) {
+      const { container } = render(<MemoryRouter><ContactBlock variant={variant} /></MemoryRouter>);
       check(container);
       cleanup();
     }
   });
 
-  it("in the closing contact, GitHub, LinkedIn and Cal carry the sign", () => {
-    const { container } = render(<MemoryRouter><ClosingContact room="cv" /></MemoryRouter>);
-    for (const name of [/Book a call/, /LinkedIn/]) expect(screen.getByRole("link", { name })).toBeTruthy();
-    expect(container.querySelectorAll('a[target="_blank"]').length).toBe(2);
-    cleanup();
-    const lore = render(<MemoryRouter><ClosingContact room="lore" /></MemoryRouter>);
-    expect(screen.getByRole("link", { name: /GitHub repo/ }).textContent).toContain("↗");
-    lore.unmount();
+  it("in the footer", () => {
+    const { container } = render(<MemoryRouter><Footer /></MemoryRouter>);
+    check(container);
   });
 });
 

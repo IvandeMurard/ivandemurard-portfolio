@@ -171,7 +171,7 @@ describe("Where it sits", () => {
 describe("The Next card", () => {
   it("is on the page before the close, and in the mirror", () => {
     expect(page.indexOf("<Next />")).toBeGreaterThan(0);
-    expect(page.indexOf("<Next />")).toBeLessThan(page.indexOf("<Close />"));
+    expect(page.indexOf("<Next />")).toBeLessThan(page.indexOf("<ContactBlock"));
     for (const t of [NEXT.title, NEXT.text, NEXT.agents]) expect(md, t).toContain(t);
   });
 });

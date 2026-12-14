@@ -1,84 +1,110 @@
-import { useLocation } from "react-router-dom";
 import { TransitionLink as Link } from "@/hooks/useViewTransition";
-import { Mail, Calendar, Linkedin, Github } from "lucide-react";
 import { SOCIAL_LINKS } from "@/content/site";
 import { useTrackClick } from "@/hooks/useTrackClick";
-import { PressMark } from "./PressMark";
-import { externalName } from "@/components/ui/ExternalMark";
+import { ExternalMark } from "@/components/ui/ExternalMark";
 import { FeedbackLink } from "@/components/feedback/FeedbackDialog";
+import { CompassRose } from "@/components/rose/CompassRose";
+import { Blend } from "./Blend";
 
+type FooterLink = { label: string; to?: string; href?: string; kind?: "contact" | "social" };
 
-const ICON_LINKS = [
-  { label: "Email", href: SOCIAL_LINKS.email, Icon: Mail, external: false, kind: "contact" as const },
-  { label: "Book a call", href: SOCIAL_LINKS.schedule, Icon: Calendar, external: true, kind: "contact" as const },
-  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: Linkedin, external: true, kind: "social" as const },
-  { label: "GitHub", href: SOCIAL_LINKS.github, Icon: Github, external: true, kind: "social" as const },
+// The footer's map of the site, three columns read left to right: the work, the person, the ways out.
+const COLUMNS: { id: string; title: string; links: FooterLink[] }[] = [
+  {
+    id: "footer-work",
+    title: "Work",
+    links: [
+      { label: "Case studies", to: "/case-studies" },
+      { label: "Field Notes", to: "/journal" },
+      { label: "Architecture", to: "/architecture" },
+    ],
+  },
+  {
+    id: "footer-ivan",
+    title: "Ivan",
+    links: [
+      { label: "About", to: "/atrium" },
+      { label: "Curriculum Vitae", to: "/cv" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+  {
+    id: "footer-elsewhere",
+    title: "Elsewhere",
+    links: [
+      { label: "Book a call", href: SOCIAL_LINKS.schedule, kind: "contact" },
+      { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, kind: "social" },
+      { label: "GitHub", href: SOCIAL_LINKS.github, kind: "social" },
+    ],
+  },
 ];
 
-export const Footer = () => {
-  const track = useTrackClick();
-  const { pathname } = useLocation();
-  // Pages ending on an inverted closing room skip the colophon to avoid a second goodbye.
-  const CLOSING_ROOMS = ["/aetherix", "/tacet", "/sonor", "/compass", "/lore", "/anima", "/architecture", "/cv", "/journal"];
-  const showColophon = pathname !== "/" && !pathname.startsWith("/contact") && !CLOSING_ROOMS.includes(pathname);
+const LINK = "text-primary/90 hover:text-secondary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary";
+const SMALL_LINK = "underline decoration-outline-variant/60 underline-offset-4 hover:text-primary hover:decoration-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary";
 
+/**
+ * The end of every page, in the navy of the Contact block it follows (one closing room). Three levels, in this order:
+ * the sign-off under the compass rose (the Rose dock's mark), the map of the site, then the small print.
+ * standalone: no Contact block above (/privacy, /contact, a missing page). The footer then draws its own passage into
+ * the navy and carries the "Send feedback" link, which otherwise sits in the Contact block.
+ * The bottom padding keeps the last line clear of the collapsed Rose dock (--rose-dock-reserve, set by RoseDock).
+ */
+export const Footer = ({ standalone = false }: { standalone?: boolean }) => {
+  const track = useTrackClick();
   return (
-    <footer className="w-full border-t border-outline-variant bg-surface-container-low pt-8 pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pt-10 md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
-      <div className="w-full max-w-screen-2xl mx-auto px-6 md:px-12">
-        {showColophon && (
-          <div className="group mx-auto max-w-xl pb-10 mb-8 border-b border-outline-variant text-center md:pb-14 md:mb-10">
-            <PressMark className="mx-auto h-32 w-auto text-outline transition-colors duration-700 group-hover:text-secondary md:h-40" />
-            <p className="mt-6 font-display text-xl italic text-on-surface md:text-2xl">
-              Thank you for your time.
-            </p>
-            <p className="mt-5 font-label text-kicker uppercase tracking-[0.2em] text-on-surface-variant">
-              Conceived and crafted in Paris · Built 0→1
-            </p>
-          </div>
-        )}
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col items-center gap-3 md:items-start">
-            <Link
-              to="/agents"
-              className="group inline-flex items-center gap-2 rounded-sm border border-outline-variant px-3 py-1.5 font-mono text-meta tracking-[0.04em] text-primary hover:border-secondary hover:text-secondary transition-colors"
-            >
-              <span aria-hidden className="text-secondary">&gt;</span>
-              For agents · MCP and Markdown
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
-            <p className="font-label uppercase tracking-[0.2em] text-kicker text-on-surface-variant">
-              © {new Date().getFullYear()} Ivan de Murard · Curated with Care ·{" "}
-              <Link to="/cv" className="underline decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary transition-colors">
-                Curriculum Vitae
-              </Link>{" "}·{" "}
-              <Link to="/architecture" className="underline decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary transition-colors">
-                Architecture
-              </Link>{" "}·{" "}
-              <Link to="/privacy" className="underline decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary transition-colors">
-                Privacy
-              </Link>
-            </p>
-            <FeedbackLink className="font-body text-meta text-on-surface-variant underline decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary" />
-          </div>
-          <div className="flex items-center gap-8">
-            {ICON_LINKS.map(({ label, href, Icon, external, kind }) => (
-              <a
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                aria-label={external ? externalName(label) : label}
-                title={label}
-                onClick={() => track({ label, href, kind })}
-                className="text-on-surface-variant hover:text-secondary transition-all duration-500 hover:scale-110 inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-3 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary"
-              >
-                <Icon size={20} strokeWidth={1.5} />
-              </a>
-            ))}
+    <>
+      {standalone && <Blend from="surface" to="inverse-ground" height={160} />}
+      <footer className="section-inverse w-full pb-[max(2rem,var(--rose-dock-reserve,0px))] md:pb-[max(2.5rem,var(--rose-dock-reserve,0px))]">
+        <div className="mx-auto max-w-[980px] px-6 md:px-10">
+          <div className={standalone ? "pt-2 md:pt-4" : "border-t border-outline-variant/40 pt-12 md:pt-14"}>
+            {/* 1. The sign-off */}
+            <div className="group flex items-center gap-5">
+              <CompassRose className="h-14 w-14 shrink-0 text-secondary transition-transform duration-[1200ms] ease-out motion-safe:group-hover:rotate-45 md:h-[72px] md:w-[72px]" />
+              <div>
+                <p className="font-headline text-[26px] italic leading-tight text-heading md:text-[34px]">Thank you for your time.</p>
+                <p className="mt-2 font-label text-kicker uppercase tracking-[0.2em] text-on-surface-variant">
+                  Conceived and crafted in Paris · Built 0→1
+                </p>
+              </div>
+            </div>
+
+            {/* 2. The map of the site */}
+            <nav aria-label="Footer" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:mt-14">
+              {COLUMNS.map((col) => (
+                <div key={col.id}>
+                  <p id={col.id} className="font-mono text-kicker uppercase tracking-[0.12em] text-secondary">{col.title}</p>
+                  <ul aria-labelledby={col.id} className="mt-4 space-y-3 font-body text-[15px]">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        {l.to ? (
+                          <Link to={l.to} className={LINK}>{l.label}</Link>
+                        ) : (
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className={LINK}
+                            onClick={() => track({ label: l.label, href: l.href!, kind: l.kind ?? "social" })}>
+                            <ExternalMark>{l.label}</ExternalMark>
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+
+            {/* 3. The small print */}
+            <div className="mt-12 flex flex-col gap-3 border-t border-outline-variant/30 pt-6 font-label text-kicker uppercase tracking-[0.2em] text-on-surface-variant md:mt-14 md:flex-row md:flex-wrap md:items-center md:justify-between">
+              <p>© {new Date().getFullYear()} Ivan de Murard · Curated with Care</p>
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link to="/privacy" className={SMALL_LINK}>Privacy</Link>
+                <Link to="/agents" className={SMALL_LINK}>For agents · MCP and Markdown</Link>
+                <a href={SOCIAL_LINKS.email} className={SMALL_LINK} onClick={() => track({ label: "Email", href: SOCIAL_LINKS.email, kind: "contact" })}>Email</a>
+                {standalone && <FeedbackLink className={`uppercase tracking-[0.2em] ${SMALL_LINK}`} />}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 

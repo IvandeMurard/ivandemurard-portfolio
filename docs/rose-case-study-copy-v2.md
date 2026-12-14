@@ -239,7 +239,7 @@ Replaces "Open questions" at Ivan's request. Kicker "11 · FAQ", heading "Freque
 
 ## Close and contact
 
-The contact block is one shared component, written once in site.ts and used on the homepage and here. Its copy follows the homepage hero chosen on 3 Nov: "Product manager and co-founder, at home on the hospitality floor. Now I build AI services for operations." The Ask Rose block that stood above it was removed on 12 Dec 2026 (Ivan): the dock is on every screen, and the page now ends with Contact, then the site footer.
+The contact block is one shared component, written once in site.ts and used on every page (14 Dec 2026: the full version on the homepage, the light one here and elsewhere, same words and actions in less height). Its copy follows the homepage hero chosen on 3 Nov: "Product manager and co-founder, at home on the hospitality floor. Now I build AI services for operations." The Ask Rose block that stood above it was removed on 12 Dec 2026 (Ivan): the dock is on every screen, and the page now ends with Contact, then the site footer.
 
 | Element | v2 copy |
 |---|---|

@@ -70,7 +70,7 @@ const Contact = () => {
   const haptic = useHaptic();
   const track = useTrackClick();
   return (
-  <SiteLayout title="Contact">
+  <SiteLayout title="Contact" contact={false}>
     <Seo
       title="Contact Ivan de Murard"
       description="Get in touch with Ivan de Murard. Email, schedule a call, or connect on LinkedIn and GitHub."

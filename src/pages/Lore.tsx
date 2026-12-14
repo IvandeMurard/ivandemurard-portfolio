@@ -1,7 +1,7 @@
 import { CaseOpeningTldr } from "@/components/case/CaseOpeningTldr";
 import { CARD_PROMPTS } from "@/content/rosePrompts";
 import { CASE_TLDR } from "@/content/caseTldr";
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 // Source of truth for facts (dates, stack, status).
 // If you change facts here, also update public/lore.md.
 import { TransitionLink as Link } from "@/hooks/useViewTransition";
@@ -523,7 +523,7 @@ const Lore = () => (
       <SectionDivider label="Stack & links" index="11" />
 
       {/* STACK & LINKS */}
-      <Reveal as="section" id="contact" className="px-6 md:px-12 mb-24 md:mb-32 scroll-mt-24">
+      <Reveal as="section" id="stack" className="px-6 md:px-12 mb-24 md:mb-32 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
           <h2 id="stack-heading" data-reveal-child className="font-headline italic text-3xl md:text-5xl text-heading leading-tight mb-10">
             Stack and links.
@@ -602,7 +602,7 @@ const Lore = () => (
         </div>
       </Reveal>
     </div>
-    <ClosingContact room="lore" />
+    <ContactBlock blendFrom="case-tint-lore" />
     </SiteLayout>
 );
 

@@ -1,13 +1,14 @@
 # Feedback form
 
-A "Send feedback" link opens a dialog that posts to Formspree (`https://formspree.io/f/mqaywvpg`). The link sits in
-the footer, in the shared Contact block (`src/components/case/ContactBlock.tsx`) and under the buttons at the end of the
-Aetherix case. Each entry point asks its own question, used as the dialog title (`src/content/feedback.ts`):
+A "Send feedback" link opens a dialog that posts to Formspree (`https://formspree.io/f/mqaywvpg`). Each page has one:
+in the shared Contact block (`src/components/case/ContactBlock.tsx`), which closes every page, or in the footer's small
+print on the pages that end without it (/contact, /privacy, a missing page). Each entry point asks its own question,
+used as the dialog title (`src/content/feedback.ts`):
 
 | Entry point | Question |
 |---|---|
-| Footer, Contact block (home, /case-studies, /journal) | What was unclear, missing, or worth discussing? |
-| End of the Aetherix case | What would you need to see before trying this in a hotel? |
+| Contact block (every page but the two below), footer of /contact, /privacy and a missing page | What was unclear, missing, or worth discussing? |
+| Contact block on /aetherix | What would you need to see before trying this in a hotel? |
 | Contact block on /rose | Did Rose's answers help you understand the work? What was missing? |
 
 The Rose question feeds the "Value" signal of open question 01 in `docs/rose-case-study.md`. Code: `src/lib/feedback.ts` (logic) and `src/components/feedback/FeedbackDialog.tsx`

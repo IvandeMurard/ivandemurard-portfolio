@@ -1,6 +1,6 @@
 import { CaseTldr } from "@/components/case/CaseTldr";
 import { CASE_TLDR } from "@/content/caseTldr";
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 import { useRef } from "react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Seo } from "@/components/Seo";
@@ -133,7 +133,7 @@ const Compass = () => {
           </div>
         </div>
       </div>
-      <ClosingContact room="compass" />
+      <ContactBlock blendFrom="case-tint-compass" />
     </SiteLayout>
   );
 };

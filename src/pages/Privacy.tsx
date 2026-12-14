@@ -9,7 +9,7 @@ const P = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Privacy = () => (
-  <SiteLayout title="Privacy">
+  <SiteLayout title="Privacy" contact={false}>
     <Seo
       title="Privacy"
       description="What this site records about visits and conversations with Rose, what booking a call transmits, and for how long records are kept."
@@ -99,8 +99,8 @@ const Privacy = () => (
 
       <H2 id="feedback">Feedback form</H2>
       <P>
-        The Send feedback links, in the footer, the Contact block and at the end of the Aetherix case, open a form
-        that sends your message to Formspree with the page, the referring site's domain, the site version, and
+        The Send feedback link, in the Contact block at the end of each page or in the footer, opens a form that
+        sends your message to Formspree with the page, the referring site's domain, the site version, and
         three anti-spam signals: whether the browser reports automation, how long the form was open before sending,
         and a hidden field people leave empty. It sends no name, browser, theme or language. Before the message
         leaves your browser, emails, phone numbers, postal addresses, links, card and bank numbers, and IP

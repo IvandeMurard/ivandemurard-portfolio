@@ -10,7 +10,7 @@ import { STATUSES } from "@/content/statuses";
 import { cn } from "@/lib/utils";
 import { registerRail } from "@/lib/railRegistry";
 import {
-  AETHERIX_CHAPTERS, CLOSE, HERO, HOW, LEGEND, PROBLEM, PROVEN, STRATEGY, TECH_LABEL, TLDR, type AetherixChapter, type Mark,
+  AETHERIX_CHAPTERS, HERO, HOW, LEGEND, PROBLEM, PROVEN, STRATEGY, TECH_LABEL, TLDR, type AetherixChapter, type Mark,
 } from "@/content/aetherixCase";
 import { ChapterBar, ChapterRail, KICKER, LABEL, MARK_GLYPH, ReadingThread, useActiveChapter } from "@/components/case/reading";
 import { Term } from "@/components/Term";
@@ -29,7 +29,7 @@ import { AetherixLedger } from "@/components/atherix/AetherixLedger";
 import { AetherixAgentAccordion } from "@/components/atherix/AetherixAgentAccordion";
 import { AetherixArchitectureFigure } from "@/components/atherix/AetherixArchitectureFigure";
 import { ARCH, INSIDE, LEDGER, METHOD, NEXT } from "@/content/aetherixInside";
-import { FeedbackLink } from "@/components/feedback/FeedbackDialog";
+import { ContactBlock } from "@/components/case/ContactBlock";
 
 const DESCRIPTION = `Aetherix is an F&B agent for boutique hotels: one WhatsApp message a day, the manager's reply, and the outcome recorded next to it. ${STATUSES.aetherix.note}`;
 
@@ -386,24 +386,6 @@ const Next = () => (
   </section>
 );
 
-const Close = () => (
-  <>
-    <Blend from="aetherix-warm" to="inverse-ground" />
-    <section id="talk" aria-labelledby="talk-heading" className="section-inverse scroll-mt-24 px-8 pb-24 pt-4 text-center md:px-12 md:pb-28">
-      <p className={KICKER}>{CLOSE.kicker}</p>
-      <h2 id="talk-heading" className="mt-3.5 font-headline text-4xl text-heading md:text-[44px]">{CLOSE.heading}</h2>
-      <p className="mx-auto mt-3.5 max-w-xl font-body text-lg text-on-surface">{CLOSE.text}</p>
-      <div className="mt-7 flex flex-wrap justify-center gap-4">
-        <Button asChild><a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer"><Icon name="event" /><ExternalMark>Book a call</ExternalMark></a></Button>
-        <Button asChild variant="outline"><a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer"><Icon name="hub" /><ExternalMark>Architecture repo</ExternalMark></a></Button>
-      </div>
-      <p className="mt-6 font-body text-sm text-on-surface-variant">
-        <FeedbackLink prompt="aetherix" className="border-b border-outline-variant hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary rounded-sm" />
-      </p>
-    </section>
-  </>
-);
-
 const Atherix = () => {
   const reduced = usePrefersReducedMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -463,7 +445,7 @@ const Atherix = () => {
         </div>
       </div>
       <Next />
-      <Close />
+      <ContactBlock blendFrom="aetherix-warm" feedback="aetherix" />
     </div>
   </SiteLayout>
   );

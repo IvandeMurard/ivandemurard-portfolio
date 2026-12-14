@@ -1,6 +1,6 @@
 import { CaseTldr } from "@/components/case/CaseTldr";
 import { CASE_TLDR } from "@/content/caseTldr";
-import { ClosingContact } from "@/components/case/ClosingContact";
+import { ContactBlock } from "@/components/case/ContactBlock";
 // Source of truth for facts (status, layers, gating). If you change facts here,
 // also update public/anima.md.
 import { useRef, type ReactNode } from "react";
@@ -398,7 +398,7 @@ const Anima = () => {
           </div>
         </div>
       </div>
-      <ClosingContact room="anima" />
+      <ContactBlock blendFrom="case-tint-anima" />
     </SiteLayout>
   );
 };
