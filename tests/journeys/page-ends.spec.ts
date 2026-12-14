@@ -1,7 +1,8 @@
 import { expect, test } from "./helpers";
 
-// How every page ends (Ivan, 14 Dec 2026): the Contact block, then the footer in the same navy. /contact, /privacy and a
-// missing page end on the footer alone, which then carries "Send feedback". The homepage keeps the full Contact block.
+// How every page ends (Ivan, 14 Dec 2026): the Contact block, a navy panel, then the footer on light stone (a warm deep
+// black at night). /contact, /privacy and a missing page end on the footer alone, which then carries "Send feedback". The homepage keeps the full
+// Contact block. The panel's text and the footer's sit on the site's grid, the one of the logo.
 
 const WITH_CONTACT = [
   "/", "/case-studies", "/aetherix", "/rose", "/tacet", "/sonor", "/compass", "/lore", "/anima", "/architecture",
@@ -26,10 +27,11 @@ for (const path of WITH_CONTACT) {
       return {
         before: !!(c.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING),
         between: between.map((e) => e.textContent!.trim().slice(0, 40)),
-        footerNavy: f.classList.contains("section-inverse"),
+        panel: c.classList.contains("case-opening-home"),
+        footerGround: f.classList.contains("footer-ground"),
       };
     });
-    expect(order).toEqual({ before: true, between: [], footerNavy: true });
+    expect(order).toEqual({ before: true, between: [], panel: true, footerGround: true });
     await expect(page.getByRole("button", { name: "Send feedback" })).toHaveCount(1);
     await expect(contact.getByRole("button", { name: "Send feedback" })).toHaveCount(1);
   });
@@ -58,14 +60,31 @@ test("the footer: sign-off, map of the site, small print, in that order", async 
     await expect(footer.getByRole("navigation", { name: "Footer" }).or(footer).getByRole("link", { name, exact: true }).first()).toBeVisible();
 });
 
-test("homepage: Field Notes and Contact read as consecutive (about 220 px from the last card to 04 · Contact)", async ({ page }) => {
+test("homepage: the Contact panel follows the Field Notes on their peach, without a passage", async ({ page }) => {
   await page.goto("/");
-  const gap = await page.evaluate(() => {
+  const r = await page.evaluate(() => {
     const cards = [...document.querySelectorAll("[data-field-notes] li")];
     const last = Math.max(...cards.map((c) => c.getBoundingClientRect().bottom));
-    const kicker = document.querySelector("#contact p")!.getBoundingClientRect().top;
-    return Math.round(kicker - last);
+    const panel = document.querySelector("#contact")!.getBoundingClientRect().top;
+    const ground = document.querySelector("#contact")!.closest("[data-contact-ground]")!.getAttribute("data-contact-ground");
+    return { gap: Math.round(panel - last), ground };
   });
-  expect(gap).toBeGreaterThan(160);
-  expect(gap).toBeLessThanOrEqual(260);
+  expect(r.ground).toBe("surface-peach");
+  expect(r.gap).toBeGreaterThanOrEqual(48);
+  expect(r.gap).toBeLessThanOrEqual(120);
 });
+
+for (const width of [1440, 1024, 768, 390]) {
+  test(`homepage at ${width} px: the hero, the sections, Contact and the footer start on the logo's line`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const lefts = await page.evaluate(() => {
+      const x = (sel: string) => Math.round(document.querySelector(sel)!.getBoundingClientRect().left);
+      return {
+        logo: x("nav a"), hero: x("[data-hero] header p"), flagship: x("#work p"), selected: x("[data-selected]"),
+        notes: x("[data-field-notes] ol"), contact: x("#contact p"), footer: x("footer nav"),
+      };
+    });
+    for (const [k, v] of Object.entries(lefts)) expect(v, k).toBe(lefts.logo);
+  });
+}

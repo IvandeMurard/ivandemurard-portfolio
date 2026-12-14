@@ -126,17 +126,20 @@ describe("The rooms of the homepage", () => {
     }
   });
 
-  it("puts each room on its ground, with a soft blend between them and the navy of the contact at the end", () => {
+  // 14 Dec 2026: Contact is a navy panel on the Field Notes' peach (no passage into the navy), then a short passage to
+  // the light footer.
+  it("puts each room on its ground, with a soft blend between them, and the Contact panel on the peach at the end", () => {
     const { container } = render(wrap(<Index />));
     const main = container.querySelector("main") ?? container;
     const kids = [...main.children].filter((el) => el.tagName !== "SCRIPT");
-    const sig = kids.map((el) => (el.hasAttribute("data-blend") ? "blend" : el.hasAttribute("data-hero") ? "hero:surface" : el.id === "work" ? "flagship:stone" : el.hasAttribute("data-field-notes") ? "notes:peach" : el.id === "contact" ? "contact" : el.className.includes("bg-surface") ? "selected:surface" : "?"));
-    expect(sig).toEqual(["hero:surface", "blend", "flagship:stone", "blend", "selected:surface", "blend", "notes:peach", "blend", "contact"]);
+    const sig = kids.map((el) => (el.hasAttribute("data-blend") ? "blend" : el.hasAttribute("data-hero") ? "hero:surface" : el.id === "work" ? "flagship:stone" : el.hasAttribute("data-field-notes") ? "notes:peach" : el.hasAttribute("data-contact-ground") ? `contact-on:${el.getAttribute("data-contact-ground")}` : el.className.includes("bg-surface") ? "selected:surface" : "?"));
+    expect(sig).toEqual(["hero:surface", "blend", "flagship:stone", "blend", "selected:surface", "blend", "notes:peach", "contact-on:surface-peach", "blend"]);
+    expect(container.querySelector("[data-contact-ground] #contact")!.className).toContain("case-opening-home");
     expect(container.querySelector("[data-hero]")!.className).toContain("bg-surface");
     expect(container.querySelector("#work")!.className).toContain("bg-surface-stone");
     expect(container.querySelector("[data-field-notes]")!.className).toContain("bg-surface-peach");
     const blends = [...container.querySelectorAll("[data-blend]")].map((b) => b.getAttribute("data-blend"));
-    expect(blends).toEqual(["surface>surface-stone", "surface-stone>surface", "surface>surface-peach", "surface-peach>inverse-ground"]);
+    expect(blends).toEqual(["surface>surface-stone", "surface-stone>surface", "surface>surface-peach", "surface-peach>footer-ground"]);
   });
 
   it("keeps the hero kicker as it was, without a clock in it", () => {

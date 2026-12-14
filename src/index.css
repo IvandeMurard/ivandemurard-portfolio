@@ -41,6 +41,7 @@
     --case-deep-rose: 10 40% 27%;             /* #612f29, Rose's copper, burnt */
     --case-deep-lore: 208 32% 24%;            /* #29405a, Lore's steel, deep */
     --case-deep-tacet: 88 18% 22%;            /* #384230, Tacet's sage, dark */
+    --case-deep-home: 215 50% 21%;            /* the homepage opening and every Contact panel: the site's navy, at the cases' depth */
     --surface-bright: 42 41% 97%;
     --surface-dim: 45 7% 85%;                 /* #dbdad5 */
     --surface-container-lowest: 0 0% 100%;    /* #ffffff */
@@ -52,6 +53,7 @@
 
     /* Homepage rooms (v2): warm neutrals only. Stone and peach tint the Flagship and Field Notes grounds. */
     --surface-stone: 35 33% 93%;              /* #f3eee7 */
+    --footer-ground: var(--surface-stone);    /* the footer: light stone by day, under the navy Contact panel */
     --surface-peach: 31 74% 94%;              /* #fbf0e4 */
     /* Headings (h1-h3 and display-serif titles): the navy of --primary by day, a warm cream at dusk. Links, buttons and
        every interactive mark keep --primary, so blue still says "clickable" at dusk. Explicit values, not var(--primary):
@@ -221,6 +223,7 @@
     --case-deep-rose: 10 32% 19%;             /* #402521 */
     --case-deep-lore: 208 28% 18%;            /* #212f3b */
     --case-deep-tacet: 88 15% 17%;            /* #2b3225 */
+    --case-deep-home: 215 22% 17%;
     --surface-bright: 32 14% 14%;
     --surface-dim: 32 14% 8%;
     --surface-container-lowest: 32 14% 9%;
@@ -230,6 +233,7 @@
     --surface-container-highest: 32 12% 20%;
     --surface-variant: 32 12% 20%;
     --surface-stone: 32 13% 14%;              /* the dusk surface-container, #28241f */
+    --footer-ground: 30 10% 4%;               /* #0b0a09, a warm deep black: at night the page ends on a floor (Ivan, 14 Dec 2026) */
     --surface-peach: 28 25% 13%;              /* a warmer taupe, #2a2119 */
     --heading: 39 39% 93%;                    /* warm cream, #f4efe6 */
     --primary: 217 71% 82%;                   /* invert: blue becomes the light source */
@@ -640,6 +644,14 @@
   .case-opening-rose { --case-deep: var(--case-deep-rose); }
   .case-opening-lore { --case-deep: var(--case-deep-lore); }
   .case-opening-tacet { --case-deep: var(--case-deep-tacet); }
+  /* The homepage opens on the same kind of panel, in navy, and every page's Contact block is one too (ContactBlock.tsx):
+     the page starts and ends on it. Its button keeps the panel's ink on a light fill. The light of
+     the hour in Paris (HeroGlow) stays inside it, screened onto the navy (pages/Index.tsx), and the panel's own grain
+     replaces the hero's. */
+  .footer-ground { background-color: hsl(var(--footer-ground)); }
+  .case-opening-home { --case-deep: var(--case-deep-home); }
+  .case-opening-home { --on-primary: var(--case-deep); }
+  .case-opening-home .hero-grain { display: none; }
   /* Rose's dock demo keeps its light card in Day (bg-primary, re-scoped light here), its ink in the panel's colour. */
   .case-opening [data-rose-hero] { --on-primary: var(--case-deep); }
   /* At night the demo took the navy inverse-primary inside Rose's copper panel. It takes the cards' translucent surface
@@ -653,6 +665,8 @@
     .case-opening-aetherix { height: var(--case-opening-h); }
     /* On /rose the dock waits for the hero's own dock demo to scroll away: nothing to end above, so natural height. */
     .case-opening-rose { min-height: 0; }
+    /* The homepage's opening and the Contact panels keep their natural height. */
+    .case-opening-home { min-height: 0; }
   }
 
   /* Inverted closing room (homepage Contact). Day: Picasso ink; Dusk: deepest taupe.

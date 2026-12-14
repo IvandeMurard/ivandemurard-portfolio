@@ -70,7 +70,7 @@ export const AtriumHeader = () => {
   return (
     <>
       <nav className="fixed top-0 w-full z-50 bg-surface/95 glass-nav transition-all duration-500 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-gradient-to-b after:from-outline-variant after:to-transparent after:pointer-events-none">
-        <div className="flex justify-between items-center gap-2 md:gap-6 px-4 md:px-10 py-5 md:py-6 w-full max-w-screen-2xl mx-auto relative">
+        <div className="flex justify-between items-center gap-2 md:gap-6 px-6 md:px-10 py-5 md:py-6 w-full max-w-screen-2xl mx-auto relative">
           <TransitionLink
             to="/"
             className="group relative inline-flex shrink-0 items-baseline text-lg md:text-2xl font-headline italic text-primary tracking-wide"

@@ -45,7 +45,8 @@ const AetherixStatus = () => (
 // as that page: the decision kicker and the current title are never typed again here.
 const NOTES = notesInOrder();
 
-// Selected projects (Rose, Lore, Anima, Compass, Sonor). Fragments only where sourced from the case studies; otherwise the status note.
+// Selected projects (Rose, Lore, Anima, Compass, Sonor). Rose, the one running on this site, takes a full row; the other
+// four sit two by two, so no project is left alone on the last row. Fragments only where sourced from the case studies; otherwise the status note.
 const SELECTED = [
   {
     p: PROJECTS.rose,
@@ -63,9 +64,17 @@ const SELECTED = [
   { p: PROJECTS.sonor, fragment: PROJECTS.sonor.status.note, line: "A two-year B2G SaaS I co-founded with three partners, to help cities reduce noise pollution with open data.", href: "/sonor#what-id-change" },
 ];
 
+// Five notes, never an orphan: two then three on a tablet or small laptop, one row of five on a wide screen.
+const NOTE_SPAN = ["md:col-span-3 xl:col-span-1", "md:col-span-3 xl:col-span-1", "md:col-span-2 xl:col-span-1"];
+
 const kicker = "font-mono uppercase tracking-[0.12em] text-kicker";
 const rule = "border-t border-primary";
 const hair = "border-t border-outline-variant";
+
+// The passage between two of the homepage's near-identical grounds (cream, stone, peach). 240 px left an empty band of
+// about 360 px between two sections; with the padding around it, 80 px gives about 160 px from one section's last line
+// to the next kicker, the rhythm of the case studies.
+const BLEND = 80;
 
 const NARROW_FLAGSHIP_QUERY = "(max-width: 1023px)";
 
@@ -131,10 +140,13 @@ const Index = () => {
         jsonLd={[personJsonLd, { "@context": "https://schema.org", "@type": "WebSite", name: "Ivan de Murard", url: SITE.url, inLanguage: "en" }]}
       />
 
-      {/* Hero on cream, lit from the top right by the hour in Paris */}
-      <div className="relative overflow-hidden bg-surface" data-hero>
-      <HeroGlow />
-      <Reveal as="header" className="relative pt-24 md:pt-24 pb-16 md:pb-20 px-6 md:px-10 max-w-screen-2xl mx-auto">
+      {/* Hero: the case studies' opening panel, in navy (index.css, .case-opening-home), still lit by the hour in Paris.
+          The panel reaches 24 px (16 px on a phone) past the site's grid, so its text lines up with the logo and the
+          sections below. */}
+      <div className="relative bg-surface px-2 pt-[92px] pb-10 md:px-4 md:pt-[104px] md:pb-12" data-hero>
+      <div className="case-opening case-opening-home mx-auto max-w-screen-2xl rounded-[1.5rem] md:rounded-[2rem]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"><HeroGlow /></div>
+      <Reveal as="header" className="relative pt-12 md:pt-16 pb-12 md:pb-16 px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px] gap-12 lg:gap-16 lg:items-start">
           <div className="max-w-[760px]" data-reveal-child>
             <p className={`${kicker} text-secondary mb-5`}>AI Deployment, Product & Customer Success · Paris</p>
@@ -171,25 +183,27 @@ const Index = () => {
         </div>
       </Reveal>
       </div>
+      </div>
 
-      <Blend from="surface" to="surface-stone" />
+      <Blend from="surface" to="surface-stone" height={BLEND} />
 
       {/* 01 · Flagship teaser, on stone */}
       <section id="work" className="bg-surface-stone scroll-mt-24">
-        <Reveal className="pt-6 pb-16 md:pb-24 px-6 md:px-10 max-w-screen-2xl mx-auto">
+        <Reveal className="pt-4 pb-12 md:pb-16 px-6 md:px-10 max-w-screen-2xl mx-auto">
           <AetherixFlagship onOpenCase={() => track({ label: "Aetherix teaser", href: "/aetherix", kind: "project" })} />
         </Reveal>
       </section>
 
-      <Blend from="surface-stone" to="surface" />
+      <Blend from="surface-stone" to="surface" height={BLEND} />
 
       {/* 02 · Selected projects, on cream */}
       <section className="bg-surface">
-      <Reveal className="pt-6 pb-16 md:pb-24 px-6 md:px-10 max-w-screen-2xl mx-auto">
+      <Reveal className="pt-4 pb-12 md:pb-16 px-6 md:px-10 max-w-screen-2xl mx-auto">
         <p className={`${kicker} text-secondary mb-8`} data-reveal-child>02 · Selected projects</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
           {SELECTED.map(({ p, fragment, line, href, isRose }: { p: (typeof SELECTED)[number]["p"]; fragment: string; line: string; href?: string; isRose?: boolean }, i) => (
-            <article key={p.slug} className={`${rule} pt-6 flex flex-col`} data-reveal-child style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
+            <article key={p.slug} data-selected={p.slug} className={`${rule} pt-6 flex flex-col ${isRose ? "md:col-span-2 md:grid md:grid-cols-2 md:gap-x-16" : ""}`} data-reveal-child style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
+              <div>
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-headline font-normal text-heading text-[44px] leading-none">
                   {isRose ? (
@@ -210,7 +224,9 @@ const Index = () => {
                 <SignalLamp state={p.status.signal} label={p.status.word} />
               </div>
               <p className={`${hair} mt-6 pt-3 font-mono text-meta leading-relaxed text-on-surface`}>{fragment}</p>
-              <p className="mt-6 text-on-surface-variant leading-relaxed flex-1">{line}</p>
+              </div>
+              <div className={`flex flex-1 flex-col ${isRose ? "md:pt-1" : ""}`}>
+              <p className={`mt-6 text-on-surface-variant leading-relaxed flex-1 ${isRose ? "md:mt-0 md:text-[19px]" : ""}`}>{line}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
                 <Link to={href ?? `/${p.slug}`} onClick={() => track({ label: p.name, href: href ?? `/${p.slug}`, kind: "project" })}
                   className="text-secondary font-medium border-b border-secondary/40 pb-1 hover:border-secondary transition-colors">Read the case</Link>
@@ -219,17 +235,18 @@ const Index = () => {
                     className="text-secondary font-medium border-b border-secondary/40 pb-1 hover:border-secondary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">Ask Rose</button>
                 )}
               </div>
+              </div>
             </article>
           ))}
         </div>
       </Reveal>
       </section>
 
-      <Blend from="surface" to="surface-peach" />
+      <Blend from="surface" to="surface-peach" height={BLEND} />
 
       {/* 03 · Field Notes, on pale peach */}
       <section className="bg-surface-peach" data-field-notes>
-        <Reveal className="pt-6 pb-12 md:pb-12 px-6 md:px-10 max-w-screen-2xl mx-auto">
+        <Reveal className="pt-4 pb-12 md:pb-12 px-6 md:px-10 max-w-screen-2xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10" data-reveal-child>
             <div>
               <p className={`${kicker} text-secondary mb-6`}>03 · Field Notes</p>
@@ -237,9 +254,9 @@ const Index = () => {
             </div>
             <Link to="/journal" className={`${kicker} text-secondary border-b border-secondary pb-1 self-start md:self-end`}>All notes</Link>
           </div>
-          <ol className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 xl:grid-cols-4">
+          <ol className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-6 xl:grid-cols-5">
             {NOTES.map((e, i) => (
-              <li key={e.slug} data-reveal-child style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
+              <li key={e.slug} className={NOTE_SPAN[i] ?? NOTE_SPAN[NOTE_SPAN.length - 1]} data-reveal-child style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
                 <Link to={`/journal/${e.slug}`} onClick={() => track({ label: e.title, href: `/journal/${e.slug}`, kind: "nav" })}
                   className="field-card group flex h-full flex-col rounded-2xl border border-outline-variant/40 p-6">
                   <span className={`${kicker} text-on-surface-variant`}>{e.decision}</span>
@@ -252,8 +269,8 @@ const Index = () => {
         </Reveal>
       </section>
 
-      {/* A short passage: Field Notes and Contact read as consecutive (about 220 px from the last card to "04 · Contact"). */}
-      <ContactBlock number="04" variant="full" blendFrom="surface-peach" blendHeight={120} />
+      {/* The Contact panel sits on the Field Notes' peach: no passage into the navy, so no grey band between them. */}
+      <ContactBlock number="04" variant="full" blendFrom="surface-peach" />
     </SiteLayout>
   );
 };

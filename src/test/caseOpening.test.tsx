@@ -34,8 +34,8 @@ const lum = (c: Rgb) => {
 };
 const ratio = (a: Rgb, b: Rgb) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
-// The four case studies that open on a deep panel, each in its own colour (Ivan, 12 Dec 2026).
-const CASES = ["aetherix", "rose", "lore", "tacet"] as const;
+// The four case studies that open on a deep panel, each in its own colour (Ivan, 12 Dec 2026), and the homepage, in navy.
+const CASES = ["aetherix", "rose", "lore", "tacet", "home"] as const;
 
 describe("Case opening: the deep panel", () => {
   it("re-scopes the ink tokens and reads the case's deep colour", () => {
