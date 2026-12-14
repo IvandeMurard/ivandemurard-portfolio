@@ -15,4 +15,4 @@ Portfolio of Ivan de Murard. Human pages, Markdown mirrors, llms files and a pub
 
 ## Feedback form
 
-The footer's feedback form sends to Formspree from ivandemurard.com only; elsewhere the send is simulated. Behaviour, payload and the Formspree dashboard settings: `docs/feedback-form.md`.
+The feedback form ("Send feedback") sends to Formspree from ivandemurard.com only; elsewhere the send is simulated. Behaviour, payload and the Formspree dashboard settings: `docs/feedback-form.md`.

@@ -85,12 +85,16 @@ export const expectNoHorizontalScroll = async (page: Page) => {
   expect(overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
 };
 
-/** Opens the feedback dialog from the footer's link. */
-export const openFeedback = async (page: Page) => {
-  const link = page.getByRole("button", { name: "Help improve the portfolio, leave a feedback" });
+/** Opens the feedback dialog from a "Send feedback" link (the footer's by default) and waits for its question. */
+export const openFeedback = async (
+  page: Page,
+  { from = page.getByRole("contentinfo"), question = "What was unclear, missing, or worth discussing?" }: { from?: Locator; question?: string } = {},
+) => {
+  const link = from.getByRole("button", { name: "Send feedback" });
   await scrollClearOfDock(link);
   await link.click();
-  await expect(page.getByRole("dialog", { name: "Help improve the portfolio" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: question })).toBeVisible();
+  return link;
 };
 
 /** Payloads the form logged instead of sending (the simulated send off production). */
@@ -104,8 +108,7 @@ export const simulatedPayloads = (page: Page): Record<string, unknown>[] => {
   return found;
 };
 
-/** Everything the form adds to a message, with the names of the fields it keeps from before. */
+/** Every field of a message sent without a reply: the message, its context and the anti-spam signals. */
 export const FEEDBACK_FIELDS = [
-  "message", "page", "lang", "theme", "ua", "_human_check",
-  "env", "site_version", "webdriver", "time_to_submit_ms", "interacted", "referrer_host", "client_kind",
+  "message", "page", "referrer_host", "site_version", "env", "_human_check", "webdriver", "time_to_submit_ms",
 ];

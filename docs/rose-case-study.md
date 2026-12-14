@@ -193,7 +193,7 @@ Reference prototype: artboards D1 and D2 of the Design canvas. Exact copy: `docs
   - Signal: Requests to summarise in the logs, then use of a simple Listen button before any custom voice.
   - Decision: If Listen gets used, I invest in a voice matching the site. If not, voice leaves the roadmap.
   - Cost of being wrong: A demonstrative feature, without use, to maintain.
-- Measurement notes (not on the page): adoption is measured from about 100 visits; the "In use" block shows from 33 conversations. Tracking stays tab-scoped (no cross-visit identity). An optional feedback form with free text needs the same masking and 90-day purge as questions.
+- Measurement notes (not on the page): adoption is measured from about 100 visits; the "In use" block shows from 33 conversations. Tracking stays tab-scoped (no cross-visit identity). The optional feedback form (Send feedback in the /rose Contact block, see docs/feedback-form.md) masks its free text with the same function as questions; it goes to Formspree, not the database, and Ivan deletes it by hand within 30 days.
 
 ### 6.9 Close
 - Full-width transition into navy with "Ask Rose · What has Ivan actually built?".

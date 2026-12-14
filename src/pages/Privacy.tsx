@@ -99,18 +99,22 @@ const Privacy = () => (
 
       <H2 id="feedback">Feedback form</H2>
       <P>
-        The feedback form in the footer sends your message, your name and email if you give them, the page, the
-        language, the theme, your browser, and these signals to Formspree: whether the browser reports automation,
-        how long the form was open before sending, whether you typed or moved the pointer in it, the referring site's
-        domain, and the site version. Formspree keeps submissions under its own rules.
+        The Send feedback links, in the footer, the Contact block and at the end of the Aetherix case, open a form
+        that sends your message to Formspree with the page, the referring site's domain, the site version, and
+        three anti-spam signals: whether the browser reports automation, how long the form was open before sending,
+        and a hidden field people leave empty. It sends no name, browser, theme or language. Before the message
+        leaves your browser, emails, phone numbers, postal addresses, links, card and bank numbers, and IP
+        addresses written in it are masked, the same way as the questions Rose stores. Masking works by pattern, so
+        an unusual format can slip through and names are not masked. Your email is sent only if you tick I'd like a
+        reply, and it is not masked. Formspree keeps submissions under its own rules.
         Formspree, a US company, hosts submissions with Amazon Web Services in the United States, so your message
         is processed outside the European Union. Formspree states that it relies on the European Commission's
         standard contractual clauses for these transfers.
       </P>
       <P>
         Ivan receives each message by email and deletes it, from Formspree and from his inbox, within 30 days. Your
-        email is used to reply to your message. If you also tick the box to stay in touch, Ivan keeps your name and
-        email in his contacts until you ask him to remove them, by writing to hello@ivandemurard.com. The form keeps
+        email is used to reply to your message. If you also tick the box to stay in touch, Ivan keeps your email in
+        his contacts until you ask him to remove them, by writing to hello@ivandemurard.com. The form keeps
         a count of messages sent in this tab's session storage, so a session can send three at most.
       </P>
 

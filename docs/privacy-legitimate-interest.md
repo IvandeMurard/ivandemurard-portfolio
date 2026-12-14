@@ -16,7 +16,7 @@ obligation to answer them (article 6(1)(c)).
 | Interaction records (`rose_events`) | Kind of event, page address and section, the question text with contact details masked by pattern, whether a suggestion was used, a random tab session number. No IP address, no device details | Lovable Cloud database (Frankfurt, as stated by Lovable) | Deleted after 90 days by a nightly job |
 | Link-click records (`link_clicks`) | Link label and address, kind of link, page, the referring site as the browser reports it, a separate random tab session number | Same database | Deleted after 90 days by a nightly job (migration 0015) |
 | Listen caps (`rose_listen_usage`) | Tab session number, number of characters read, whether the audio came from the cache | Same database | Deleted after 7 days |
-| Feedback form | The message; the name and email if given; the page, language, theme and browser user agent; automation signals (`navigator.webdriver`, time before sending, whether the visitor typed or moved the pointer, the referring site's domain, a classification derived from these); the site version | Formspree, then an email copy in Ivan's inbox. A send counter in the tab's session storage | Deleted by Ivan, by hand, from Formspree and the inbox within 30 days |
+| Feedback form | The message, with contact details masked by pattern in the browser (the same masking as `rose_events`); the email, unmasked, only if the visitor asks for a reply; the page, the referring site's domain and the site version; anti-spam signals (`navigator.webdriver`, time before sending, the hidden field). No name, user agent, theme or language | Formspree, then an email copy in Ivan's inbox. A send counter in the tab's session storage | Deleted by Ivan, by hand, from Formspree and the inbox within 30 days |
 
 ## 2. Purpose test: is the interest legitimate?
 
@@ -37,8 +37,8 @@ can only be fixed if they are seen.
 - A tab session number is the least identifying way to group the events of one visit. It is random, lives in the
   tab's session storage, and is not linked to a name, an account, an IP address or a device fingerprint.
 - 90 days covers several releases of Rose, long enough to compare answers before and after a change.
-- Feedback form: the message is the feedback itself; the name and email are optional and only serve a reply; the
-  automation signals carry no content and let Ivan set spam aside without a tracker or a CAPTCHA. 30 days is enough
+- Feedback form: the message is the feedback itself, masked like Rose's questions; the email is asked only when the
+  visitor ticks "I'd like a reply", and only serves that reply; no name is asked. The anti-spam signals carry no content and let Ivan set spam aside without a tracker or a CAPTCHA. 30 days is enough
   to read and answer a message.
 
 Less intrusive options considered: aggregated counters only (rejected: they cannot show failed answers); asking for
@@ -71,7 +71,7 @@ on visitors low. Legitimate interest is retained for the five processings above.
 
 ## 5. Processing on another basis
 
-Keeping a visitor's name and email in Ivan's contacts, to stay in touch after answering, rests on consent
+Keeping a visitor's email in Ivan's contacts, to stay in touch after answering, rests on consent
 (article 6(1)(a)): a separate box in the feedback form, unticked by default, sent as `keep_in_touch`. Without it the
 email serves only the reply and is deleted with the message. Consent is withdrawn by writing to
 hello@ivandemurard.com; the contact is then removed.
