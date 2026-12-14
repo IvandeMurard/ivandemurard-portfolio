@@ -1002,8 +1002,8 @@ Built in Aetherix on 1 August 2026, no real user yet. The shared layer is design
 ### Specified, reviewed and tested before anything ships
 
 - **Spec before code, with the BMAD method.** Requirements, architecture, epics, then one written story per change. Code comes last.
-- **I direct the agents; I own the result.** AI agents build from those stories, inside 34 decisions I set. I review and decide what ships.
-- **Nothing merges without passing its tests.** A fixed set of scenarios checks every change; a drop in quality blocks it.
+- **I direct the agents; I own the result.** AI agents build from those stories, inside 47 decisions I set. I review and decide what ships.
+- **Nothing merges without passing its tests.** A fixed set of scenarios runs when the decision code changes, and a measured drop blocks the merge. The forecast check uses synthetic data.
 - **A weekly self-audit.** An agent checks that what the project claims still matches what it does.
 
 ### Inside the agent
