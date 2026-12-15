@@ -14,7 +14,7 @@ An action plan in the usual format (Goal, Current state verified, What will chan
 
 | # | Fact | Where it is stated | Label | Public wording allowed |
 |---|---|---|---|---|
-| 1 | On the message path, the forecast now takes occupancy from the PMS sync when it has it, and the reply says so when it does not. Before, no path passed occupancy, weather or events to the model, and the figure was computed as for an empty hotel. Weather and events are shown with the forecast and do not change the figure: the model's weather input is a value set by the month, and events count as zero unless supplied | Aetherix repository, pull request 378, merged 15 Dec 2026 | Built, **not deployed**. The only deploy workflow is manual and its last run on GitHub was 26 Nov 2026. Whether the test system was updated another way is not verified | See section 2, two wordings |
+| 1 | On the message path, the forecast now takes occupancy from the PMS sync when it has it, and the reply says so when it does not. Before, no path passed occupancy, weather or events to the model, and the figure was computed as for an empty hotel. Weather and events are shown with the forecast and do not change the figure: the model's weather input is a value set by the month, and events count as zero unless supplied | Aetherix repository, pull request 378, merged 15 Dec 2026 | Built, and deployed to the test system on 15 Dec 2026 (manual deploy workflow, run on `main` at c161ee9). Not yet checked with a forecast request there: whether occupancy reaches the figure depends on the PMS sync having a figure for that day | See section 2, two wordings |
 | 2 | The forecast check in CI scored each forecast against the wrong day. It matched predictions to scenarios by position, while the model returns them sorted by date. Found and fixed on 13 Dec 2026. On the 21 original scenarios the error read 25.43% as computed and 6.01% once each forecast is matched to its own day. With one low-occupancy scenario added, the new frozen reference is 6.96% on 22 scenarios | Aetherix repository, pull request 379. Public account: `articles/eval-gate.md` and `EVAL_GATE.md` in the public meta-repo, section "What the canary did not prove" | Built. Synthetic series: a non-regression signal, not accuracy on a real hotel | See section 3 |
 | 3 | Two limits of that check remain open: a day type counts as covered when one of its cases passes, and editing the scoring script does not trigger the check | Aetherix repository, backlog | Open | Not for the site |
 | 4 | Two open decisions are recorded, with nothing built: a tool-agnostic, read-only connector to table-booking tools (direction given by Ivan on 13 Dec 2026), and how a staffing recommendation is judged by what happened at the service (framing of 15 Dec 2026) | Aetherix repository, `docs/context/open-decisions.md`, not yet merged | Open decisions | Not for the site |
@@ -23,14 +23,14 @@ Unchanged: no hotel connected, no design partner signed, status "Pilot-ready".
 
 ## 2. Workstream A: correct the Aetherix case study (text only)
 
-Each "current" sentence below was found word for word on `main` of this repository on 15 Dec 2026, in the files listed. Where a sentence depends on fact 1, there are two wordings. **Now** is true while the running test system has not been updated. **After deployment** is true once the 15 Dec fix runs there. Ivan owns the deployment and chooses the moment.
+Each "current" sentence below was found word for word on `main` of this repository on 15 Dec 2026, in the files listed. Where a sentence depends on fact 1, there are two wordings. **Now** is the wording to use until a forecast request on the test system has shown occupancy moving the figure, or the reply saying it is unknown. **After check** is the wording once it has. The fix has run on the test system since 15 Dec 2026.
 
-| # | Current sentence | Files | Now | After deployment |
+| # | Current sentence | Files | Now | After check |
 |---|---|---|---|---|
-| A1 | New caption under the homepage demo and the "Inside the agent" demo | The homepage demo and the "Inside the agent" demo (locate the components first) | "Scripted replay on a fictional hotel, with synthetic occupancy and events. The live message path does not use occupancy yet." | "Scripted replay on a fictional hotel, with synthetic occupancy and events. On the test system, occupancy moves the covers figure. Weather and events are shown and do not." |
+| A1 | New caption under the homepage demo and the "Inside the agent" demo | The homepage demo and the "Inside the agent" demo (locate the components first) | "Scripted replay on a fictional hotel, with synthetic occupancy and events." | "Scripted replay on a fictional hotel, with synthetic occupancy and events. On the test system, occupancy moves the covers figure. Weather and events are shown and do not." |
 | A2 | "The loop runs daily on Maison Lumen, a fictional hotel in the Apaleo sandbox." | `src/content/aetherixCase.ts`, `public/aetherix.md`, `public/llms-full.txt`, MCP function (generated) | "The loop runs in scripted replays on Maison Lumen, a fictional hotel in the Apaleo sandbox. The automatic daily path was checked once on a test environment, with a signal injected by hand." | same |
 | A3 | "The message in the demo above is real sandbox output." | `src/content/aetherixCase.ts`, `public/aetherix.md`, `public/llms-full.txt` | "The message in the demo above comes from a scripted replay." | same |
-| A4 | "Maison Lumen uses occupancy from Apaleo; how accurate the forecast is on a real hotel is what a pilot will measure." | `src/content/aetherixCase.ts`, `public/aetherix.md`, `public/llms-full.txt` | "The forecast is designed to use occupancy, but the live message path does not pass it to the model yet. How accurate it is on a real hotel is what a pilot will measure." | "On the message path, the forecast takes occupancy from the PMS sync when it has it. When it does not, the reply says so. How accurate it is on a real hotel is what a pilot will measure." |
+| A4 | "Maison Lumen uses occupancy from Apaleo; how accurate the forecast is on a real hotel is what a pilot will measure." | `src/content/aetherixCase.ts`, `public/aetherix.md`, `public/llms-full.txt` | "The forecast is designed to use occupancy. How accurate it is on a real hotel is what a pilot will measure." | "On the message path, the forecast takes occupancy from the PMS sync when it has it. When it does not, the reply says so. How accurate it is on a real hotel is what a pilot will measure." |
 | A5 | "occupancy, the signal the product relies on" | same three files | "occupancy, the signal the product is designed to use" | same |
 | A6 | "External APIs: weather and events enrich the forecast." | `public/aetherix.md`, `public/llms-full.txt` | "External APIs: weather and events are shown with the forecast. They do not change the covers figure." | same |
 | A7 | Driver label "Poor weather" (short form "weather") in the forecast breakdowns "Why 101", "Why 85", "Why 82" | `src/content/homepage-loop.json` (lines 47, 119, 189 and the "why" strings), `src/components/atherix/AetherixHomepageLoop.tsx` (line 17) | Rename to "month of year", keep the numbers, update the tests | same |
@@ -62,7 +62,7 @@ To check before any edit of that article: its figure "What checks a recommendati
 ## 5. Order
 
 1. A with the "now" wordings can start immediately.
-2. Deploying pull request 378 is Ivan's decision. After it, A1 and A4 switch to the "after deployment" wordings, as one small follow-up.
+2. The fix has been deployed to the test system. Once a forecast request there has shown occupancy moving the figure, or the reply saying it is unknown, A1 and A4 switch to the "after check" wordings, as one small follow-up.
 3. B only if Ivan chooses B2.
 Every checkpoint needs Ivan's explicit approval. No deployment, no publication, no migration without it.
 
@@ -70,7 +70,7 @@ Every checkpoint needs Ivan's explicit approval. No deployment, no publication, 
 
 - Upgrade a status word, or write "Built" as "in production".
 - Quote 6.96% without its comparison (25.43% as computed before the correction) and without "synthetic series".
-- Write that the live message path uses occupancy before the fix is deployed and checked.
+- Write that the live message path uses occupancy before a forecast request on the test system has shown it.
 - Edit generated files.
 
 ## 7. Sources
