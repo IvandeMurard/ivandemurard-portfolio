@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useMood } from "./MoodProvider";
 import { MusicOutput } from "@/lib/musicOutput";
 import { TRACKS, nextTrackIndex } from "@/content/tracks";
+import { DUCK_GAIN, SEGUE, nextRecordDue, secondsLeft, segueStage } from "@/lib/radioSegue";
 
 /**
  * AmbienceProvider
@@ -46,6 +47,8 @@ const FADE_MS = 800;
 const TARGET_VOLUME = 0.55;
 export const PITCH_RANGE = 0.08;
 const VOLUME_KEY = "ambience-volume";
+/** The radio voice has its own output, after the records. */
+const VOICE = TRACKS.length;
 export const AMBIENCE_SRC = TRACKS[0].src;
 
 const readInitialVolume = (): number => {
@@ -93,6 +96,46 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
   const trackRef = useRef(0);
   trackRef.current = track;
   const elementsRef = useRef<HTMLAudioElement[]>([]);
+  const voiceRef = useRef<HTMLAudioElement | null>(null);
+  /** True while the music sits under the radio voice. */
+  const duckedRef = useRef(false);
+  /** The record the voice is closing, while a radio link is running. */
+  const segueRef = useRef<{ from: number; timer: number | null; talking: boolean; handed: boolean } | null>(null);
+  const liveRef = useRef(false);
+  liveRef.current = !muted && !suspended;
+
+  const musicLevel = () => volumeRef.current * (duckedRef.current ? DUCK_GAIN : 1);
+
+  /** Stop the radio link: the voice goes quiet and the music comes back up. Returns the record it was closing if that one had already ended. */
+  const cancelSegue = useCallback((): number | null => {
+    const segue = segueRef.current;
+    if (!segue) return null;
+    segueRef.current = null;
+    if (segue.timer !== null) window.clearTimeout(segue.timer);
+    duckedRef.current = false;
+    const voice = voiceRef.current;
+    outputRef.current?.level(VOICE, 0, 0.2);
+    if (voice) { voice.pause(); try { voice.currentTime = 0; } catch { /* not loaded yet */ } }
+    const closing = elementsRef.current[segue.from];
+    return !segue.handed && closing?.ended ? segue.from : null;
+  }, []);
+
+  /** The voice comes in over the dipped music. */
+  const startVoice = useCallback(() => {
+    const segue = segueRef.current;
+    const voice = voiceRef.current;
+    const output = outputRef.current;
+    if (!segue || !voice || !output) return;
+    segue.timer = null;
+    try { voice.currentTime = 0; } catch { /* not loaded yet */ }
+    output.level(VOICE, volumeRef.current, 0.05);
+    segue.talking = true;
+    void Promise.resolve(voice.play()).catch(() => {
+      // No voice: the music comes back and the records simply follow each other.
+      if (cancelSegue() !== null) setTrack((t) => nextTrackIndex(t));
+      else outputRef.current?.level(trackRef.current, volumeRef.current, SEGUE.duckSeconds);
+    });
+  }, [cancelSegue]);
 
   const ctxClass = () => window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
@@ -105,14 +148,66 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
       el.src = t.src;
       el.preload = "none";
       el.volume = 0;
-      // At the end of a side, the next record drops in.
-      el.onended = () => { if (trackRef.current === i) setTrack(nextTrackIndex(i)); };
+      // At the end of a side, the next record drops in, unless the radio voice is still talking: it hands over itself.
+      el.onended = () => {
+        if (trackRef.current !== i) return;
+        if (segueRef.current?.from === i && segueRef.current.talking) return;
+        cancelSegue();
+        setTrack(nextTrackIndex(i));
+      };
+      if (t.outro) {
+        el.ontimeupdate = () => {
+          if (trackRef.current !== i || !liveRef.current || el.paused) return;
+          const left = secondsLeft(el);
+          const voice = voiceRef.current;
+          // Fetch the voice shortly before it is needed, never at page load.
+          if (voice && left <= 45 && voice.preload !== "auto") { voice.preload = "auto"; voice.load?.(); }
+          if (segueRef.current || !voice || segueStage(left) === "play") return;
+          duckedRef.current = true;
+          outputRef.current?.level(i, volumeRef.current * DUCK_GAIN, SEGUE.duckSeconds);
+          const wait = Math.max(0, left - SEGUE.voiceLead) * 1000;
+          segueRef.current = { from: i, talking: false, handed: false, timer: window.setTimeout(startVoice, wait) };
+        };
+      }
       return el;
     });
     elementsRef.current = elements;
+    const outro = TRACKS.find((t) => t.outro)?.outro;
+    const voice = outro ? new Audio() : null;
+    if (voice && outro) {
+      voice.src = outro;
+      voice.preload = "none";
+      voice.volume = 0;
+      voice.ontimeupdate = () => {
+        const segue = segueRef.current;
+        if (!segue || segue.handed || !nextRecordDue(secondsLeft(voice))) return;
+        // The next record starts under the last words, still dipped.
+        segue.handed = true;
+        const next = nextTrackIndex(segue.from);
+        const el = elements[next];
+        if (el) { try { el.currentTime = 0; } catch { /* not loaded yet */ } }
+        setTrack(next);
+      };
+      voice.onended = () => {
+        const segue = segueRef.current;
+        if (!segue) return;
+        segueRef.current = null;
+        duckedRef.current = false;
+        outputRef.current?.level(VOICE, 0, 0);
+        if (!segue.handed) setTrack(nextTrackIndex(segue.from));
+        else if (liveRef.current) outputRef.current?.level(trackRef.current, volumeRef.current, SEGUE.duckSeconds);
+      };
+      voice.onerror = () => {
+        if (!segueRef.current) return;
+        if (cancelSegue() !== null) setTrack((t) => nextTrackIndex(t));
+        else if (liveRef.current) outputRef.current?.level(trackRef.current, volumeRef.current, SEGUE.duckSeconds);
+      };
+    }
+    voiceRef.current = voice;
+    const outputs = voice ? [...elements, voice] : elements;
     try {
       const Ctx = ctxClass();
-      outputRef.current = new MusicOutput(Ctx ? new Ctx() : null, elements);
+      outputRef.current = new MusicOutput(Ctx ? new Ctx() : null, outputs);
       setUnlocked(true);
     } catch {
       setMuted(true);
@@ -122,7 +217,10 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
     });
     return () => {
       cancelled = true;
+      cancelSegue();
       elements.forEach((el) => el.pause());
+      voice?.pause();
+      voiceRef.current = null;
       outputRef.current?.close();
       outputRef.current = null;
       elementsRef.current = [];
@@ -143,12 +241,15 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
     let cancelled = false;
     elements.forEach((el, i) => { if (i !== track) { output.level(i, 0, 0); el.pause(); } });
     if (muted || suspended) {
+      // Silence interrupts the radio link; if the record had already ended, the next one waits on the platter.
+      const closed = cancelSegue();
+      if (closed !== null && closed === track) { setTrack(nextTrackIndex(closed)); return; }
       output.level(track, 0, FADE_MS / 1000);
       const timer = window.setTimeout(() => current.pause(), FADE_MS);
       return () => window.clearTimeout(timer);
     }
     void output.resume().then(() => current.play()).then(() => {
-      if (!cancelled) output.level(track, volumeRef.current, FADE_MS / 1000);
+      if (!cancelled) output.level(track, musicLevel(), FADE_MS / 1000);
     }).catch(() => { if (!cancelled) setMuted(true); });
     return () => { cancelled = true; };
   }, [mood, muted, suspended, available, unlocked, track]);
@@ -156,7 +257,10 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     volumeRef.current = volume;
     try { window.localStorage.setItem(VOLUME_KEY, String(volume)); } catch { /* ignore */ }
-    if (!muted && !suspended) outputRef.current?.level(trackRef.current, volume, 0.03);
+    if (!muted && !suspended) {
+      outputRef.current?.level(trackRef.current, musicLevel(), 0.03);
+      if (segueRef.current?.talking) outputRef.current?.level(VOICE, volume, 0.03);
+    }
   }, [volume, muted, suspended]);
 
   // Analog pitch: speed and key move together, like a real platter.
@@ -176,12 +280,26 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
     if (!current) return;
     try {
       const Ctx = ctxClass();
-      outputRef.current ??= new MusicOutput(Ctx ? new Ctx() : null, elements);
+      outputRef.current ??= new MusicOutput(Ctx ? new Ctx() : null, voiceRef.current ? [...elements, voiceRef.current] : elements);
       // Both calls happen during the tap, before React effects or promises, for iOS gesture policy.
       void outputRef.current.resume().catch(() => setMuted(true));
       if (muted && !suspended) {
         outputRef.current.needleDrop(volumeRef.current);
         void current.play().catch(() => setMuted(true));
+        // The other records are cleared for later inside the same tap too, silent, so a side can follow another without a new tap on a phone.
+        elements.forEach((el, i) => {
+          if (i === trackRef.current) return;
+          void Promise.resolve(el.play()).then(() => {
+            if (trackRef.current === i) return;
+            el.pause();
+            try { el.currentTime = 0; } catch { /* not loaded yet */ }
+          }).catch(() => {});
+        });
+        // The radio voice is cleared for later inside the same tap (iOS only lets a sound start from a gesture); it stays silent here.
+        const voice = voiceRef.current;
+        if (voice && !segueRef.current) {
+          void Promise.resolve(voice.play()).then(() => { if (!segueRef.current?.talking) voice.pause(); }).catch(() => {});
+        }
       }
       setUnlocked(true);
     } catch {
@@ -192,6 +310,8 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
   }, [muted, suspended]);
 
   const nextTrack = useCallback(() => {
+    // Changing the record by hand cuts the radio link short.
+    cancelSegue();
     const next = nextTrackIndex(trackRef.current);
     const el = elementsRef.current[next];
     if (el) el.currentTime = 0;
@@ -201,7 +321,7 @@ export const AmbienceProvider = ({ children }: { children: ReactNode }) => {
       void el.play().catch(() => {});
     }
     setTrack(next);
-  }, [muted, suspended]);
+  }, [muted, suspended, cancelSegue]);
 
   const setPitch = useCallback((p: number) => {
     setPitchState(Math.max(1 - PITCH_RANGE, Math.min(1 + PITCH_RANGE, p)));
