@@ -1,3 +1,7 @@
+# Radio voice transition
+- [x] Add the supplied Dinner Party radio voice without changing the record controls.
+- [ ] Verify transition timing, controls and playback in Chromium; physical iOS/Safari listening remains unverified.
+
 # Homepage solar light
 - [x] Implement the approved left-to-right seasonal sun course, cool dawn, warm multicolour sunset and indoor night relay without a window projection or automatic mood changes.
 - [x] Verify solar boundaries and seasonal intensity; 42 targeted tests pass. Forty fixed-time browser states checked at 390/800/1280/1440 in Day/Dusk with reduced motion, no overflow or runtime errors; build telemetry OK. Full suite: 1355 passed, 5 skipped, 3 failures outside this change (generatedMirrorDates content drift and two styleRules failures on the AX Markdown mirror). Real devices, numerical contrast and a full-day real-time observation unverified. Nothing published or deployed.
