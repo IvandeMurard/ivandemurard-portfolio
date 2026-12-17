@@ -1,6 +1,6 @@
 # Radio voice transition
 - [x] Add the supplied Dinner Party radio voice without changing the record controls.
-- [ ] Verify transition timing, controls and playback in Chromium; physical iOS/Safari listening remains unverified.
+- [x] Verify transition timing and playback in Chromium: voice runs over music dipped by 12 dB, Odetta follows and returns to the listening volume. Control tests pass; full suite: 1610 passed, 5 skipped, build telemetry OK. Physical iOS/Safari listening remains unverified. Nothing published or deployed.
 
 # Homepage solar light
 - [x] Implement the approved left-to-right seasonal sun course, cool dawn, warm multicolour sunset and indoor night relay without a window projection or automatic mood changes.
