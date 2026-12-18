@@ -573,7 +573,7 @@ const ValidationBody = ({ reduced }: { reduced: boolean }) => {
         <p className="mt-4 max-w-2xl font-body text-base text-on-surface">{g.judged}</p>
         <TestLoop steps={g.loop} caption={g.loopCaption} />
 
-        <div className="mt-14 grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
+        <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
           <div>
             <p className="font-label text-xs text-on-surface-variant">Eight dimensions</p>
             <ul className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
@@ -582,7 +582,7 @@ const ValidationBody = ({ reduced }: { reduced: boolean }) => {
               ))}
             </ul>
           </div>
-          <dl className="m-0 space-y-6">
+          <dl className="m-0 space-y-5">
             {g.rules.map(([t, d]) => (
               <div key={t} className="grid gap-1 md:grid-cols-[6rem_1fr] md:gap-4">
                 <dt className="font-label text-xs uppercase tracking-[0.18em] text-secondary">{t}<span className="sr-only"> · </span></dt>

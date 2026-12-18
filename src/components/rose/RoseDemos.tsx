@@ -127,7 +127,7 @@ export const AnswerFormats = ({ reduced }: { reduced: boolean }) => {
 
 /** The test loop of chapter 08. Step 5 is the loop back to step 2. Vertical rail on mobile, connected track on desktop. */
 export const TestLoop = ({ steps, caption }: { steps: readonly string[]; caption: ReactNode }) => (
-  <figure className="mt-10">
+  <figure className="mt-8">
     <ol aria-label="The test loop, seven steps" className="relative m-0 grid list-none gap-0 p-0 md:grid-cols-7 md:gap-3">
       <span aria-hidden="true" className="absolute bottom-3 left-[0.6875rem] top-3 w-px bg-outline-variant md:bottom-auto md:left-3 md:right-3 md:top-[0.6875rem] md:h-px md:w-auto" />
       {steps.map((t, i) => (

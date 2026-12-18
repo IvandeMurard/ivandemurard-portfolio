@@ -24,7 +24,7 @@ export const AetherixAgentAccordion = () => {
   };
 
   return (
-    <figure aria-label={INSIDE.figureLabel} className="mt-5 max-w-[56rem]">
+    <figure aria-label={INSIDE.figureLabel} className="mt-7 max-w-[56rem]">
       <div className="flex flex-col gap-3 md:min-h-[27rem] md:flex-row">
         {INSIDE.steps.map((s, i) => {
           const isOpen = i === open;
@@ -50,7 +50,7 @@ export const AetherixAgentAccordion = () => {
                   onKeyDown={onKey(i)}
                   className={cn(
                     "flex w-full text-left outline-none after:absolute after:-inset-4 after:rounded-2xl after:content-[''] md:after:-inset-5 focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-secondary",
-                    isOpen ? "items-baseline gap-3" : "min-h-[3.5rem] flex-1 items-start justify-between md:min-h-0 md:flex-col md:justify-between",
+                    isOpen ? "items-baseline gap-3" : "min-h-[3.5rem] flex-1 items-baseline gap-3 md:min-h-0 md:flex-col md:items-start md:justify-between md:gap-0",
                   )}
                 >
                   <span aria-hidden="true" className={cn("font-label text-xs text-on-surface-variant", !isOpen && "md:hidden")}>{s.n}</span>
@@ -75,14 +75,14 @@ export const AetherixAgentAccordion = () => {
                 <p className={cn("text-xs text-on-surface-variant", s.from && "mt-3.5")}>Aetherix</p>
                 <p className="mt-1 max-w-[88%] rounded-xl bg-primary px-3.5 py-2.5 text-sm leading-snug text-[hsl(var(--dark-ink))]">{s.says}</p>
                 <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-signal-go bg-[hsl(var(--signal-go)/0.12)] px-3 py-1 text-meta text-signal-go"><span aria-hidden="true">✓</span>{s.badge}</p>
-                <p className="mt-auto max-w-[22.5rem] pt-6 text-sm leading-relaxed text-on-surface-variant">{s.description}</p>
+                <p className="mt-auto max-w-[24rem] pt-8 font-body text-[15px] leading-relaxed text-on-surface">{s.description}</p>
               </div>
             </div>
           );
         })}
       </div>
-      <p className="mt-3 rounded-lg border border-outline-variant px-3.5 py-2 font-body text-[13.5px] text-on-surface-variant"><strong className="font-semibold text-primary">{INSIDE.around}</strong> {INSIDE.aroundText}</p>
-      <figcaption className="mt-2 font-label text-xs text-on-surface-variant">{INSIDE.caption}</figcaption>
+      <p className="mt-5 rounded-lg border border-outline-variant px-4 py-3 font-body text-sm leading-relaxed text-on-surface"><strong className="font-semibold text-primary">{INSIDE.around}</strong> {INSIDE.aroundText}</p>
+      <figcaption className="mt-3 font-label text-xs leading-relaxed text-on-surface-variant">{INSIDE.caption}</figcaption>
     </figure>
   );
 };

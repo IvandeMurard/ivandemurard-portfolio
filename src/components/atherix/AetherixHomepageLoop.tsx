@@ -116,7 +116,7 @@ export const AetherixHomepageLoop = ({ initialTab = 0, fill = false }: { initial
         <span aria-hidden className="grid place-items-center h-9 w-9 rounded-full bg-[hsl(0_0%_100%/0.12)] font-display text-[15px]">A</span>
         <div className="flex-1 min-w-0">
           <div className="text-[15px] font-medium leading-tight">Aetherix</div>
-          <div className="text-meta opacity-80">sandbox demo · online</div>
+          <div className="text-meta">sandbox demo · online</div>
         </div>
         <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="opacity-90"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
         <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="opacity-90"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>

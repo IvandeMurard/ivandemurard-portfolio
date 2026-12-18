@@ -46,7 +46,7 @@ export const PAIRS: [string, string, string, number?][] = [
   ["bubble note (reply)", "wa-note", "wa-out"],
   ["input placeholder", "wa-muted", "wa-field"],
   ["header name", "wa-head-fg", "wa-head"],
-  ["header status", "wa-head-fg", "wa-head", 0.8],
+  ["header status", "wa-head-fg", "wa-head"],
   ["outlier guard link", "wa-stop", "wa-in"],
 ];
 export const measure = (mood: "day" | "dusk") =>
@@ -59,6 +59,12 @@ describe("WhatsApp mock: every text reaches 4.5:1 against its own surface", () =
   for (const mood of ["day", "dusk"] as const) {
     for (const r of measure(mood)) it(`${mood}: ${r.label}`, () => expect(r.ratio).toBeGreaterThanOrEqual(4.5));
   }
+  it("small text (times, labels, notes, ticks) keeps a wider margin: 6:1", () => {
+    const small = ["sender name", "date chip", "bubble time (in)", "reply label / time", "read tick", "bubble note (in)", "bubble note (reply)", "header status", "outlier guard link"];
+    for (const mood of ["day", "dusk"] as const) {
+      for (const r of measure(mood).filter((x) => small.includes(x.label))) expect(r.ratio, `${mood}: ${r.label}`).toBeGreaterThanOrEqual(6);
+    }
+  });
   it("the lamp word and the 'Why' table use the page ink, which also holds on both bubbles", () => {
     for (const mood of ["day", "dusk"] as const) {
       const ink = rgb(parse(page[mood], "on-surface"));

@@ -183,3 +183,9 @@
 # AX comparative reading thread
 - [x] Replace the generic reader cards with Aetherix's shared status and evidence boundary, distinguish source excerpts from live answers, and fold the seven historical milestones. Checked 390/800/1280/1440 in Day/Dusk with reduced motion, keyboard disclosure, no overflow or runtime errors. 1351 tests pass, 4 existing skips; build telemetry OK. Mirrors and article pre-render refreshed locally; generated public/MCP files excluded from the commit and regenerated on build. Real devices, screen readers, numerical contrast and live Rose/MCP responses not checked. Nothing published or deployed.
 
+
+# Aetherix and Rose readability pass (18 Dec 2026)
+- [x] Aetherix opening: WhatsApp mock small text (times, names, notes, ticks, header status) raised from a 4.6:1 minimum to at least 6:1 in Day and Dusk, with a test for that floor.
+- [x] Rose chapter 08: "How a case is judged" tightened so the loop, dimensions and rules read as one block (about 35 px shorter at 1280). No extra bottom padding added: the dock is fixed, so padding cannot stop it crossing the table mid-scroll.
+- [x] Aetherix chapter 06 (option A, chosen by Ivan): five panels kept; larger, brighter description and note, number and title side by side on phones, more air around the figure.
+- Checked in Chromium at 1280x765 and 390x800, Day and Dusk, reduced motion; 1611 tests pass, 5 skipped; build OK. Not checked: 800 and 1440 widths, keyboard, real devices. Nothing published or deployed.
