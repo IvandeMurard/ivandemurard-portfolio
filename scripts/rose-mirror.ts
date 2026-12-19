@@ -108,12 +108,14 @@ function chapterBody(id: string): string[] {
       `${g.cost.sourceLead}${g.cost.source}`,
       `### ${g.judgedLabel}`,
       g.judged,
+      bullets([`${g.rules[1][0]} · ${g.rules[1][1]}`]),
+      g.campaign,
+      bullets([`${g.rules[2][0]} · ${g.rules[2][1]}`]),
+      link(g.campaignLink, REPO_FILE(g.evalDoc)),
+      bullets([`${g.rules[0][0]} · ${g.rules[0][1]}`]),
+      `Eight dimensions\n\n${bullets(g.dimensions)}`,
       g.loop.map((step, i) => `${i + 1}. ${step}`).join("\n"),
       g.loopCaption,
-      `Eight dimensions\n\n${bullets(g.dimensions)}`,
-      bullets(g.rules.map(([t, d]) => `${t} · ${d}`)),
-      g.campaign,
-      link(g.campaignLink, REPO_FILE(g.evalDoc)),
       `${g.sourcesLead}${g.sources.map((s) => link(s.label, REPO_FILE(s.path))).join(", ")}${g.sourcesTail}`,
     ];
   }

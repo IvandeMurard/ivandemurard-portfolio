@@ -72,6 +72,15 @@ describe("Inside the agent: the accordion", () => {
     expect(headers().map((h) => h.getAttribute("aria-expanded"))).toEqual(["false", "true", "false", "false", "false"]);
   });
 
+  it("keeps the reader's selection when the pointer enters another card", () => {
+    render(<AetherixAgentAccordion />);
+    fireEvent.pointerEnter(headers()[1], { pointerType: "mouse" });
+    expect(headers().map((h) => h.getAttribute("aria-expanded"))).toEqual(["false", "false", "false", "false", "true"]);
+    fireEvent.click(headers()[1]);
+    fireEvent.pointerEnter(headers()[2], { pointerType: "mouse" });
+    expect(headers().map((h) => h.getAttribute("aria-expanded"))).toEqual(["false", "true", "false", "false", "false"]);
+  });
+
   it("moves the focus with Left and Right, without opening, and stops at the ends", () => {
     render(<AetherixAgentAccordion />);
     const hs = headers();

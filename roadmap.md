@@ -30,7 +30,7 @@
 - [x] Remove the obsolete fourth-wall sentence from the AX Field Note; derived sources refreshed locally, generated files excluded from commit.
 - [x] Show the scripted welcome inside the dock, on the homepage only, once per session; route and dismissal verified at 390, 800, 1280 and 1440 in Day and Dusk. All 1337 active tests pass. Real screen reader and numerical contrast audit not verified.
 - [x] Redesign section 07 with the approved tabs, graph inside Connect and no duplicate visible list; brief updated. Keyboard, Locate, graph scrolling, disclosure and reduced motion checked at 390, 800, 1280 and 1440 in Day/Dusk; no Rose requests. 1327 tests pass, 4 existing skipped tests. Measured section text contrast at least 7.51:1 Day and 8.07:1 Dusk; real screen readers unverified. Nothing published or deployed; generated files excluded from commit.
-- [ ] Improve How a case is judged with the existing factual evaluation pipeline. Blocked: the Rose brief limits each request to one section; do after section 07 in a separate request.
+- [x] Improve How a case is judged with the existing factual evaluation pipeline, completed in the decision-first pass below.
 
 # Rose fourth-wall corrections
 - [x] Align Aetherix private-work names and statuses across published sources.
@@ -189,3 +189,11 @@
 - [x] Rose chapter 08: "How a case is judged" tightened so the loop, dimensions and rules read as one block (about 35 px shorter at 1280). No extra bottom padding added: the dock is fixed, so padding cannot stop it crossing the table mid-scroll.
 - [x] Aetherix chapter 06 (option A, chosen by Ivan): five panels kept; larger, brighter description and note, number and title side by side on phones, more air around the figure.
 - Checked in Chromium at 1280x765 and 390x800, Day and Dusk, reduced motion; 1611 tests pass, 5 skipped; build OK. Not checked: 800 and 1440 widths, keyboard, real devices. Nothing published or deployed.
+
+# Aetherix and Rose decision-first pass
+- [x] Stabilize Aetherix panels with deliberate click and keyboard activation.
+- [x] Put Rose's critical rule first and bring the historical campaign beside its limits.
+- [x] Keep discovery and code in Aetherix's opening; contact after evidence.
+- [x] Check 800/1440 widths, Day/Dusk, keyboard, mirrors, AX/LLM/MCP/Rose parity and fresh pre-rendered bodies. No deployment or publication.
+
+- Verified in Chromium at 800/1440 in Day/Dusk with reduced motion: deliberate panels, Enter/Space/arrows/Home/End, Rose source links, no overflow. Built Aetherix/Rose HTML checked without JavaScript. Full suite: 1612 passed, 5 skipped; build telemetry OK. AX and Aetherix mirrors unchanged and verified, Rose mirror/LLM corpus regenerated, MCP freshness and Rose evidence tests pass. Generated public files remain build outputs, excluded from commit per repository policy. Live Rose/MCP answers, physical devices and screen readers not checked. Nothing published or deployed.

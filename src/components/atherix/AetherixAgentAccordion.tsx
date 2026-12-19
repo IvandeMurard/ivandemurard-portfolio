@@ -46,7 +46,6 @@ export const AetherixAgentAccordion = () => {
                   aria-controls={`inside-p-${s.n}`}
                   aria-label={`${s.n} ${s.title}`}
                   onClick={() => setOpen(i)}
-                  onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(i); }}
                   onKeyDown={onKey(i)}
                   className={cn(
                     "flex w-full text-left outline-none after:absolute after:-inset-4 after:rounded-2xl after:content-[''] md:after:-inset-5 focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-secondary",

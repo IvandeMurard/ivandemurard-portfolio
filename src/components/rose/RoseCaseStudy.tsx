@@ -571,31 +571,29 @@ const ValidationBody = ({ reduced }: { reduced: boolean }) => {
       <div className="mt-20 md:mt-24">
         <h3 className="font-headline text-3xl leading-tight text-heading [[data-mood=dusk]_&]:text-on-surface md:text-4xl">{g.judgedLabel}</h3>
         <p className="mt-4 max-w-2xl font-body text-base text-on-surface">{g.judged}</p>
-        <TestLoop steps={g.loop} caption={g.loopCaption} />
-
-        <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
-          <div>
-            <p className="font-label text-xs text-on-surface-variant">Eight dimensions</p>
-            <ul className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
-              {g.dimensions.map((d) => (
-                <li key={d} className="rounded-full border border-outline-variant px-3 py-1 font-label text-xs text-on-surface">{d}</li>
-              ))}
-            </ul>
-          </div>
-          <dl className="m-0 space-y-5">
-            {g.rules.map(([t, d]) => (
-              <div key={t} className="grid gap-1 md:grid-cols-[6rem_1fr] md:gap-4">
-                <dt className="font-label text-xs uppercase tracking-[0.18em] text-secondary">{t}<span className="sr-only"> · </span></dt>
-                <dd className="m-0 font-body text-base text-on-surface">{d}</dd>
-              </div>
-            ))}
+        <dl className="m-0 mt-6 max-w-3xl border-l-2 border-secondary pl-5">
+          <dt className="font-body text-sm font-semibold text-secondary">{g.rules[1][0]}<span className="sr-only"> · </span></dt>
+          <dd className="m-0 mt-2 font-body text-lg leading-relaxed text-on-surface">{g.rules[1][1]}</dd>
+        </dl>
+        <div className="mt-8 max-w-3xl border-y border-outline-variant py-6">
+          <p className="font-body text-base font-medium text-on-surface">{g.campaign}</p>
+          <dl className="m-0 mt-4">
+            <dt className="font-body text-sm font-semibold text-secondary">{g.rules[2][0]}<span className="sr-only"> · </span></dt>
+            <dd className="m-0 mt-2 font-body text-base text-on-surface">{g.rules[2][1]}</dd>
           </dl>
+          <p className="mt-4 font-body text-sm text-on-surface"><ExternalLink href={REPO_FILE(g.evalDoc)}>{g.campaignLink}</ExternalLink></p>
         </div>
-
-        <div className="mt-12 flex flex-col gap-1 border-t border-outline-variant pt-6 md:flex-row md:items-baseline md:justify-between md:gap-6">
-          <p className="font-label text-xs text-on-surface-variant">{g.campaign}</p>
-          <p className="shrink-0 font-body text-sm text-on-surface"><ExternalLink href={REPO_FILE(g.evalDoc)}>{g.campaignLink}</ExternalLink></p>
+        <dl className="m-0 mt-8 max-w-3xl">
+          <dt className="font-body text-sm font-semibold text-secondary">{g.rules[0][0]}<span className="sr-only"> · </span></dt>
+          <dd className="m-0 mt-2 font-body text-base text-on-surface">{g.rules[0][1]}</dd>
+        </dl>
+        <div className="mt-6 max-w-3xl">
+          <p className="font-body text-sm font-semibold text-on-surface-variant">Eight dimensions</p>
+          <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-x-6 gap-y-2 p-0 md:grid-cols-4">
+            {g.dimensions.map((d) => <li key={d} className="font-body text-sm text-on-surface">{d}</li>)}
+          </ul>
         </div>
+        <TestLoop steps={g.loop} caption={g.loopCaption} />
       </div>
 
       <p className="mt-6 font-label text-xs text-on-surface-variant">

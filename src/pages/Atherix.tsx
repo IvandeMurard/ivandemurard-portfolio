@@ -5,7 +5,6 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Seo } from "@/components/Seo";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
-import { SOCIAL_LINKS } from "@/content/site";
 import { STATUSES } from "@/content/statuses";
 import { cn } from "@/lib/utils";
 import { registerRail } from "@/lib/railRegistry";
@@ -175,7 +174,6 @@ const Hero = () => (
         <CaseOpeningTldr id="aetherix-tldr" cards={TLDR} asks={CARD_PROMPTS["/aetherix"]} />
         <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={`#${INSIDE.anchor}`} className="inline-flex min-h-11 items-center rounded-md bg-secondary px-5 font-body text-sm font-medium text-on-secondary transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">{HERO.primary}</a>
-          <a href={SOCIAL_LINKS.schedule} target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>Book a call</ExternalMark></a>
           <a href="https://github.com/IvandeMurard/Hospitality-Multi-agent-Architecture" target="_blank" rel="noopener noreferrer" className={linkCls}><ExternalMark>GitHub</ExternalMark></a>
         </div>
       </div>
